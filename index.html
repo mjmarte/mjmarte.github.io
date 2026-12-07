@@ -530,27 +530,6 @@ img { display: block; max-width: 100%; height: auto; }
 /* No ground of its own: the body's dot screen runs straight through, so
    there is no seam where the footer begins. */
 .foot { padding-top: var(--space-8); overflow: hidden; }
-.foot-in { display: grid; gap: var(--space-7); }
-@media (min-width: 52rem) {
-  .foot-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-9); align-items: start; }
-}
-.foot-id .me { font-family: var(--font-data); font-size: var(--t-body);
-  font-weight: 500; color: var(--ink); letter-spacing: -0.02em; }
-.foot-where { margin-top: var(--space-3); font-size: var(--t-small);
-  line-height: 1.65; color: var(--ink-mid); max-width: 32ch; text-wrap: pretty; }
-.foot-legal { margin-top: var(--space-5); font-size: var(--t-micro);
-  line-height: 1.7; color: var(--ink-soft); }
-
-.reach { display: grid; gap: var(--space-6); }
-/* Where the link blocks stack under the identity rather than sitting in
-   their own column, they are indented so they read as a second rank
-   instead of a continuation of the address. */
-@media (max-width: 51.99rem) { .reach { margin-left: 10%; } }
-@media (min-width: 34rem) { .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 52rem) { .reach { grid-template-columns: repeat(2, 11rem); gap: var(--space-7); } }
-.reach h3 { font-size: var(--t-small); font-weight: 400; color: var(--ink-soft); }
-.reach ul { margin-top: var(--space-3); display: grid; gap: var(--space-2);
-  font-size: var(--t-body); line-height: 1.6; }
 /* An address is a machine string, like the ORCID and the dates, and this
    page already sets machine strings in the instrument face. Every address
    on the page, not only the footer's. */
@@ -572,17 +551,16 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
    viewport width. -15% leaves that margin. Below 52rem the two footer
    columns stack and run full width, so the centre is no longer a gutter and
    the pull has to come back. */
-.plate { margin-top: calc(-6% - 48px); position: relative; z-index: 0; line-height: 0; }
+.plate { margin-top: -96px; position: relative; z-index: 0; line-height: 0; }
 /* The deep pull is a share of WIDTH, so on a short, wide viewport -- a phone
    held sideways -- it swallows the whole footer: at 844x390 it lifted the
    plate 256px into a block only about 230px tall. It is therefore gated on
    height as well as width, and a short window keeps the gentler pull. */
-@media (min-width: 52rem) and (min-height: 44rem) { .plate { margin-top: calc(-19% - 96px); } }
+
 /* The plate now rises an inch into the contact block, so the last profile
    link can land on the dark of the building. A paper halo keeps the words
    readable without putting a panel over the drawing. */
-#contact .foot-in, #contact .foot-in a { text-shadow: 0 0 7px var(--paper), 0 0 14px var(--paper); }
-.foot-in { position: relative; z-index: 1; }
+
 .plate img {
   display: block; width: 100%; height: auto;
   image-rendering: pixelated;   /* hard cells, never a resampled blur */
@@ -601,7 +579,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
     <a href="#work">Publications</a>
     <a href="#support">Funding</a>
     <a href="#background">Background</a>
-    <a href="#contact">Contact</a>
+    <a href="mailto:mmarte1@jh.edu">Contact</a>
     <a href="https://mjmarte.github.io/cv.pdf">CV</a>
   </nav>
 </header>
@@ -896,27 +874,6 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
 </main>
 
 <footer class="foot" id="contact">
-  <div class="foot-in page">
-    <div class="foot-id">
-      <p class="me">Manuel Jose Marte</p>
-      <p class="foot-where">Department of Neurology, Johns Hopkins University School of
-        Medicine, Baltimore, Maryland.</p>
-    </div>
-    <div class="reach">
-      <div>
-        <h3>Email</h3>
-        <ul><li><a href="mailto:mmarte1@jh.edu">mmarte1@jh.edu</a></li></ul>
-      </div>
-      <div>
-        <h3>Profiles</h3>
-        <ul>
-          <li><a href="https://scholar.google.com/citations?user=R3M1K-MAAAAJ">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0002-1837-601X">ORCID record</a></li>
-          <li><a href="https://github.com/mjmarte">GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
   <div class="plate">
 <!-- A 1-bit bitmap, 640px wide and 6KB, blown up with nearest-neighbour
          scaling. The whole picture is two states per cell: ink or paper,
