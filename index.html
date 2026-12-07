@@ -542,6 +542,10 @@ img { display: block; max-width: 100%; height: auto; }
   line-height: 1.7; color: var(--ink-soft); }
 
 .reach { display: grid; gap: var(--space-6); }
+/* Where the link blocks stack under the identity rather than sitting in
+   their own column, they are indented so they read as a second rank
+   instead of a continuation of the address. */
+@media (max-width: 51.99rem) { .reach { margin-left: 10%; } }
 @media (min-width: 34rem) { .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 52rem) { .reach { grid-template-columns: repeat(2, 11rem); gap: var(--space-7); } }
 .reach h3 { font-size: var(--t-small); font-weight: 400; color: var(--ink-soft); }
