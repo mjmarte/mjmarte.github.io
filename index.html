@@ -533,7 +533,9 @@ img { display: block; max-width: 100%; height: auto; }
 /* An address is a machine string, like the ORCID and the dates, and this
    page already sets machine strings in the instrument face. Every address
    on the page, not only the footer's. */
-a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
+/* ...except where the link is a word rather than the address itself, as in
+   the masthead nav, where it has to match the words beside it. */
+a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375em; }
 
 /* The plate bleeds, so it sits outside .page. The sky is cut away inside the
    file, so its top edge is the roofline and nothing here has to fade.
@@ -551,7 +553,11 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
    viewport width. -15% leaves that margin. Below 52rem the two footer
    columns stack and run full width, so the centre is no longer a gutter and
    the pull has to come back. */
-.plate { margin-top: -96px; position: relative; z-index: 0; line-height: 0; }
+/* The lift is a share of the width, because the plate's own height is a
+   fixed multiple of the width: a flat pixel pull that reads as an inch on a
+   desktop is most of the whole picture on a phone. Capped at 192px so it
+   does not keep growing on a very wide screen. */
+.plate { margin-top: max(-192px, -15%); position: relative; z-index: 0; line-height: 0; }
 /* The deep pull is a share of WIDTH, so on a short, wide viewport -- a phone
    held sideways -- it swallows the whole footer: at 844x390 it lifted the
    plate 256px into a block only about 230px tall. It is therefore gated on
