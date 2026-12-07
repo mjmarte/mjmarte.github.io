@@ -566,7 +566,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
    viewport width. -15% leaves that margin. Below 52rem the two footer
    columns stack and run full width, so the centre is no longer a gutter and
    the pull has to come back. */
-.plate { margin-top: -6%; position: relative; z-index: 0; line-height: 0; }
+.plate { margin-top: calc(-6% - 48px); position: relative; z-index: 0; line-height: 0; }
 @media (min-width: 52rem) { .plate { margin-top: calc(-19% - 96px); } }
 /* The plate now rises an inch into the contact block, so the last profile
    link can land on the dark of the building. A paper halo keeps the words
