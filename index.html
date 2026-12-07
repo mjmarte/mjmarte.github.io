@@ -527,7 +527,9 @@ img { display: block; max-width: 100%; height: auto; }
    onto paper and the blue arrives as a picture rather than as a ground: one
    plate at the foot of the page, bleeding off three edges, the way a sleeve
    prints the picture under the credits. */
-.foot { background-color: var(--paper); padding-top: var(--space-8); overflow: hidden; }
+/* No ground of its own: the body's dot screen runs straight through, so
+   there is no seam where the footer begins. */
+.foot { padding-top: var(--space-8); overflow: hidden; }
 .foot-in { display: grid; gap: var(--space-7); }
 @media (min-width: 52rem) {
   .foot-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-9); align-items: start; }
