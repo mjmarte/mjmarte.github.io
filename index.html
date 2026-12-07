@@ -277,6 +277,11 @@ img { display: block; max-width: 100%; height: auto; }
    read as a toolbar. Each carries its name for a screen reader and in the
    tooltip; nothing here depends on recognising a logo. The brand marks are
    the official ones; the document and the envelope are drawn here. */
+.find-me {
+  font-size: var(--t-small); color: var(--ink-soft);
+  margin-top: var(--space-6); margin-bottom: var(--space-2);
+}
+.find-me + .open-links { margin-top: 0; }
 .open-links {
   margin-top: var(--space-6);
   display: flex; gap: var(--space-5); flex-wrap: wrap; align-items: center;
@@ -629,6 +634,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
       and a B.A. from the <a href="https://arts-sciences.buffalo.edu/cds.html">University at Buffalo</a>.</p>
     <p class="open-bio">When I am not working, I am spending time with my family, shooting hoops, and
       <a href="https://oku.club/user/mjm">reading</a>.</p>
+    <p class="find-me">Find me:</p>
     <p class="open-links">
       <a class="cv-mark" href="https://mjmarte.github.io/cv.pdf" aria-label="Curriculum vitae" title="Curriculum vitae"><span aria-hidden="true">CV</span><span class="vh">Curriculum vitae</span></a>
       <a href="mailto:mmarte1@jh.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.9-7.47 4.67a1 1 0 0 1-1.06 0L4 9.9V17h16V9.9z"/></svg><span class="vh">Email</span></a>
