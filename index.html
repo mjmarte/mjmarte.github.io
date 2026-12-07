@@ -296,10 +296,30 @@ img { display: block; max-width: 100%; height: auto; }
 
 .areas { display: grid; gap: var(--space-5); }
 .area { display: grid; gap: var(--space-1); }
+/* Stacked, the image comes first and the caption follows it, the ordinary
+   reading order; side by side the caption rejoins the text column above. */
+.area > figure { order: 2; }
+.area > .figcap { order: 3; }
+@media (min-width: 68rem) { .area > figure, .area > .figcap { order: 0; } }
 .area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: 1.5; text-wrap: balance; }
 .area p { max-width: 60ch; text-wrap: pretty; }
 
 .area figure { margin: var(--space-2) 0 0; display: grid; gap: var(--space-3); }
+
+/* The caption sits in the TEXT column, under the paragraph it belongs to,
+   not under the image. The paragraphs here run about 135px and the figures
+   about 340; left as one grid row that mismatch opened 130-235px of empty
+   paper under every paragraph, which on a page this quiet reads as a thing
+   that failed to load rather than as margin. Moving the caption across
+   closes it from the text side instead of shrinking the figures, and what
+   air is left falls in the rail, where air is already the pattern. The
+   caption keeps its tie to the image through aria-describedby, since the
+   two are no longer parent and child. */
+.figcap {
+  font-size: var(--t-micro); line-height: 1.65; color: var(--ink-soft);
+  max-width: 60ch; margin-top: var(--space-2);
+  padding-left: var(--space-3); border-left: 1px solid var(--rule);
+}
 
 /* Each figure stands beside the paragraph it illustrates, in the same
    right-hand column as the marks and the Recent rail. The text column is
@@ -317,7 +337,6 @@ img { display: block; max-width: 100%; height: auto; }
   }
   .area > :not(figure) { grid-column: 1; }
   .area > figure { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
-  .area figcaption { max-width: none; }
 }
 /* min(), not a bare max-width: an <img> takes its intrinsic width
    clamped by max-width and does NOT shrink to its container, so at 32rem
@@ -333,6 +352,9 @@ img { display: block; max-width: 100%; height: auto; }
   .item { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
 }
 .item .yr { font-size: var(--t-micro); color: var(--ink-soft); }
+/* Under review and In preparation entries carry no year, and an empty
+   gutter beside a full one reads as a value that failed to render. */
+.item .yr:empty::before { content: "\2014"; }
 .item p { line-height: 1.55; text-wrap: pretty; max-width: 74ch; }
 .item .out { font-size: var(--t-small); color: var(--ink-soft); display: block; }
 .sub, .count { font-size: var(--t-micro); color: var(--ink-soft); }
@@ -348,7 +370,11 @@ img { display: block; max-width: 100%; height: auto; }
   margin: 0;
 }
 .group + .work { margin-top: var(--space-3); }
-.work + .more, .more + .group, .work + .group { margin-top: var(--space-5); }
+.more + .group, .work + .group { margin-top: var(--space-5); }
+/* No gap of its own above the link: summary already carries space-3, and
+   the two together pushed it far enough from the last entry to read as
+   belonging to the heading below instead. */
+.work + .more { margin-top: 0; }
 .more > summary {
   display: inline-block; list-style: none; cursor: pointer;
   margin-top: var(--space-3);
@@ -364,7 +390,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 .row { display: grid; gap: var(--space-1); }
 @media (min-width: 48rem) {
-  .row { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-4); }
+  /* 10rem, not 8: "Principal Investigator" and "Postdoctoral Trainee"
+     broke over a third line in the narrower column. */
+  .row { grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-4); }
 }
 .row .when { font-size: var(--t-micro); color: var(--ink-soft); line-height: 1.65; }
 .row h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: 1.5; text-wrap: balance; }
@@ -423,6 +451,18 @@ img { display: block; max-width: 100%; height: auto; }
   border-top: 1px solid var(--rule);
 }
 
+/* The row borrows the margin to its right with a negative end margin, and
+   between about 545px and 775px there is not enough margin there to borrow:
+   measured, the row ran up to 69px past the viewport, so McLean was sliced
+   through the middle of the word on a phone and Boston University lost the
+   right side of its keyline on a small tablet. Under 48.5rem the end margin
+   comes off and the marks come down, so the row wraps inside the page's own
+   padding instead of reaching past it. */
+@media (max-width: 48.5rem) {
+  .marks { margin-inline-end: 0; gap: var(--space-4) var(--space-5); }
+  .marks img { height: 30px; }
+  .marks .tall { height: 39px; }
+}
 .marks img {
   height: 40px; width: auto;
   filter: grayscale(1) contrast(0.9) opacity(0.55);
@@ -572,11 +612,11 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
             <p>Machine learning models integrating behavioral, demographic and structural-imaging features,
               including lesion-network disconnection, to forecast the magnitude, language and time course of
               recovery, from acute prognosis within days of stroke to chronic-phase treatment response.</p>
-          <figure>
-            <img src="assets/fig-prediction.jpg" alt="Acute-phase machine-learning pipeline: hierarchical feature sets, nested cross-validation and SHAP interpretation" width="2460" height="1681" loading="lazy">
-            <figcaption>Acute-phase prediction pipeline: hierarchical feature sets from clinical and
+          <p class="figcap" id="figcap-1">Acute-phase prediction pipeline: hierarchical feature sets from clinical and
               demographic variables through lesion volume, anatomy and network disconnection; nested
-              cross-validation; SHAP interpretation. From the acute-phase prediction study, in revision.</figcaption>
+              cross-validation; SHAP interpretation. From the acute-phase prediction study, in revision.</p>
+          <figure>
+            <img src="assets/fig-prediction.jpg" alt="Acute-phase machine-learning pipeline: hierarchical feature sets, nested cross-validation and SHAP interpretation" width="2460" height="1681" loading="lazy" aria-describedby="figcap-1">
           </figure>
           </div>
           <div class="area">
@@ -584,10 +624,10 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
             <p>Discourse-based and naturalistic multimodal measures, from connected-speech analysis to
               continuous affect rating, eye-tracking during movie-viewing and LLM-based discourse scoring,
               that expose residual deficits in patients standard criteria classify as recovered.</p>
+          <p class="figcap" id="figcap-2">Continuous valence ratings during naturalistic movie-viewing, persons with aphasia
+              against healthy controls. From the movie-viewing study, accepted in <em>Nature Communications</em>.</p>
           <figure>
-            <img src="assets/fig-valence.jpg" alt="Continuous emotional valence ratings during naturalistic movie-viewing, aphasia against healthy controls" width="2024" height="1517" loading="lazy">
-            <figcaption>Continuous valence ratings during naturalistic movie-viewing, persons with aphasia
-              against healthy controls. From the movie-viewing study, accepted in <em>Nature Communications</em>.</figcaption>
+            <img src="assets/fig-valence.jpg" alt="Continuous emotional valence ratings during naturalistic movie-viewing, aphasia against healthy controls" width="2024" height="1517" loading="lazy" aria-describedby="figcap-2">
           </figure>
           </div>
           <div class="area">
@@ -596,10 +636,10 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
               cross-language generalization; how structure such as cognate overlap refines assessment; whether
               a speaker&rsquo;s two languages draw on one integrated lexical-semantic system. A related line
               examines disparities in recovery, including area-level deprivation.</p>
+          <p class="figcap" id="figcap-3">Cross-language mechanisms in bilingual aphasia. Adapted from Russell-Meill, Marte,
+              et al., <em>Brain Sciences</em> (2025), CC BY.</p>
           <figure>
-            <img src="assets/fig-bilingual.jpg" alt="Cross-language mechanisms in bilingual aphasia: architecture, competition theories and observed generalization patterns" width="2490" height="1623" loading="lazy">
-            <figcaption>Cross-language mechanisms in bilingual aphasia. Adapted from Russell-Meill, Marte,
-              et al., <em>Brain Sciences</em> (2025), CC BY.</figcaption>
+            <img src="assets/fig-bilingual.jpg" alt="Cross-language mechanisms in bilingual aphasia: architecture, competition theories and observed generalization patterns" width="2490" height="1623" loading="lazy" aria-describedby="figcap-3">
           </figure>
           </div>
           <div class="area">
@@ -779,7 +819,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
           <li><span>Ph.D. 2025</span><b>Speech, Language &amp; Hearing Sciences, Boston University</b></li>
           <li><span>M.S. 2016</span><b>Communication Disorders, SUNY New Paltz</b></li>
           <li><span>B.A. 2014</span><b>Speech &amp; Hearing Science, University at Buffalo</b></li>
-          <li><span>Clinical</span><b>Speech-language pathologist, Northeast Center for Rehabilitation and Brain Injury</b></li>
+          <li><span>2016 to 2020</span><b>Speech-language pathologist, Northeast Center for Rehabilitation and Brain Injury</b></li>
         </ul>
       <div class="marks">
       <a href="https://www.hopkinsmedicine.org/som"><img class="tall" src="assets/jhm.png" alt="Johns Hopkins University School of Medicine" width="300" height="130" loading="lazy"></a>
@@ -839,7 +879,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
 
     <img src="assets/dome-640.png"
          alt="The Billings Building, Johns Hopkins Hospital, as a 1-bit bitmap"
-         width="640" height="234" loading="lazy" decoding="async">
+         width="640" height="234" decoding="async">
   </div>
 </footer>
 
