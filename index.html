@@ -54,6 +54,8 @@
   --t-micro: 0.875rem;
   --t-small: 0.9375rem;
   --t-body:  1.0625rem;
+  /* one step above the body, for the masthead and the opening statement */
+  --t-lede:  1.25rem;
   --lead: 1.6;
 
   /* The page is wider than the thing you read. The reading column stays
@@ -168,7 +170,7 @@ img { display: block; max-width: 100%; height: auto; }
   /* at body size, as the reference sets its own name: a monospaced face
      is wide, and at 19px the masthead and the nav no longer fitted on
      one line inside a 50rem page */
-  font-size: var(--t-body); font-weight: 500; color: var(--ink);
+  font-size: var(--t-lede); font-weight: 500; color: var(--ink);
   letter-spacing: -0.02em;
 }
 /* Years, dates and the run of "to present" rows: set in the instrument
@@ -258,10 +260,32 @@ img { display: block; max-width: 100%; height: auto; }
 .rail .when { font-size: var(--t-micro); color: var(--ink-soft); }
 .rail .row p + p { font-size: var(--t-small); line-height: 1.6; color: var(--ink-mid); max-width: none; }
 @media (max-width: 59.99rem) { .rail { max-width: 34rem; } }
+/* The page opened on a headline that stated the problem and a lede that
+   stated the response. One of the two had to lead, and the research
+   statement is the one that is his: it leads now, a shade larger than the
+   body and in the darker ink, and nothing stands above it. */
+.open-lead {
+  font-size: var(--t-lede); line-height: 1.45; color: var(--ink);
+  font-weight: 500; max-width: 46ch; text-wrap: pretty;
+  margin-bottom: var(--space-4);
+}
+
+/* Seven marks rather than seven words: the row was the only place on the
+   page where five link texts of different lengths sat in a line, and it
+   read as a toolbar. Each carries its name for a screen reader and in the
+   tooltip; nothing here depends on recognising a logo. The brand marks are
+   the official ones; the document and the envelope are drawn here. */
 .open-links {
-  margin-top: var(--space-5);
-  display: flex; gap: var(--space-5); flex-wrap: wrap;
-  font-size: var(--t-small);
+  margin-top: var(--space-6);
+  display: flex; gap: var(--space-5); flex-wrap: wrap; align-items: center;
+}
+.open-links a { display: inline-flex; color: var(--ink-soft); }
+.open-links svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+@media (hover: hover) { .open-links a:hover { color: var(--accent); } }
+.open-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.vh {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
 /* ---------- sections ---------- */
@@ -421,54 +445,35 @@ img { display: block; max-width: 100%; height: auto; }
    coloured part of the ramp and they went to 2.95:1 — the gradient has
    to be given its own room, not share it. */
 #background { padding-bottom: var(--space-7); }
-/* The four marks need about 45rem at this height and the reading column
-   is 34, so they run past it into the margin the page already leaves
-   empty rather than dropping Boston University onto a line of its own.
-   This is a NEGATIVE END MARGIN, not width:max-content. max-content made
-   the row's own width the widest thing in the grid track, the track grew
-   to it, and every other block in the section re-wrapped to that width —
-   so the education list and a paragraph each gained a line the moment
-   the logos' intrinsic sizes resolved, which happened on first scroll.
-   A negative margin never contributes to the track. */
 /* Four institutions, four house colours, on a page that otherwise holds two
-   inks. Stacked at full strength beside the opening they were the loudest
-   thing here and the first thing the eye went to, which is not what they are.
-   They close Background instead, the way a colophon closes a book: one row,
-   small, set in grey so they read as a credit rather than as decoration.
+   inks. They sit in the rail now, under Recent, as a 2x2 block: the rail is
+   where the page already puts its apparatus, and a square of four reads as a
+   set of affiliations rather than as a row of badges running off into the
+   margin. It also retires the machinery the old row needed -- a negative end
+   margin to borrow the space it overran, and a breakpoint to undo that
+   between 545 and 775px, where there was no margin left to borrow. A block
+   inside its own column cannot overrun anything.
+
+   Set small and in grey so they read as a credit, not as decoration.
    Hovering returns each mark to its real colours, which is also the honest
    way to show somebody else's trademark. */
 .marks {
-  display: flex; align-items: center; flex-wrap: wrap;
-  /* At 40px the four need about 590px and the reading column is 544, so the
-     row borrows the empty margin to its right rather than dropping Boston
-     University onto a line of its own. A NEGATIVE END MARGIN, never
-     width:max-content: max-content made the row the widest thing in the grid
-     track, the track grew to it, and every other block in the section
-     re-wrapped the moment the logos' intrinsic sizes resolved. */
-  margin-inline-end: calc(-1 * var(--space-9));
-  gap: var(--space-5);
-  margin-top: var(--space-7); padding-top: var(--space-5);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  align-items: center; justify-items: start;
+  margin-top: var(--space-6); padding-top: var(--space-5);
   border-top: 1px solid var(--rule);
 }
-
-/* The row borrows the margin to its right with a negative end margin, and
-   between about 545px and 775px there is not enough margin there to borrow:
-   measured, the row ran up to 69px past the viewport, so McLean was sliced
-   through the middle of the word on a phone and Boston University lost the
-   right side of its keyline on a small tablet. Under 48.5rem the end margin
-   comes off and the marks come down, so the row wraps inside the page's own
-   padding instead of reaching past it. */
-@media (max-width: 48.5rem) {
-  .marks { margin-inline-end: 0; gap: var(--space-4) var(--space-5); }
-  .marks img { height: 30px; }
-  .marks .tall { height: 39px; }
-}
+.marks a { display: block; max-width: 100%; }
+/* max-height with auto width, never a fixed height: the rail is 12rem at
+   60rem and 18rem above 68, so a cell runs from about 88 to 136px, and a
+   fixed height would push the wider marks past it. */
 .marks img {
-  height: 40px; width: auto;
+  width: auto; height: auto; max-width: 100%; max-height: 26px;
   filter: grayscale(1) contrast(0.9) opacity(0.55);
   transition: filter 160ms ease;
 }
-.marks .tall { height: 52px; }
+.marks .tall { max-height: 34px; }
 @media (hover: hover) { .marks a:hover img { filter: none; } }
 .marks a:focus-visible img { filter: none; }
 @media (prefers-reduced-motion: reduce) { .marks img { transition: none; } }
@@ -541,6 +546,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
     <a href="#support">Funding</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
+    <a href="https://mjmarte.github.io/cv.pdf">CV</a>
   </nav>
 </header>
 
@@ -556,9 +562,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
       <p class="open-role">Manuel Jose Marte, Ph.D., CCC-SLP. Postdoctoral Research Fellow,
         Dept. of Neurology, Johns Hopkins University.</p>
     </div>
-    <h1>Language disorders are among the most common and consequential sequelae of stroke,
-      yet the standard tools used to assess and predict recovery remain limited.</h1>
-    <p class="open-lede">My research applies computational methods to poststroke communication deficits
+    <p class="open-lead">My research applies computational methods to poststroke communication deficits
       to improve their assessment, enhance their treatment, and optimize their prognosis.</p>
     <p class="open-bio open-now">I am a Postdoctoral Research Fellow with Dr. <a href="https://score.jhmi.edu/director.html">Argye E. Hillis</a>
       in the <a href="https://score.jhmi.edu/index.html">SCORE Lab</a> (<a href="https://www.hopkinsmedicine.org/neurology-neurosurgery">Department of Neurology</a>,
@@ -579,11 +583,13 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
     <p class="open-bio">When I am not working, I am spending time with my family, shooting hoops, and
       <a href="https://oku.club/user/mjm">reading</a>.</p>
     <p class="open-links">
-      <a href="https://mjmarte.github.io/cv.pdf">Curriculum vitae</a>
-      <a href="mailto:mmarte1@jh.edu">mmarte1@jh.edu</a>
-      <a href="https://scholar.google.com/citations?user=R3M1K-MAAAAJ">Google Scholar</a>
-      <a href="https://bsky.app/profile/mjm.bsky.social">Bluesky</a>
-      <a href="https://twitter.com/manueljmarte">X</a>
+      <a href="https://mjmarte.github.io/cv.pdf" aria-label="Curriculum vitae" title="Curriculum vitae"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l4 4v16H6V2zm8 1.5V7h3.5L14 3.5zM8.5 12h7v1.4h-7V12zm0 3.3h7v1.4h-7v-1.4zM8.5 8.7h4v1.4h-4V8.7z"/></svg><span class="vh">Curriculum vitae</span></a>
+      <a href="mailto:mmarte1@jh.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.9-7.47 4.67a1 1 0 0 1-1.06 0L4 9.9V17h16V9.9z"/></svg><span class="vh">Email</span></a>
+      <a href="https://scholar.google.com/citations?user=R3M1K-MAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span class="vh">Google Scholar</span></a>
+      <a href="https://orcid.org/0000-0002-1837-601X" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span class="vh">ORCID</span></a>
+      <a href="https://github.com/mjmarte" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="vh">GitHub</span></a>
+      <a href="https://bsky.app/profile/mjm.bsky.social" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg><span class="vh">Bluesky</span></a>
+      <a href="https://twitter.com/manueljmarte" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="vh">X</span></a>
     </p>
       </div>
       <aside class="rail" id="recent" aria-label="Recent">
@@ -597,6 +603,12 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
             <p>Featured in <em>The Scientist</em>&rsquo;s <a href="https://www.the-scientist.com/postdoc-portrait-manuel-jose-marte-73281">Postdoc Portrait</a> series.</p></div>
           <div class="row"><p class="when">Sep 2026</p>
             <p>Awarded the Barbara Martin Aphasia Research Grant.</p></div>
+        </div>
+        <div class="marks">
+      <a href="https://www.hopkinsmedicine.org/som"><img class="tall" src="assets/jhm.png" alt="Johns Hopkins University School of Medicine" width="300" height="130" loading="lazy"></a>
+      <a href="https://www.kennedykrieger.org"><img src="assets/kki.svg" alt="Kennedy Krieger Institute" width="200" height="60" loading="lazy"></a>
+      <a href="https://bakerlab.mclean.harvard.edu/manuel-marte-bio/"><img src="assets/mclean.svg" alt="McLean Hospital" width="200" height="60" loading="lazy"></a>
+      <a href="https://www.bu.edu/cbr/"><img src="assets/bu.svg" alt="Boston University" width="200" height="60" loading="lazy"></a>
         </div>
         </aside>
     </div>
@@ -821,12 +833,6 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
           <li><span>B.A. 2014</span><b>Speech &amp; Hearing Science, University at Buffalo</b></li>
           <li><span>2016 to 2020</span><b>Speech-language pathologist, Northeast Center for Rehabilitation and Brain Injury</b></li>
         </ul>
-      <div class="marks">
-      <a href="https://www.hopkinsmedicine.org/som"><img class="tall" src="assets/jhm.png" alt="Johns Hopkins University School of Medicine" width="300" height="130" loading="lazy"></a>
-      <a href="https://www.kennedykrieger.org"><img src="assets/kki.svg" alt="Kennedy Krieger Institute" width="200" height="60" loading="lazy"></a>
-      <a href="https://bakerlab.mclean.harvard.edu/manuel-marte-bio/"><img src="assets/mclean.svg" alt="McLean Hospital" width="200" height="60" loading="lazy"></a>
-      <a href="https://www.bu.edu/cbr/"><img src="assets/bu.svg" alt="Boston University" width="200" height="60" loading="lazy"></a>
-      </div>
       </div>
     </div>
   </section>
@@ -839,8 +845,6 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
       <p class="me">Manuel Jose Marte</p>
       <p class="foot-where">Department of Neurology, Johns Hopkins University School of
         Medicine, Baltimore, Maryland.</p>
-      <p class="foot-legal">Manuel Jose Marte, 2026. ORCID
-        <a href="https://orcid.org/0000-0002-1837-601X">0000-0002-1837-601X</a>.</p>
     </div>
     <div class="reach">
       <div>
