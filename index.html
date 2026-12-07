@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel Jose Marte</title>
+<meta name="description" content="Manuel Jose Marte, Ph.D. Postdoctoral Research Fellow, SCORE Lab, Department of Neurology, Johns Hopkins University. Computational prediction and measurement of language recovery after stroke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   Sato's grammar, in Hopkins colour. The page is paper from the
+   masthead down and spends its colour once, at the foot, where a line
+   engraving of the hospital bleeds off three edges under the credits.
+   The gradient that used to close the page is in the history; the
+   plate does that work now, and does it as a picture rather than a
+   ground, so no word on the page is light-on-dark.
+------------------------------------------------------------------ */
+
+:root {
+  --paper:     oklch(99.3% 0.003 92);
+  --ink:       oklch(24%   0.018 260);
+  --ink-mid:   oklch(36%   0.016 260);
+  --ink-soft:  oklch(46%   0.014 260);
+  --rule:      oklch(88%   0.003 92);
+  --image-edge: oklch(24%  0.018 260 / 0.12);
+
+  /* Johns Hopkins, measured from the brand hexes rather than guessed:
+     Heritage Blue #002D72 is oklch(32% 0.128 260) and Spirit Blue
+     #68ACE5 is oklch(72.2% 0.108 245). One anchor hue, a 15 degree arc. */
+  --heritage:  oklch(32%   0.128 260);
+  --spirit:    oklch(72.2% 0.108 245);
+  --accent:    oklch(32%   0.128 260);
+  --accent-lit:oklch(45%   0.124 252);
+
+  --screen:    rgba(0, 45, 114, 0.06);  /* the dot screen, calibrated to 1.6/255 against the paper */
+  --select:    oklch(88% 0.040 243);
+
+  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
+  --space-4: 1rem;     --space-5: 1.375rem; --space-6: 2rem;
+  --space-7: 2.75rem;  --space-8: 4rem;     --space-9: 6rem;
+
+  /* Zen Kaku Gothic New carried the Japanese-print idiom, but its Latin
+     is drawn for display: open counters, a modest x-height, and at
+     reading size the page asked to be squinted at. Inter is drawn for
+     screens at text size and is what the reference sets. */
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* the instrument face: the name, and every number the page reports */
+  --font-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Back up to 17 on 27. Chasing the reference's 14px was chasing a
+     number: his lines are five words long and ours are citations. */
+  --t-micro: 0.875rem;
+  --t-small: 0.9375rem;
+  --t-body:  1.0625rem;
+  --lead: 1.6;
+
+  /* The page is wider than the thing you read. The reading column stays
+     at the reference's own 34.375rem, and the extra width is a single
+     right-hand column that the Recent rail, the institutional marks and
+     the research figures all share, on one left edge. */
+  --page: 68rem;
+  /* The opening used 34 + 2 + 24 = 60rem inside a 68rem page, so eight rems
+     of the container were never spent. The reading column takes six of them
+     and Recent gives back six: the text column is what was feeling dense,
+     and the rail was the widest thing on the page that did not need to be.
+     Prose does not run to the full width either way, because the paragraphs
+     carry their own 60-62ch caps; what gains is the publication list, which
+     has no cap and was wrapping every second entry. */
+  --measure: 40rem;
+  --aside: 18rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  /* One horizon, not two. The page opens on paper with a pale wash across
+     the masthead and closes on the field: the gradient signs the page
+     instead of framing it, and no word on the page is light-on-dark until
+     the last screen. */
+  /* The top wash is gone. It had already been reduced to a tint, and a
+     tint is a thing you notice deciding whether you noticed it. The page
+     is flat paper from the masthead down and spends its colour once, at
+     the close. */
+  /* The close read as an edge rather than a horizon: paper to the deep
+     field inside 256px is a boundary, however carefully it is stopped.
+     The fix is distance, not stops. */
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: var(--t-body);
+  line-height: var(--lead);
+  color: var(--ink-mid);
+  background-color: var(--paper);
+  /* The screen goes on the ground, not on an overlay: a fixed overlay paints
+     above static content, and the old one only got away with it because
+     soft-light made it nearly nothing. */
+  background-image: radial-gradient(var(--screen) 0.5px, transparent 0.55px);
+  background-size: 3px 3px;
+  font-synthesis-weight: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* This was fractal noise, there to keep the old top-to-bottom gradient from
+   banding. The gradient is gone, so the noise was vestigial. It is now a
+   regular 3px dot screen instead: the page closes on a plate that is
+   literally a cut raster, and the same raster running under everything ties
+   the two together. It has to stay under the threshold of notice -- measured
+   at 1 unit of 255 against the paper -- or it is just dirt. */
+.grain {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  display: none;
+}
+
+h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* A weight is a number against a face, not an absolute: Zen Kaku's 500
+   read as bold, Inter's reads as medium. 600 restores the weight the
+   links were asked to have. */
+a { color: var(--accent); font-weight: 600; text-decoration: none; }
+@media (hover: hover) {
+  a:hover { color: var(--accent-lit); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+}
+a:active { color: var(--accent-lit); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--select); color: var(--ink); }
+/* A jump from the contents used to drop each heading flush against the top
+   of the window, with nothing above it to say where it had landed. */
+:target, [id] { scroll-margin-top: var(--space-6); }
+
+em { font-style: italic; }
+b, strong { font-weight: 600; color: var(--ink); }
+img { display: block; max-width: 100%; height: auto; }
+
+.skip {
+  position: absolute; inset-inline-start: -9999px;
+  background: var(--paper); color: var(--ink);
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--ink);
+}
+.skip:focus { inset-inline-start: var(--gutter); inset-block-start: var(--space-4); z-index: 10; }
+
+.page {
+  position: relative; z-index: 1;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- the top line, in ink on the wash ---------- */
+
+.top {
+  display: flex; align-items: baseline; gap: var(--space-5);
+  flex-wrap: wrap;
+  padding-block: var(--space-5) var(--space-6);
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+}
+.top .me {
+  font-family: var(--font-data);
+  /* at body size, as the reference sets its own name: a monospaced face
+     is wide, and at 19px the masthead and the nav no longer fitted on
+     one line inside a 50rem page */
+  font-size: var(--t-body); font-weight: 500; color: var(--ink);
+  letter-spacing: -0.02em;
+}
+/* Years, dates and the run of "to present" rows: set in the instrument
+   face, where tabular figures line up down the column by construction
+   rather than by the body face's tnum feature. */
+.item .yr, .rail .when, .ed span { font-family: var(--font-data); letter-spacing: -0.01em; }
+.top nav { display: flex; gap: var(--space-4); margin-inline-start: auto; flex-wrap: wrap; }
+.top a { color: var(--accent); font-weight: 400; font-size: var(--t-body); }
+@media (hover: hover) { .top a:hover { color: var(--accent-lit); text-decoration: none; } }
+/* on a phone the nav wraps, and at the shared 1.375rem gap the two rows
+   sat 51px apart: a line's leading plus the gap. Row and column are set
+   apart so the wrap closes up without crowding the links side to side. */
+@media (max-width: 36rem) {
+  .top { padding-block: var(--space-3) var(--space-5); row-gap: var(--space-2); }
+  .top nav { margin-inline-start: 0; row-gap: var(--space-1); column-gap: var(--space-4); }
+}
+
+/* ---------- the field ---------- */
+
+.open { padding-block: var(--space-6) var(--space-6); }
+.open-grid { display: grid; gap: var(--space-7); }
+@media (min-width: 60rem) {
+  .open-grid { grid-template-columns: minmax(0, 1fr) 12rem; gap: var(--space-6); align-items: start; }
+}
+@media (min-width: 68rem) {
+  .open-grid { grid-template-columns: var(--measure) var(--aside); }
+}
+/* The portrait leads the column it belongs to, on the same left margin as
+   the headline, rather than floating free in the corner of the gradient. */
+.portrait {
+  /* 9.5rem is the ceiling the source sets: 152px at twice the pixel density
+     is 304px, inside profile.jpg's 400px, and the hover clips are only
+     300px across their short side. Larger than this and they soften. */
+  position: relative; width: 9.5rem; aspect-ratio: 1;
+  margin-bottom: var(--space-5);
+  border-radius: 50%; overflow: hidden;
+}
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the clip is laid over the still and faded in on hover. With scripting
+   off, or with motion refused, the still is all there is. */
+.portrait .p-move { opacity: 0; transition: opacity 240ms ease-out; }
+@media (hover: hover) { .portrait:hover .p-move { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .portrait .p-move { transition-duration: 1ms; } }
+.open h1 {
+  font-size: var(--t-body);
+  font-weight: 500; line-height: 1.6; letter-spacing: 0;
+  color: var(--ink); max-width: 60ch; text-wrap: pretty;
+}
+/* the three questions the work is organised around, where they sit on his
+   own Research page rather than in the opening */
+.ident { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+@media (min-width: 34rem) {
+  .ident { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5); align-items: center; }
+}
+.ident .portrait { margin-bottom: 0; }
+.open-role {
+  font-size: var(--t-small); line-height: 1.65;
+  color: var(--ink); max-width: 42ch;
+}
+.open-lede { margin-top: var(--space-4); max-width: 60ch; text-wrap: pretty; }
+.open-bio { margin-top: var(--space-4); max-width: 62ch; text-wrap: pretty; color: var(--ink-mid); }
+.open-now { color: var(--ink); }
+/* The rail used to start 9rem down, to clear the saturated part of the
+   top band. With the band gone it has nothing to clear and that drop was
+   just a hole in the corner of the page: it now starts level with the
+   portrait. */
+.rail { min-width: 0; }
+@media (min-width: 60rem) { .rail { padding-top: var(--space-1); } }
+/* a row in the rail stacks, or a 13rem column breaks every line into words */
+.rail .row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+/* Recent was set as a smaller copy of a section heading -- same weight,
+   same colour, one size down -- so it read as a quieter part of the same
+   thing rather than as a different kind of thing. It is a dated log, and
+   the page already has an idiom for dated things: the mono face, which
+   the years, the entry dates and the name in the footer are all set in.
+   Putting the heading in that face, spaced and in caps over a hairline,
+   says "this is a feed" before a word of it is read. */
+.rail h2 {
+  font-family: var(--font-data);
+  font-size: 0.75rem; font-weight: 500; color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+.rail-in { display: grid; gap: var(--space-5); margin-top: var(--space-4); }
+.rail .row { gap: var(--space-1); }
+.rail .when { font-size: var(--t-micro); color: var(--ink-soft); }
+.rail .row p + p { font-size: var(--t-small); line-height: 1.6; color: var(--ink-mid); max-width: none; }
+@media (max-width: 59.99rem) { .rail { max-width: 34rem; } }
+.open-links {
+  margin-top: var(--space-5);
+  display: flex; gap: var(--space-5); flex-wrap: wrap;
+  font-size: var(--t-small);
+}
+
+/* ---------- sections ---------- */
+
+/* The heading sits above its section, not in a label column beside it.
+   The column was the page's most editorial gesture and the first thing
+   that read as laid out rather than written.
+   Taking it away left the text starting at the left gutter while the rules
+   still ran the full 60rem, so each section read as a short column adrift
+   in a wide page. The rule moved onto the column itself: rule, heading and
+   prose now share one left edge AND one right edge, and the page's extra
+   width is spent only where something uses it, on the rail beside the
+   opening. */
+.sec { padding-block: 0 var(--space-4); }
+.sec-in {
+  display: grid; gap: var(--space-3);
+  max-width: var(--measure);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-4);
+}
+/* The section label is a label, not a title: the reference sets its
+   h2 at body size in the same grey as its secondary text, and the page
+   reads as one surface instead of five chapters. */
+.sec-mark h2 { font-size: var(--t-body); font-weight: 500; color: var(--ink-soft); line-height: 1.5; text-wrap: balance; }
+/* The authorship key belongs with the label it explains, not loose in the
+   middle of the list between Published and Under review, where it read as
+   a footnote to the three entries above it rather than to all of them. */
+.sec-mark .sub { margin-top: var(--space-1); }
+.sec-body { display: grid; gap: var(--space-4); min-width: 0; }
+.prose { max-width: 62ch; text-wrap: pretty; }
+.prose + .prose { margin-top: var(--space-3); }
+
+.areas { display: grid; gap: var(--space-5); }
+.area { display: grid; gap: var(--space-1); }
+.area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: 1.5; text-wrap: balance; }
+.area p { max-width: 60ch; text-wrap: pretty; }
+
+.area figure { margin: var(--space-2) 0 0; display: grid; gap: var(--space-3); }
+
+/* Each figure stands beside the paragraph it illustrates, in the same
+   right-hand column as the marks and the Recent rail. The text column is
+   untouched at 34rem; the figure column is borrowed from the page's own
+   padding with a negative end margin, so nothing can overflow the
+   viewport. Under 68rem there is no room for it and the figure goes back
+   under its paragraph, where it is wider and easier to read. */
+@media (min-width: 68rem) {
+  .area {
+    display: grid;
+    grid-template-columns: var(--measure) var(--aside);
+    column-gap: var(--space-6);
+    margin-inline-end: calc((var(--aside) + var(--space-6)) * -1);
+    align-items: start;
+  }
+  .area > :not(figure) { grid-column: 1; }
+  .area > figure { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
+  .area figcaption { max-width: none; }
+}
+/* min(), not a bare max-width: an <img> takes its intrinsic width
+   clamped by max-width and does NOT shrink to its container, so at 32rem
+   every figure was 512px wide inside a 350px column on a phone and the
+   right of it was being clipped by the page's overflow rule. The same
+   bug put a 512px figure in the 384px aside column. */
+.area figure img { max-width: min(32rem, 100%); outline: 1px solid var(--image-edge); outline-offset: -1px; }
+.area figcaption { font-size: var(--t-micro); line-height: 1.65; color: var(--ink-soft); max-width: 64ch; }
+
+.work { display: grid; gap: var(--space-3); }
+.item { display: grid; gap: var(--space-1); }
+@media (min-width: 48rem) {
+  .item { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
+}
+.item .yr { font-size: var(--t-micro); color: var(--ink-soft); }
+.item p { line-height: 1.55; text-wrap: pretty; max-width: 74ch; }
+.item .out { font-size: var(--t-small); color: var(--ink-soft); display: block; }
+.sub, .count { font-size: var(--t-micro); color: var(--ink-soft); }
+
+/* Three classes of work, three at a time. The list ran 25 deep and was
+   the longest thing on the page by a wide margin; the rest is one press
+   away, and with scripting off <details> still opens, which a toggle
+   built out of a button would not. */
+.group {
+  font-family: var(--font-data);
+  font-size: var(--t-micro); font-weight: 500; color: var(--ink-soft);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.group + .work { margin-top: var(--space-3); }
+.work + .more, .more + .group, .work + .group { margin-top: var(--space-5); }
+.more > summary {
+  display: inline-block; list-style: none; cursor: pointer;
+  margin-top: var(--space-3);
+  font-size: var(--t-small); font-weight: 500; color: var(--accent);
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: "+ "; }
+.more[open] > summary::before { content: "\2212 "; }
+.more[open] .more-on, .more:not([open]) .more-off { display: none; }
+.more > .work { margin-top: var(--space-4); }
+@media (hover: hover) { .more > summary:hover { color: var(--accent-lit); } }
+.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.row { display: grid; gap: var(--space-1); }
+@media (min-width: 48rem) {
+  .row { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-4); }
+}
+.row .when { font-size: var(--t-micro); color: var(--ink-soft); line-height: 1.65; }
+.row h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: 1.5; text-wrap: balance; }
+.row p { font-size: var(--t-body); color: var(--ink-mid); max-width: 58ch; }
+
+.ed { display: grid; gap: var(--space-2); }
+.ed li { display: grid; gap: 0; }
+@media (min-width: 48rem) {
+  /* "2026 to present" in a monospaced face is 15 fixed advances wide and
+     broke over two lines in the 8rem column it fitted in proportionally. */
+  .ed li { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
+}
+.ed span { font-size: var(--t-micro); color: var(--ink-soft); }
+.ed b { font-size: var(--t-body); font-weight: 400; color: var(--ink-mid); line-height: 1.6; }
+
+/* The marks carry their own colours, which only hold on paper: scarlet,
+   purple and navy all disappear into Heritage Blue. So the row sits above the
+   education list rather than closing the section, which keeps it clear of the
+   closing band entirely. */
+/* the last rows of the list sit on the band's approach, so the section ends
+   with a little more clearance than the others */
+/* The blank between the last line of Background and Contact IS the
+   horizon: it is the only stretch of the page with no text in it, so it
+   is the only stretch the descent can happen in. Shortening the page by
+   folding the publication lists pulled the education rows down into the
+   coloured part of the ramp and they went to 2.95:1 — the gradient has
+   to be given its own room, not share it. */
+#background { padding-bottom: var(--space-7); }
+/* The four marks need about 45rem at this height and the reading column
+   is 34, so they run past it into the margin the page already leaves
+   empty rather than dropping Boston University onto a line of its own.
+   This is a NEGATIVE END MARGIN, not width:max-content. max-content made
+   the row's own width the widest thing in the grid track, the track grew
+   to it, and every other block in the section re-wrapped to that width —
+   so the education list and a paragraph each gained a line the moment
+   the logos' intrinsic sizes resolved, which happened on first scroll.
+   A negative margin never contributes to the track. */
+/* Four institutions, four house colours, on a page that otherwise holds two
+   inks. Stacked at full strength beside the opening they were the loudest
+   thing here and the first thing the eye went to, which is not what they are.
+   They close Background instead, the way a colophon closes a book: one row,
+   small, set in grey so they read as a credit rather than as decoration.
+   Hovering returns each mark to its real colours, which is also the honest
+   way to show somebody else's trademark. */
+.marks {
+  display: flex; align-items: center; flex-wrap: wrap;
+  /* At 40px the four need about 590px and the reading column is 544, so the
+     row borrows the empty margin to its right rather than dropping Boston
+     University onto a line of its own. A NEGATIVE END MARGIN, never
+     width:max-content: max-content made the row the widest thing in the grid
+     track, the track grew to it, and every other block in the section
+     re-wrapped the moment the logos' intrinsic sizes resolved. */
+  margin-inline-end: calc(-1 * var(--space-9));
+  gap: var(--space-5);
+  margin-top: var(--space-7); padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.marks img {
+  height: 40px; width: auto;
+  filter: grayscale(1) contrast(0.9) opacity(0.55);
+  transition: filter 160ms ease;
+}
+.marks .tall { height: 52px; }
+@media (hover: hover) { .marks a:hover img { filter: none; } }
+.marks a:focus-visible img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .marks img { transition: none; } }
+
+/* ---------- the close ---------- */
+
+/* The page used to end on a field of Heritage Blue with Contact set in light
+   type inside it. The engraving carries the colour now, so Contact comes back
+   onto paper and the blue arrives as a picture rather than as a ground: one
+   plate at the foot of the page, bleeding off three edges, the way a sleeve
+   prints the picture under the credits. */
+.foot { background-color: var(--paper); padding-top: var(--space-8); overflow: hidden; }
+.foot-in { display: grid; gap: var(--space-7); }
+@media (min-width: 52rem) {
+  .foot-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-9); align-items: start; }
+}
+.foot-id .me { font-family: var(--font-data); font-size: var(--t-body);
+  font-weight: 500; color: var(--ink); letter-spacing: -0.02em; }
+.foot-where { margin-top: var(--space-3); font-size: var(--t-small);
+  line-height: 1.65; color: var(--ink-mid); max-width: 32ch; text-wrap: pretty; }
+.foot-legal { margin-top: var(--space-5); font-size: var(--t-micro);
+  line-height: 1.7; color: var(--ink-soft); }
+
+.reach { display: grid; gap: var(--space-6); }
+@media (min-width: 34rem) { .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 52rem) { .reach { grid-template-columns: repeat(2, 11rem); gap: var(--space-7); } }
+.reach h3 { font-size: var(--t-small); font-weight: 400; color: var(--ink-soft); }
+.reach ul { margin-top: var(--space-3); display: grid; gap: var(--space-2);
+  font-size: var(--t-body); line-height: 1.6; }
+/* An address is a machine string, like the ORCID and the dates, and this
+   page already sets machine strings in the instrument face. Every address
+   on the page, not only the footer's. */
+a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
+
+/* The plate bleeds, so it sits outside .page. The sky is cut away inside the
+   file, so its top edge is the roofline and nothing here has to fade.
+
+   It is pulled up into the footer rather than parked under it. Down to
+   almost half its height the only ink is the spire and the dome, and those
+   sit between x 0.46 and 0.55 -- dead centre, which is the gutter between
+   the identity block and the link columns. So the spire rises BETWEEN the
+   two columns and nothing collides. The pull is a percentage because CSS
+   resolves that against the container's width and the plate's height is a
+   fixed multiple of it: one number holds on a phone and on a desktop. */
+/* Measured ceiling on this: the ink stays inside x 0.45..0.56 down to 52%
+   of the plate's height and only spreads to the full width at 56%. The pull
+   must therefore keep the last line of text above 52% x 0.335 = 0.174 of the
+   viewport width. -15% leaves that margin. Below 52rem the two footer
+   columns stack and run full width, so the centre is no longer a gutter and
+   the pull has to come back. */
+.plate { margin-top: -6%; position: relative; z-index: 0; line-height: 0; }
+@media (min-width: 52rem) { .plate { margin-top: -19%; } }
+.foot-in { position: relative; z-index: 1; }
+.plate img {
+  display: block; width: 100%; height: auto;
+  image-rendering: pixelated;   /* hard cells, never a resampled blur */
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top page">
+  <span class="me">Manuel Jose Marte</span>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#work">Publications</a>
+    <a href="#support">Funding</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="open page">
+    <div class="open-grid">
+      <div>
+    <div class="ident">
+      <div class="portrait" id="portrait">
+        <img class="p-still" src="assets/profile.jpg" alt="Manuel Jose Marte" width="400" height="400">
+      </div>
+      <p class="open-role">Manuel Jose Marte, Ph.D., CCC-SLP. Postdoctoral Research Fellow,
+        Dept. of Neurology, Johns Hopkins University.</p>
+    </div>
+    <h1>Language disorders are among the most common and consequential sequelae of stroke,
+      yet the standard tools used to assess and predict recovery remain limited.</h1>
+    <p class="open-lede">My research applies computational methods to poststroke communication deficits
+      to improve their assessment, enhance their treatment, and optimize their prognosis.</p>
+    <p class="open-bio open-now">I am a Postdoctoral Research Fellow with Dr. <a href="https://score.jhmi.edu/director.html">Argye E. Hillis</a>
+      in the <a href="https://score.jhmi.edu/index.html">SCORE Lab</a> (<a href="https://www.hopkinsmedicine.org/neurology-neurosurgery">Department of Neurology</a>,
+      Johns Hopkins University) and a T32 NRSA Fellow at <a href="https://www.kennedykrieger.org">Kennedy Krieger Institute</a>.
+      Here, I apply natural language processing, large language models, machine learning, and
+      neuroimaging to study poststroke language function along multiple levels and across the
+      trajectory of recovery.</p>
+    <p class="open-bio">I completed my Ph.D. in <a href="https://www.bu.edu/sargent/academics/departments-programs/speech-language-hearing-sciences/phd-in-slhs/">Speech, Language &amp; Hearing Sciences</a>,
+      working with Dr. <a href="https://www.bu.edu/sargent/profile/swathi-kiran-ph-d-ccc-slp/">Swathi Kiran</a>
+      (<a href="https://www.bu.edu/cbr/">Center for Brain Recovery</a>, Boston University) and Dr.
+      <a href="https://ogephd.hms.harvard.edu/people/einat-liebenthal">Einat Liebenthal</a>
+      (<a href="https://bakerlab.mclean.harvard.edu/institute-for-technology-in-psychiatry/">Institute for Technology in Psychiatry</a>,
+      McLean Hospital, Harvard Medical School).</p>
+    <p class="open-bio">Previously, I worked as a speech-language pathologist specializing in TBI and
+      stroke neurorehabilitation at the <a href="https://www.northeastcenter.com">Northeast Center for
+      Rehabilitation and Brain Injury</a>. I hold an M.S. from <a href="https://www.newpaltz.edu/commdis/">SUNY New Paltz</a>
+      and a B.A. from the <a href="https://arts-sciences.buffalo.edu/cds.html">University at Buffalo</a>.</p>
+    <p class="open-bio">When I am not working, I am spending time with my family, shooting hoops, and
+      <a href="https://oku.club/user/mjm">reading</a>.</p>
+    <p class="open-links">
+      <a href="https://mjmarte.github.io/cv.pdf">Curriculum vitae</a>
+      <a href="mailto:mmarte1@jh.edu">mmarte1@jh.edu</a>
+      <a href="https://scholar.google.com/citations?user=R3M1K-MAAAAJ">Google Scholar</a>
+      <a href="https://bsky.app/profile/mjm.bsky.social">Bluesky</a>
+      <a href="https://twitter.com/manueljmarte">X</a>
+    </p>
+      </div>
+      <aside class="rail" id="recent" aria-label="Recent">
+        <h2>Recent</h2>
+        <div class="rail-in">
+          <div class="row"><p class="when">Nov 2026</p>
+            <p><a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Altered emotional reactivity in aphasia</a> accepted in <em>Nature Communications</em>.</p></div>
+          <div class="row"><p class="when">Nov 2026</p>
+            <p>Trainee Professional Development Award and a poster at <em>Neuroscience 2026</em>.</p></div>
+          <div class="row"><p class="when">Oct 2026</p>
+            <p>Featured in <em>The Scientist</em>&rsquo;s <a href="https://www.the-scientist.com/postdoc-portrait-manuel-jose-marte-73281">Postdoc Portrait</a> series.</p></div>
+          <div class="row"><p class="when">Sep 2026</p>
+            <p>Awarded the Barbara Martin Aphasia Research Grant.</p></div>
+        </div>
+        </aside>
+    </div>
+  </section>
+
+  <section class="sec page" id="research">
+    <div class="sec-in">
+      <div class="sec-mark"><h2>Research</h2></div>
+      <div class="sec-body">
+        <div class="areas">
+          <div class="area">
+            <h3>Computational prediction of recovery</h3>
+            <p>Machine learning models integrating behavioral, demographic and structural-imaging features,
+              including lesion-network disconnection, to forecast the magnitude, language and time course of
+              recovery, from acute prognosis within days of stroke to chronic-phase treatment response.</p>
+          <figure>
+            <img src="assets/fig-prediction.jpg" alt="Acute-phase machine-learning pipeline: hierarchical feature sets, nested cross-validation and SHAP interpretation" width="2460" height="1681" loading="lazy">
+            <figcaption>Acute-phase prediction pipeline: hierarchical feature sets from clinical and
+              demographic variables through lesion volume, anatomy and network disconnection; nested
+              cross-validation; SHAP interpretation. From the acute-phase prediction study, in revision.</figcaption>
+          </figure>
+          </div>
+          <div class="area">
+            <h3>Measurement beyond standardized assessment</h3>
+            <p>Discourse-based and naturalistic multimodal measures, from connected-speech analysis to
+              continuous affect rating, eye-tracking during movie-viewing and LLM-based discourse scoring,
+              that expose residual deficits in patients standard criteria classify as recovered.</p>
+          <figure>
+            <img src="assets/fig-valence.jpg" alt="Continuous emotional valence ratings during naturalistic movie-viewing, aphasia against healthy controls" width="2024" height="1517" loading="lazy">
+            <figcaption>Continuous valence ratings during naturalistic movie-viewing, persons with aphasia
+              against healthy controls. From the movie-viewing study, accepted in <em>Nature Communications</em>.</figcaption>
+          </figure>
+          </div>
+          <div class="area">
+            <h3>Bilingual and multilingual aphasia</h3>
+            <p>How bilingual language experience and demographic factors shape treatment response and
+              cross-language generalization; how structure such as cognate overlap refines assessment; whether
+              a speaker&rsquo;s two languages draw on one integrated lexical-semantic system. A related line
+              examines disparities in recovery, including area-level deprivation.</p>
+          <figure>
+            <img src="assets/fig-bilingual.jpg" alt="Cross-language mechanisms in bilingual aphasia: architecture, competition theories and observed generalization patterns" width="2490" height="1623" loading="lazy">
+            <figcaption>Cross-language mechanisms in bilingual aphasia. Adapted from Russell-Meill, Marte,
+              et al., <em>Brain Sciences</em> (2025), CC BY.</figcaption>
+          </figure>
+          </div>
+          <div class="area">
+            <h3>Targeted neuromodulation</h3>
+            <p>I am currently leading development of a waitlist-controlled randomized trial that stages
+              cerebellar neuromodulation by algorithmic prediction, and administering high-definition
+              transcranial direct current stimulation to acute stroke patients in the Emergency
+              Department.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec page" id="work">
+    <div class="sec-in">
+      <div class="sec-mark"><h2>Publications</h2>
+        <p class="sub">&#8225; shared first authorship. * student mentee.</p></div>
+      <div class="sec-body">
+        <p class="group">Published</p>
+        <ul class="work">
+          <li class="item"><span class="yr">accepted</span>
+            <p>Liebenthal, E., Girard, J. M., <b>Marte, M. J.</b>, Wei, X., &amp; Tie, Y. <a href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">A naturalistic database for understanding individual differences in affective responses to movie clips.</a>
+              <span class="out"><em>Scientific Data</em>. <a href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">Preprint</a></span></p>
+          </li>
+          <li class="item"><span class="yr">accepted</span>
+            <p><b>Marte, M. J.</b>, Gillis, B., Wei, X., Galvin, C., Rigolo, L., Tie, Y., Kiran, S., &amp; Liebenthal, E. <a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Altered emotional reactivity in aphasia during naturalistic movie-viewing.</a>
+              <span class="out"><em>Nature Communications</em>. <a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Preprint</a></span></p>
+          </li>
+          <li class="item"><span class="yr">2026</span>
+            <p><b>Marte, M. J.</b>, Chaves, M.<sup>*</sup>, Kelly, L., Diaz-Carr, I., Neal, V., Stockbridge, M. D., &amp; Hillis, A. E. <a href="https://doi.org/10.1080/02687038.2026.2757091">Subtle aphasia above the WAB-R cutoff one year after left-hemisphere stroke.</a>
+              <span class="out"><em>Aphasiology</em>.</span></p>
+          </li>
+        </ul>
+        <details class="more">
+          <summary><span class="more-on">12 more</span><span class="more-off">Show fewer</span></summary>
+          <ul class="work">
+          <li class="item"><span class="yr">2026</span>
+            <p>Kiran, S., Carpenter, E., Grasemann, U., Scimeca, M., <b>Marte, M. J.</b>, Russell-Meill, M., Pe&ntilde;aloza, C., Tripodis, Y., &amp; Miikkulainen, R. <a href="https://doi.org/10.1038/s41746-026-02583-9">Predicting bilingual aphasia treatment outcomes using digital twins: A double-blind randomized controlled trial.</a>
+              <span class="out"><em>npj Digital Medicine</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2026</span>
+            <p>Chen, X. J., <b>Marte, M. J.</b>, Kiran, S., &amp; Blanco-Elorrieta, E. <a href="https://doi.org/10.1080/02687038.2026.2624735">Evidence for an integrated bilingual language system from discourse tasks in aphasia.</a>
+              <span class="out"><em>Aphasiology</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p>Russell-Meill, M.<sup>&#8225;</sup>, <b>Marte, M. J.</b><sup>&#8225;</sup>, Carpenter, E.<sup>&#8225;</sup>, &amp; Kiran, S. <a href="https://doi.org/10.3390/brainsci15090989">Navigating the Complexity of Bilingual Aphasia: Current Insights and Future Directions.</a>
+              <span class="out"><em>Brain Sciences</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p>Scimeca, M., Pe&ntilde;aloza, C., Carpenter, E., <b>Marte, M. J.</b>, Russell-Meill, M., &amp; Kiran, S. <a href="https://doi.org/10.1017/S1366728925100370">The evolution of word retrieval errors during semantic feature-based therapy in bilingual aphasia.</a>
+              <span class="out"><em>Bilingualism: Language and Cognition</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p>Russell-Meill, M., Carpenter, E., <b>Marte, M. J.</b>, Scimeca, M., Pe&ntilde;aloza, C., &amp; Kiran, S. <a href="https://doi.org/10.1080/09602011.2025.2522196">Measurement of cross-language and cross-domain-generalization following semantic feature-based anomia therapy in bilingual aphasia.</a>
+              <span class="out"><em>Neuropsychological Rehabilitation</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p>Pe&ntilde;aloza, C., <b>Marte, M. J.</b>, Billot, A., &amp; Kiran, S. <a href="https://doi.org/10.1016/j.cortex.2025.05.017">Cross-language interactions during sequential anomia treatment in three languages: Evidence from a trilingual person with aphasia.</a>
+              <span class="out"><em>Cortex</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p><b>Marte, M. J.</b>, Carpenter, E., Scimeca, M., Russell-Meill, M., Pe&ntilde;aloza, C., Grasemann, U., Miikkulainen, R., &amp; Kiran, S. <a href="https://doi.org/10.1161/STROKEAHA.124.047867">Machine learning predictions of recovery in bilingual post-stroke aphasia: Aligning insights with clinical evidence.</a>
+              <span class="out"><em>Stroke</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p><b>Marte, M. J.</b><sup>&#8225;</sup>, Russell-Meill, M.<sup>&#8225;</sup>, Carvalho, N.<sup>&#8225;</sup>, &amp; Kiran, S. <a href="https://doi.org/10.1146/annurev-linguistics-011724-121245">Charting the Course of Aphasia Recovery: Factors, Trajectories, and Outcomes.</a>
+              <span class="out"><em>Annual Review of Linguistics</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2025</span>
+            <p>Cordella, C., <b>Marte, M. J.</b>, Liu, H., &amp; Kiran, S. <a href="https://doi.org/10.1044/2024_PERSP-24-00037">An introduction to machine learning for speech-language pathologists: Concepts, terminology, and emerging applications.</a>
+              <span class="out"><em>Perspectives of the ASHA Special Interest Groups: SIG 2 Neurogenic Communication Disorders</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2024</span>
+            <p><b>Marte, M. J.</b>, Addesso, D.<sup>*</sup>, &amp; Kiran, S. <a href="https://doi.org/10.1044/2023_AJSLP-23-00232">Association Between Social Determinants of Health and Communication Difficulties in Poststroke U.S. Hispanic and Non-Hispanic White Populations.</a>
+              <span class="out"><em>American Journal of Speech-Language Pathology</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2023</span>
+            <p><b>Marte, M. J.</b>, Pe&ntilde;aloza, C., &amp; Kiran, S. <a href="https://doi.org/10.1017/S1366728923000251">The cognate effect on lexical access in bilingual aphasia: Evidence from the Boston Naming Test.</a>
+              <span class="out"><em>Bilingualism: Language and Cognition</em>.</span></p>
+          </li>
+          <li class="item"><span class="yr">2022</span>
+            <p><b>Marte, M. J.</b><sup>&#8225;</sup>, Carpenter, E.<sup>&#8225;</sup>, Falconer, I., Scimeca, M., Abdollahi, F., Pe&ntilde;aloza, C., &amp; Kiran, S. <a href="https://doi.org/10.3389/fpsyg.2022.875928">LEX-BADAT: Language EXperience in Bilinguals With and Without Aphasia DATaset.</a>
+              <span class="out"><em>Frontiers in Psychology</em>.</span></p>
+          </li>
+          </ul>
+        </details>
+
+        <p class="group">Under review</p>
+        <ul class="work">
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Chaves, M.<sup>*</sup>, Kelly, L., Diaz-Carr, I., Neal, V., Faria, A. V., Stockbridge, M. D., &amp; Hillis, A. E. <a href="https://www.medrxiv.org/content/10.64898/2026.05.13.26353123v1">Acute-phase machine learning prediction of 12-month aphasia and discourse recovery.</a>
+              <span class="out"><a href="https://www.medrxiv.org/content/10.64898/2026.05.13.26353123v1">Preprint</a></span></p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Lee, S., Wang, S., Goldin, K.<sup>*</sup>, Varkanitsa, M., Girard, J. M., Brito, R., Wei, X., Baker, J. T., Tie, Y., Kiran, S., &amp; Liebenthal, E. Assessing Spoken Discourse in Aphasia Using Multimodal Artificial Intelligence: Development and Validation Study.</p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Kelly, L., Chao, R., DeWalt, C., Gentile, M., &amp; Stockbridge, M. D. Open-weight large language models match speech-language pathologists in scoring acute aphasia from picture description.</p>
+          </li>
+        </ul>
+
+        <p class="group">In preparation</p>
+        <ul class="work">
+          <li class="item"><span class="yr"></span>
+            <p>Wei, X., <b>Marte, M. J.</b>, Baker, J. T., Tie, Y., &amp; Liebenthal, E. Language and emotion dynamically shape neural responses to naturalistic stimuli.</p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Gudenkauf, J., Kelly, L., Diaz-Carr, I., Neal, V., Faria, A. V., Stockbridge, M. D., &amp; Hillis, A. E. Prior stroke and first-year aphasia recovery after left-hemisphere stroke.</p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p>Kollarmalil, R.<sup>*</sup>, <b>Marte, M. J.</b>, Kelly, L., Diaz-Carr, I., Stockbridge, M. D., &amp; Hillis, A. E. Who accommodates to whom? Lexical and temporal alignment in conversation after acute left-hemisphere stroke.</p>
+          </li>
+        </ul>
+        <details class="more">
+          <summary><span class="more-on">4 more</span><span class="more-off">Show fewer</span></summary>
+          <ul class="work">
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Gudenkauf, J., Kelly, L., Diaz-Carr, I., Neal, V., Faria, A. V., Stockbridge, M. D., &amp; Hillis, A. E. Language function following acute bihemispheric ischemic stroke.</p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Scimeca, M., &amp; Russell-Meill, M. Bridging or widening the gap? Artificial intelligence and equity in multilingual aphasia care.
+              <span class="out">Invited contribution to <em>Topics in Language Disorders</em>, special issue on Communication Care and the Need for Equity.</span></p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p>Stockbridge, M. D., <b>Marte, M. J.</b>, &amp; Hillis, A. E. Task performance to discriminate mild cognitive impairment from healthy aging.</p>
+          </li>
+          <li class="item"><span class="yr"></span>
+            <p><b>Marte, M. J.</b>, Gillis, B., Tie, Y., Kiran, S., &amp; Liebenthal, E. Divergent visual attention strategies in aphasia and mild cognitive impairment: Evidence from naturalistic movie-viewing.</p>
+          </li>
+          </ul>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec page" id="support">
+    <div class="sec-in">
+      <div class="sec-mark"><h2>Funding</h2></div>
+      <div class="sec-body">
+        <div class="work">
+          <div class="row">
+            <p class="when">2026 to 2028<br>Principal Investigator</p>
+            <div>
+              <h3>Precision prediction and targeted neuromodulation for post-stroke aphasia recovery</h3>
+              <p>NIH/NIDCD Clinical Research Loan Repayment Program.</p>
+            </div>
+          </div>
+          <div class="row">
+            <p class="when">2026 to 2027<br>Principal Investigator</p>
+            <div>
+              <h3>Bedside discourse assessment across hemispheric stroke profiles: an acute feasibility study</h3>
+              <p><a href="https://aphasia.org/research-grant-program/barbara-martin-aphasia-research-grant/">Barbara Martin Aphasia Research Grant</a>, National Aphasia Association and Academy of Aphasia.</p>
+            </div>
+          </div>
+          <div class="row">
+            <p class="when">2026 to present<br>Postdoctoral Trainee</p>
+            <div>
+              <h3>Research training in rehabilitation for brain injury and neurological disability</h3>
+              <p>NIH/NICHD T32 Ruth L. Kirschstein National Research Service Award.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec page" id="background">
+    <div class="sec-in">
+      <div class="sec-mark"><h2>Background</h2></div>
+      <div class="sec-body">
+
+        <ul class="ed">
+          <li><span>2025 to present</span><b>Postdoctoral Research Fellow, Johns Hopkins University School of Medicine</b></li>
+          <li><span>2026 to present</span><b>T32 NRSA Fellow, Kennedy Krieger Institute</b></li>
+          <li><span>Ph.D. 2025</span><b>Speech, Language &amp; Hearing Sciences, Boston University</b></li>
+          <li><span>M.S. 2016</span><b>Communication Disorders, SUNY New Paltz</b></li>
+          <li><span>B.A. 2014</span><b>Speech &amp; Hearing Science, University at Buffalo</b></li>
+          <li><span>Clinical</span><b>Speech-language pathologist, Northeast Center for Rehabilitation and Brain Injury</b></li>
+        </ul>
+      <div class="marks">
+      <a href="https://www.hopkinsmedicine.org/som"><img class="tall" src="assets/jhm.png" alt="Johns Hopkins University School of Medicine" width="300" height="130" loading="lazy"></a>
+      <a href="https://www.kennedykrieger.org"><img src="assets/kki.svg" alt="Kennedy Krieger Institute" width="200" height="60" loading="lazy"></a>
+      <a href="https://bakerlab.mclean.harvard.edu/manuel-marte-bio/"><img src="assets/mclean.svg" alt="McLean Hospital" width="200" height="60" loading="lazy"></a>
+      <a href="https://www.bu.edu/cbr/"><img src="assets/bu.svg" alt="Boston University" width="200" height="60" loading="lazy"></a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-in page">
+    <div class="foot-id">
+      <p class="me">Manuel Jose Marte</p>
+      <p class="foot-where">Department of Neurology, Johns Hopkins University School of
+        Medicine, Baltimore, Maryland.</p>
+      <p class="foot-legal">Manuel Jose Marte, 2026. ORCID
+        <a href="https://orcid.org/0000-0002-1837-601X">0000-0002-1837-601X</a>.</p>
+    </div>
+    <div class="reach">
+      <div>
+        <h3>Email</h3>
+        <ul><li><a href="mailto:mmarte1@jh.edu">mmarte1@jh.edu</a></li></ul>
+      </div>
+      <div>
+        <h3>Profiles</h3>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=R3M1K-MAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-1837-601X">ORCID record</a></li>
+          <li><a href="https://github.com/mjmarte">GitHub</a></li>
+          <li><a href="https://mjmarte.github.io/cv.pdf">Curriculum vitae</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="plate">
+<!-- A 1-bit bitmap, 640px wide and 6KB, blown up with nearest-neighbour
+         scaling. The whole picture is two states per cell: ink or paper,
+         with an ordered 4x4 Bayer threshold -- the dither every one-bit
+         screen used -- carrying the mid-tones.
+
+         Shipping it SMALL and upscaling is the point, and it is also what
+         makes it safe. Two earlier versions failed here: a hatched engraving
+         at 3000px was being resampled by a non-integer factor at every
+         display size, and resampling a periodic pattern turns lines into
+         speckle. There is nothing fine left to alias. Every target width is
+         an upscale of at least 1.8x, image-rendering keeps the squares hard,
+         and the cells stay cells.
+
+         The sky is not faded out, it is cut: each column is walked upwards
+         from the ground and stops at the first real break of sky, so the top
+         edge is the building's own silhouette. A cloud floats, so it is
+         always above the break; a spire does not, so it survives. -->
+
+    <img src="assets/dome-640.png"
+         alt="The Billings Building, Johns Hopkins Hospital, as a 1-bit bitmap"
+         width="640" height="234" loading="lazy" decoding="async">
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var card = document.getElementById("portrait");
+  if (!card || !window.matchMedia) { return; }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  if (!window.matchMedia("(hover: hover)").matches) { return; }
+
+  // Each hover plays the next clip in strict alternation, A, B, A, B.
+  // No timers, so a clip is never cut off part way through.
+  var clips = ["assets/eyes-moving.gif", "assets/brain.gif"];
+  var next = 0;
+  var layer = document.createElement("img");
+  layer.className = "p-move";
+  layer.alt = "";
+  // a transparent pixel, so the layer requests nothing until it is first wanted
+  layer.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  layer.setAttribute("aria-hidden", "true");
+  layer.width = 400; layer.height = 400;
+  card.appendChild(layer);
+
+  var warmed = false;
+  var warm = function () {
+    if (warmed) { return; }
+    warmed = true;
+    clips.forEach(function (src) { var i = new Image(); i.src = src; });
+  };
+  // four megabytes of clip should not compete with the page it sits on
+  if (window.requestIdleCallback) { requestIdleCallback(warm, { timeout: 6000 }); }
+  else { window.addEventListener("load", function () { setTimeout(warm, 1200); }); }
+
+  card.addEventListener("mouseenter", function () {
+    warm();
+    var src = clips[next];
+    next = (next + 1) % clips.length;
+    // clearing then resetting restarts the clip at frame one, from cache,
+    // while the layer is still transparent, so the swap never flickers
+    layer.removeAttribute("src");
+    layer.src = src;
+  });
+  card.addEventListener("mouseleave", function () {
+    layer.style.opacity = "";
+  });
+})();
+</script>
+
+</body>
+</html>
