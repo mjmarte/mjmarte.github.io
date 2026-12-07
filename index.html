@@ -215,6 +215,8 @@ img { display: block; max-width: 100%; height: auto; }
    off, or with motion refused, the still is all there is. */
 .portrait .p-move { opacity: 0; transition: opacity 240ms ease-out; }
 @media (hover: hover) { .portrait:hover .p-move { opacity: 1; } }
+/* Touch has no hover, so a tap holds the clip up instead. */
+.portrait.p-on .p-move { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .portrait .p-move { transition-duration: 1ms; } }
 .open h1 {
   font-size: var(--t-body);
@@ -960,7 +962,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
   var card = document.getElementById("portrait");
   if (!card || !window.matchMedia) { return; }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-  if (!window.matchMedia("(hover: hover)").matches) { return; }
+  var canHover = window.matchMedia("(hover: hover)").matches;
 
   // Each hover plays the next clip in strict alternation, A, B, A, B.
   // No timers, so a clip is never cut off part way through.
@@ -985,17 +987,38 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
   if (window.requestIdleCallback) { requestIdleCallback(warm, { timeout: 6000 }); }
   else { window.addEventListener("load", function () { setTimeout(warm, 1200); }); }
 
-  card.addEventListener("mouseenter", function () {
-    warm();
-    var src = clips[next];
-    next = (next + 1) % clips.length;
-    // clearing then resetting restarts the clip at frame one, from cache,
-    // while the layer is still transparent, so the swap never flickers
+  // clearing then resetting restarts the clip at frame one, from cache,
+  // while the layer is still transparent, so the swap never flickers
+  var play = function (src) {
     layer.removeAttribute("src");
     layer.src = src;
-  });
-  card.addEventListener("mouseleave", function () {
-    layer.style.opacity = "";
+  };
+
+  if (canHover) {
+    card.addEventListener("mouseenter", function () {
+      warm();
+      play(clips[next]);
+      next = (next + 1) % clips.length;
+    });
+    card.addEventListener("mouseleave", function () {
+      layer.style.opacity = "";
+    });
+    return;
+  }
+
+  // No hover here, so each tap steps one place through the cycle: first
+  // clip, second clip, back to the photograph, round again.
+  var step = 0;
+  card.style.cursor = "pointer";
+  card.addEventListener("click", function () {
+    warm();
+    step = (step + 1) % (clips.length + 1);
+    if (step === 0) {
+      card.classList.remove("p-on");
+      return;
+    }
+    play(clips[step - 1]);
+    card.classList.add("p-on");
   });
 })();
 </script>
