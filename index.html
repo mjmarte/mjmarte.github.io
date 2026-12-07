@@ -573,13 +573,15 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
    columns stack and run full width, so the centre is no longer a gutter and
    the pull has to come back. */
 .plate { margin-top: calc(-6% - 48px); position: relative; z-index: 0; line-height: 0; }
-@media (min-width: 52rem) { .plate { margin-top: calc(-19% - 96px); } }
+/* The deep pull is a share of WIDTH, so on a short, wide viewport -- a phone
+   held sideways -- it swallows the whole footer: at 844x390 it lifted the
+   plate 256px into a block only about 230px tall. It is therefore gated on
+   height as well as width, and a short window keeps the gentler pull. */
+@media (min-width: 52rem) and (min-height: 44rem) { .plate { margin-top: calc(-19% - 96px); } }
 /* The plate now rises an inch into the contact block, so the last profile
    link can land on the dark of the building. A paper halo keeps the words
    readable without putting a panel over the drawing. */
-@media (min-width: 52rem) {
-  #contact .foot-in, #contact .foot-in a { text-shadow: 0 0 7px var(--paper), 0 0 14px var(--paper); }
-}
+#contact .foot-in, #contact .foot-in a { text-shadow: 0 0 7px var(--paper), 0 0 14px var(--paper); }
 .foot-in { position: relative; z-index: 1; }
 .plate img {
   display: block; width: 100%; height: auto;
