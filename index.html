@@ -280,12 +280,6 @@ img { display: block; max-width: 100%; height: auto; }
 /* The label rides in the row itself, on the same baseline as the marks,
    rather than stacking above it on a line of its own. */
 .find-me { font-size: var(--t-small); color: var(--ink-soft); margin-right: var(--space-1); }
-/* Below about 360px even the closed gap cannot hold label plus seven marks,
-   and one orphaned mark on a second line reads worse than a label on its own
-   line, so there the label takes the whole first line. */
-@media (max-width: 22.5rem) {
-  .find-me { flex-basis: 100%; margin-right: 0; margin-bottom: calc(-1 * var(--space-2)); }
-}
 .open-links {
   margin-top: var(--space-6);
   /* The gap closes on a narrow screen so the label and all seven marks
@@ -295,13 +289,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .open-links a { display: inline-flex; color: var(--ink-soft); }
 .open-links svg { width: 20px; height: 20px; fill: currentColor; display: block; }
-/* No official mark exists for a CV, and a drawn page reads as any document.
-   The letters in the heading serif say it plainly and sit at the same
-   optical weight as the marks beside them. */
-.open-links .cv-mark span[aria-hidden] {
-  font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem;
-  letter-spacing: 0.04em; line-height: 20px; display: block;
-}
 @media (hover: hover) { .open-links a:hover { color: var(--accent); } }
 .open-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .vh {
@@ -642,7 +629,7 @@ a[href^="mailto:"] { font-family: var(--font-data); font-size: 0.9375em; }
     <p class="open-bio">When I am not working, I am spending time with my family, shooting hoops, and
       <a href="https://oku.club/user/mjm">reading</a>.</p>
     <p class="open-links"><span class="find-me">Find me:</span>
-      <a class="cv-mark" href="https://mjmarte.github.io/cv.pdf" aria-label="Curriculum vitae" title="Curriculum vitae"><span aria-hidden="true">CV</span><span class="vh">Curriculum vitae</span></a>
+      
       <a href="mailto:mmarte1@jh.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.9-7.47 4.67a1 1 0 0 1-1.06 0L4 9.9V17h16V9.9z"/></svg><span class="vh">Email</span></a>
       <a href="https://scholar.google.com/citations?user=R3M1K-MAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span class="vh">Google Scholar</span></a>
       <a href="https://orcid.org/0000-0002-1837-601X" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span class="vh">ORCID</span></a>
