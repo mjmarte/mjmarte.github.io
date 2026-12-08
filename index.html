@@ -271,8 +271,11 @@ img { display: block; max-width: 100%; height: auto; }
    statement is the one that is his: it leads now, a shade larger than the
    body and in the darker ink, and nothing stands above it. */
 .open-lead {
-  font-size: var(--t-lede); line-height: 1.45; color: var(--ink);
-  font-weight: 400; max-width: 46ch; text-wrap: pretty;
+  /* Its weight was already normal; what read as emphasis was the larger size
+     and the darker ink. It now sets in the body face exactly, and leads only
+     by sitting first. */
+  line-height: 1.6; max-width: 62ch; text-wrap: pretty;
+  color: var(--ink-mid);
   margin-bottom: var(--space-4);
 }
 
@@ -626,9 +629,9 @@ a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375
     <p class="open-bio">To do this, I apply natural language processing, large language models,
       machine learning, and neuroimaging to study poststroke language function along multiple
       levels and across the trajectory of recovery.</p>
-    <p class="open-bio">I am a Postdoctoral Research Fellow with Dr. <a href="https://score.jhmi.edu/director.html">Argye E. Hillis</a>
-      in the <a href="https://score.jhmi.edu/index.html">SCORE Lab</a> (<a href="https://www.hopkinsmedicine.org/neurology-neurosurgery">Department of Neurology</a>,
-      Johns Hopkins University) and a T32 NRSA Fellow at <a href="https://www.kennedykrieger.org">Kennedy Krieger Institute</a>.
+    <p class="open-bio">Currently, I am a T32 NRSA Fellow with Dr. <a href="https://score.jhmi.edu/director.html">Argye E. Hillis</a>
+      (<a href="https://www.hopkinsmedicine.org/som/">Johns Hopkins University, School of Medicine</a>;
+      <a href="https://www.kennedykrieger.org">Kennedy Krieger Institute</a>).
       I completed my Ph.D. with Dr. <a href="https://www.bu.edu/sargent/profile/swathi-kiran-ph-d-ccc-slp/">Swathi Kiran</a>
       (<a href="https://www.bu.edu/cbr/">Boston University</a>) and Dr.
       <a href="https://ogephd.hms.harvard.edu/people/einat-liebenthal">Einat Liebenthal</a>
