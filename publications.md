@@ -7,6 +7,11 @@ description: "Peer-reviewed publications, preprints, and works in progress by Ma
 ## Peer-Reviewed Publications
 
 <ol class="pub-list" reversed>
+<li value="15">
+Liebenthal, E., Girard, J. M., <strong>Marte, M. J.</strong>, Wei, X., & Tie, Y. (<em>accepted</em>). <a class="title-link" href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">A naturalistic database for understanding individual differences in affective responses to movie clips.</a> <em>Scientific Data</em>.
+<a href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">preprint</a>
+</li>
+
 <li value="14">
 <strong>Marte, M. J.</strong>, Gillis, B., Wei, X., Galvin, C., Rigolo, L., Tie, Y., Kiran, S., & Liebenthal, E. (<em>accepted</em>). <a class="title-link" href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Altered emotional reactivity in aphasia during naturalistic movie-viewing.</a> <em>Nature Communications</em>.
 <a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">preprint</a>
@@ -87,22 +92,30 @@ Cordella, C., <strong>Marte, M. J.</strong>, Liu, H., & Kiran, S. (2025). <a cla
 <ol class="pub-list">
 
 <li>
-<strong>Marte, M. J.</strong>, Chaves, M.<sup>*</sup>, Kelly, L., Diaz-Carr, I., Neal, V., Stockbridge, M. D., & Hillis, A. E. (<em>in revision</em>). Acute-phase machine learning prediction of 12-month aphasia and discourse recovery.
+<strong>Marte, M. J.</strong>, Chaves, M.<sup>*</sup>, Kelly, L., Diaz-Carr, I., Neal, V., Faria, A. V., Stockbridge, M. D., & Hillis, A. E. (<em>under review</em>). Acute-phase machine learning prediction of 12-month aphasia and discourse recovery.
 <a href="https://www.medrxiv.org/content/10.64898/2026.05.13.26353123v1">preprint</a>
 </li>
 
 <li>
-Liebenthal, E., Girard, J. M., <strong>Marte, M. J.</strong>, Wei, X., & Tie, Y. (<em>in revision</em>). A naturalistic database for understanding individual differences in affective responses to movie clips.
-<a href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">preprint</a>
-</li>
-
-<li>
-<strong>Marte, M. J.</strong>, Lee, S., Wang, S., Goldin, K.<sup>*</sup>, Varkanitsa, M., Girard, J. M., Brito, R., Wei, X., Baker, J. T., Tie, Y., Kiran, S., & Liebenthal, E. (<em>under review</em>). Assessing spoken discourse in aphasia using multimodal artificial intelligence.
-<a href="https://www.medrxiv.org/content/10.64898/2026.09.27.26364108v1">preprint</a>
+<strong>Marte, M. J.</strong>, Lee, S., Wang, S., Goldin, K.<sup>*</sup>, Varkanitsa, M., Girard, J. M., Brito, R., Wei, X., Baker, J. T., Tie, Y., Kiran, S., & Liebenthal, E. (<em>under review</em>). Assessing Spoken Discourse in Aphasia Using Multimodal Artificial Intelligence: Development and Validation Study.
+<a href="https://preprints.jmir.org/preprint/115636">preprint</a>
 </li>
 
 <li>
 <strong>Marte, M. J.</strong>, Kelly, L., Chao, R., DeWalt, C., Gentile, M., & Stockbridge, M. D. (<em>under review</em>). Open-weight large language models match speech-language pathologists in scoring acute aphasia from picture description.
+</li>
+
+<li>
+Stockbridge, M. D., <strong>Marte, M. J.</strong>, & Hillis, A. E. (<em>under review</em>). Task performance to discriminate mild cognitive impairment from healthy aging.
+</li>
+
+<li>
+Patel, J., Gudenkauf, J., Wendt, L., <strong>Marte, M. J.</strong>, & Jackson, J. B. (<em>under review</em>). ABO blood type associations among women with acute stroke: An exploratory study from a single comprehensive stroke center.
+</li>
+
+<li>
+<strong>Marte, M. J.</strong>, Gudenkauf, J., Kelly, L., Diaz-Carr, I., Faria, A. V., Stockbridge, M. D., & Hillis, A. E. (<em>under review</em>). Prior infarcts in the left or right hemisphere and recovery from aphasia after a new left-hemisphere stroke.
+<a href="https://www.medrxiv.org/content/10.64898/2026.12.24.26371445v1">preprint</a>
 </li>
 </ol>
 
@@ -110,18 +123,26 @@ Liebenthal, E., Girard, J. M., <strong>Marte, M. J.</strong>, Wei, X., & Tie, Y.
 
 <ol class="pub-list">
 <li>
-Wei, X., <strong>Marte, M. J.</strong>, Baker, J. T., Rigolo, L., Galvin, C. P., Tie, Y., & Liebenthal, E. (<em>in preparation</em>). Internal emotion and language traits shape shared neural responses to naturalistic social events.
+Wei, X., <strong>Marte, M. J.</strong>, Baker, J. T., Tie, Y., & Liebenthal, E. (<em>in preparation</em>). Language and emotion dynamically shape neural responses to naturalistic stimuli.
 </li>
 
 <li>
-<strong>Marte, M. J.</strong>, Scimeca, M., & Russell-Meill, M. (<em>in preparation</em>). Considerations for the use of artificial intelligence in multilingual neurogenic populations. Invited contribution to <em>Topics in Language Disorders</em> special issue, Communication Care and the Need for Equity.
+Bansal, V.<sup>*‡</sup>, Rajkumar, A.<sup>*‡</sup>, <strong>Marte, M. J.</strong>, Kelly, L., Diaz-Carr, I., Stockbridge, M. D., & Hillis, A. E. (<em>in preparation</em>). Comparing connected speech measures from automated versus human transcripts after left- and right-hemisphere stroke.
+</li>
+
+<li>
+Kollarmalil, R.<sup>*</sup>, <strong>Marte, M. J.</strong>, Kelly, L., Diaz-Carr, I., Stockbridge, M. D., & Hillis, A. E. (<em>in preparation</em>). Who accommodates to whom? Lexical and temporal alignment in conversation after acute left-hemisphere stroke.
+</li>
+
+<li>
+<strong>Marte, M. J.</strong>, Gudenkauf, J., Kelly, L., Diaz-Carr, I., Neal, V., Faria, A. V., Stockbridge, M. D., & Hillis, A. E. (<em>in preparation</em>). Language function following acute bihemispheric ischemic stroke.
+</li>
+
+<li>
+<strong>Marte, M. J.</strong>, Scimeca, M., & Russell-Meill, M. (<em>in preparation</em>). Bridging or widening the gap? Artificial intelligence and equity in multilingual aphasia care. Invited contribution to <em>Topics in Language Disorders</em> special issue, Communication Care and the Need for Equity.
 </li>
 
 <li>
 <strong>Marte, M. J.</strong>, Gillis, B., Tie, Y., Kiran, S., & Liebenthal, E. (<em>in preparation</em>). Divergent visual attention strategies in aphasia and mild cognitive impairment: Evidence from naturalistic movie-viewing.
-</li>
-
-<li>
-Stockbridge, M. D., & <strong>Marte, M. J.</strong> (<em>in preparation</em>). Acetylcholinesterase Inhibition is Associated with Lower Odds of Post-Stroke Aphasia in Adults without Neurodegenerative Disorders.
 </li>
 </ol>
