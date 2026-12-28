@@ -29,7 +29,7 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 
 ## Research pictures
 
-11. Research is five areas with two pictures each. An area has a name and nothing else, and under each picture goes only the source it links to. No subtitles, no captions, no sample sizes. Trials are spelled out with the short name in parentheses.
+11. Research is five areas with two pictures each. An area has a name and nothing else, and under each picture goes only the source it links to, with its open data if there is any. No subtitles, no captions, no sample sizes. Trials are spelled out with the short name in parentheses.
 12. Every picture is 15rem tall, links to its source, and keeps its labels at 14px whatever the width of the screen.
 13. One color, one meaning, in every picture: ruby is people with aphasia, blue is healthy adults, orange is stroke in the past, teal is where stimulation goes, purple and gold are a bilingual person’s two languages, with purple for the practiced or first one. The first two match the papers. Black and gray are for references, such as a first stroke or the gist, and for electrodes. Every line and group has its name beside it, and groups also differ in shape. In the network of words, a dashed line marks an improvement that can happen but is not certain.
 14. A chart prints at least one number near the top of its scale and one near the bottom. The map of retellings has no scale, because only the distances on it mean anything.
@@ -55,5 +55,5 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 25. Months in Recent are three letters and a year: `Dec 2026`. Newest first, five entries at most.
 26. Date ranges are written `2026 to 2028` or `2026 to present`.
 27. A title is worded as the journal printed it and links to its DOI once published. Before that it links to the preprint's landing page, never to a raw PDF on another site.
-28. Links within the site start with `/`. Only the metadata spells out the full address.
+28. Links to another page or file on the site start with `/`; links to a section of the same page start with `#`. Only the metadata spells out the full address.
 29. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`.
