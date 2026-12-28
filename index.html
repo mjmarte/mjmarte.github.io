@@ -8,598 +8,64 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ------------------------------------------------------------------
-   Sato's grammar, in Hopkins colour. The page is paper from the
-   masthead down and spends its colour once, at the foot, where a line
-   engraving of the hospital bleeds off three edges under the credits.
-   The gradient that used to close the page is in the history; the
-   plate does that work now, and does it as a picture rather than a
-   ground, so no word on the page is light-on-dark.
------------------------------------------------------------------- */
-
-:root {
-  --paper:     oklch(99.3% 0.003 92);
-  --ink:       oklch(24%   0.018 260);
-  --ink-mid:   oklch(36%   0.016 260);
-  --ink-soft:  oklch(46%   0.014 260);
-  --rule:      oklch(88%   0.003 92);
-  --image-edge: oklch(24%  0.018 260 / 0.12);
-
-  /* Johns Hopkins, measured from the brand hexes rather than guessed:
-     Heritage Blue #002D72 is oklch(32% 0.128 260) and Spirit Blue
-     #68ACE5 is oklch(72.2% 0.108 245). One anchor hue, a 15 degree arc. */
-  --heritage:  oklch(32%   0.128 260);
-  --spirit:    oklch(72.2% 0.108 245);
-  --accent:    oklch(32%   0.128 260);
-  --accent-lit:oklch(45%   0.124 252);
-
-  --screen:    rgba(0, 45, 114, 0.06);  /* the dot screen, calibrated to 1.6/255 against the paper */
-  --select:    oklch(88% 0.040 243);
-
-  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
-  --space-4: 1rem;     --space-5: 1.375rem; --space-6: 2rem;
-  --space-7: 2.75rem;  --space-8: 4rem;     --space-9: 6rem;
-
-  /* Zen Kaku Gothic New carried the Japanese-print idiom, but its Latin
-     is drawn for display: open counters, a modest x-height, and at
-     reading size the page asked to be squinted at. Inter is drawn for
-     screens at text size and is what the reference sets. */
-  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* the instrument face: the name, and every number the page reports */
-  --font-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* Only the CV letters use this. System faces, so nothing extra loads. */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
-
-  /* Back up to 17 on 27. Chasing the reference's 14px was chasing a
-     number: his lines are five words long and ours are citations. */
-  --t-micro: 0.875rem;
-  --t-small: 0.9375rem;
-  --t-body:  1.0625rem;
-  /* one step above the body, for the masthead and the opening statement */
-  --t-lede:  1.25rem;
-  --lead: 1.6;
-
-  /* The page is wider than the thing you read. The reading column stays
-     at the reference's own 34.375rem, and the extra width is a single
-     right-hand column that the Recent rail, the institutional marks and
-     the research figures all share, on one left edge. */
-  --page: 68rem;
-  /* The opening used 34 + 2 + 24 = 60rem inside a 68rem page, so eight rems
-     of the container were never spent. The reading column takes six of them
-     and Recent gives back six: the text column is what was feeling dense,
-     and the rail was the widest thing on the page that did not need to be.
-     Prose does not run to the full width either way, because the paragraphs
-     carry their own 60-62ch caps; what gains is the publication list, which
-     has no cap and was wrapping every second entry. */
-  --measure: 40rem;
-  --aside: 18rem;
-  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
-  /* One horizon, not two. The page opens on paper with a pale wash across
-     the masthead and closes on the field: the gradient signs the page
-     instead of framing it, and no word on the page is light-on-dark until
-     the last screen. */
-  /* The top wash is gone. It had already been reduced to a tint, and a
-     tint is a thing you notice deciding whether you noticed it. The page
-     is flat paper from the masthead down and spends its colour once, at
-     the close. */
-  /* The close read as an edge rather than a horizon: paper to the deep
-     field inside 256px is a boundary, however carefully it is stopped.
-     The fix is distance, not stops. */
-
-  color-scheme: light;
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="google-site-verification" content="Jx6_O0SXJj_VQv96qu6Bm_XYGvxtgjUzMiMqNC7kXqE">
+<link rel="canonical" href="https://manueljmarte.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Manuel Jose Marte">
+<meta property="og:title" content="Manuel Jose Marte">
+<meta property="og:description" content="Manuel Jose Marte, Ph.D. Postdoctoral Research Fellow, SCORE Lab, Department of Neurology, Johns Hopkins University. Computational prediction and measurement of language recovery after stroke.">
+<meta property="og:url" content="https://manueljmarte.com/">
+<meta property="og:image" content="https://manueljmarte.com/images/og-card-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manuel Jose Marte, Ph.D. Postdoctoral Research Fellow, Johns Hopkins University School of Medicine">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Manuel Jose Marte",
+  "honorificSuffix": "Ph.D.",
+  "url": "https://manueljmarte.com/",
+  "image": "https://manueljmarte.com/profile.jpg",
+  "email": "mailto:mmarte1@jh.edu",
+  "jobTitle": "Postdoctoral Research Fellow",
+  "worksFor": [
+    {"@type": "Organization", "name": "Johns Hopkins University School of Medicine", "url": "https://www.hopkinsmedicine.org/som"},
+    {"@type": "Organization", "name": "Kennedy Krieger Institute", "url": "https://www.kennedykrieger.org"}
+  ],
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "Boston University"},
+    {"@type": "CollegeOrUniversity", "name": "State University of New York at New Paltz"},
+    {"@type": "CollegeOrUniversity", "name": "University at Buffalo"}
+  ],
+  "knowsAbout": ["Aphasia", "Stroke recovery", "Bilingual aphasia", "Machine learning", "Natural language processing", "Neuroimaging", "Speech-language pathology"],
+  "knowsLanguage": ["English", "Spanish"],
+  "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0002-1837-601X"},
+  "sameAs": [
+    "https://orcid.org/0000-0002-1837-601X",
+    "https://scholar.google.com/citations?user=R3M1K-MAAAAJ",
+    "https://github.com/mjmarte",
+    "https://bsky.app/profile/mjm.bsky.social",
+    "https://twitter.com/manueljmarte"
+  ]
 }
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-html, body { overflow-x: clip; }
-
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-weight: 400;
-  font-size: var(--t-body);
-  line-height: var(--lead);
-  color: var(--ink-mid);
-  background-color: var(--paper);
-  /* The screen goes on the ground, not on an overlay: a fixed overlay paints
-     above static content, and the old one only got away with it because
-     soft-light made it nearly nothing. */
-  background-image: radial-gradient(var(--screen) 0.5px, transparent 0.55px);
-  background-size: 3px 3px;
-  font-synthesis-weight: none;
-  font-variant-numeric: tabular-nums;
-}
-
-/* This was fractal noise, there to keep the old top-to-bottom gradient from
-   banding. The gradient is gone, so the noise was vestigial. It is now a
-   regular 3px dot screen instead: the page closes on a plate that is
-   literally a cut raster, and the same raster running under everything ties
-   the two together. It has to stay under the threshold of notice -- measured
-   at 1 unit of 255 against the paper -- or it is just dirt. */
-.grain {
-  position: fixed; inset: 0; z-index: 0;
-  pointer-events: none;
-  display: none;
-}
-
-h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-
-/* A weight is a number against a face, not an absolute: Zen Kaku's 500
-   read as bold, Inter's reads as medium. 600 restores the weight the
-   links were asked to have. */
-a { color: var(--accent); font-weight: 600; text-decoration: none; }
-@media (hover: hover) {
-  a:hover { color: var(--accent-lit); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-}
-a:active { color: var(--accent-lit); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-::selection { background: var(--select); color: var(--ink); }
-/* A jump from the contents used to drop each heading flush against the top
-   of the window, with nothing above it to say where it had landed. */
-:target, [id] { scroll-margin-top: var(--space-6); }
-
-em { font-style: italic; }
-b, strong { font-weight: 600; color: var(--ink); }
-img { display: block; max-width: 100%; height: auto; }
-
-.skip {
-  position: absolute; inset-inline-start: -9999px;
-  background: var(--paper); color: var(--ink);
-  padding: var(--space-3) var(--space-4); border: 1px solid var(--ink);
-}
-.skip:focus { inset-inline-start: var(--gutter); inset-block-start: var(--space-4); z-index: 10; }
-
-.page {
-  position: relative; z-index: 1;
-  max-width: var(--page);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-/* ---------- the top line, in ink on the wash ---------- */
-
-.top {
-  display: flex; align-items: baseline; gap: var(--space-5);
-  flex-wrap: wrap;
-  padding-block: var(--space-5) var(--space-6);
-  font-size: var(--t-body);
-  color: var(--ink-soft);
-}
-.top .me {
-  font-family: var(--font-data);
-  /* at body size, as the reference sets its own name: a monospaced face
-     is wide, and at 19px the masthead and the nav no longer fitted on
-     one line inside a 50rem page */
-  font-size: var(--t-lede); font-weight: 500; color: var(--ink);
-  letter-spacing: -0.02em;
-}
-/* Years, dates and the run of "to present" rows: set in the instrument
-   face, where tabular figures line up down the column by construction
-   rather than by the body face's tnum feature. */
-.item .yr, .rail .when, .ed span { font-family: var(--font-data); letter-spacing: -0.01em; }
-.top nav { display: flex; gap: var(--space-4); margin-inline-start: auto; flex-wrap: wrap; }
-.top a { color: var(--accent); font-weight: 400; font-size: var(--t-body); }
-@media (hover: hover) { .top a:hover { color: var(--accent-lit); text-decoration: none; } }
-/* on a phone the nav wraps, and at the shared 1.375rem gap the two rows
-   sat 51px apart: a line's leading plus the gap. Row and column are set
-   apart so the wrap closes up without crowding the links side to side. */
-@media (max-width: 36rem) {
-  .top { padding-block: var(--space-3) var(--space-5); row-gap: var(--space-2); }
-  .top nav { margin-inline-start: 0; row-gap: var(--space-1); column-gap: var(--space-4); }
-}
-
-/* ---------- the field ---------- */
-
-.open { padding-block: var(--space-6) var(--space-6); }
-.open-grid { display: grid; gap: var(--space-7); }
-@media (min-width: 60rem) {
-  .open-grid { grid-template-columns: minmax(0, 1fr) 12rem; gap: var(--space-6); align-items: start; }
-}
-@media (min-width: 68rem) {
-  .open-grid { grid-template-columns: var(--measure) var(--aside); }
-}
-/* The portrait leads the column it belongs to, on the same left margin as
-   the headline, rather than floating free in the corner of the gradient. */
-.portrait {
-  /* 9.5rem is the ceiling the source sets: 152px at twice the pixel density
-     is 304px, inside profile.jpg's 400px, and the hover clips are only
-     300px across their short side. Larger than this and they soften. */
-  position: relative; width: 9.5rem; aspect-ratio: 1;
-  margin-bottom: var(--space-5);
-  border-radius: 50%; overflow: hidden;
-}
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* the clip is laid over the still and faded in on hover. With scripting
-   off, or with motion refused, the still is all there is. */
-.portrait .p-move { opacity: 0; transition: opacity 240ms ease-out; }
-@media (hover: hover) { .portrait:hover .p-move { opacity: 1; } }
-/* Touch has no hover, so a tap holds the clip up instead. */
-.portrait.p-on .p-move { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .portrait .p-move { transition-duration: 1ms; } }
-.open h1 {
-  font-size: var(--t-body);
-  font-weight: 500; line-height: 1.6; letter-spacing: 0;
-  color: var(--ink); max-width: 60ch; text-wrap: pretty;
-}
-/* the three questions the work is organised around, where they sit on his
-   own Research page rather than in the opening */
-.ident { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
-@media (min-width: 34rem) {
-  .ident { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5); align-items: center; }
-}
-.ident .portrait { margin-bottom: 0; }
-/* The role line and the marks are one cell, so the pair centres against the
-   portrait rather than each lining up with it separately. */
-.ident-text { display: grid; }
-.open-role {
-  font-size: var(--t-small); line-height: 1.65;
-  color: var(--ink); max-width: 42ch;
-}
-.open-lede { margin-top: var(--space-4); max-width: 60ch; text-wrap: pretty; }
-.open-bio { margin-top: var(--space-4); max-width: 62ch; text-wrap: pretty; color: var(--ink-mid); }
-/* The rail used to start 9rem down, to clear the saturated part of the
-   top band. With the band gone it has nothing to clear and that drop was
-   just a hole in the corner of the page: it now starts level with the
-   portrait. */
-.rail { min-width: 0; }
-@media (min-width: 60rem) { .rail { padding-top: var(--space-1); } }
-/* a row in the rail stacks, or a 13rem column breaks every line into words */
-.rail .row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
-/* Recent was set as a smaller copy of a section heading -- same weight,
-   same colour, one size down -- so it read as a quieter part of the same
-   thing rather than as a different kind of thing. It is a dated log, and
-   the page already has an idiom for dated things: the mono face, which
-   the years, the entry dates and the name in the footer are all set in.
-   Putting the heading in that face, spaced and in caps over a hairline,
-   says "this is a feed" before a word of it is read. */
-.rail h2 {
-  font-family: var(--font-data);
-  font-size: 0.75rem; font-weight: 500; color: var(--ink-soft);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule);
-}
-.rail-in { display: grid; gap: var(--space-5); margin-top: var(--space-4); }
-.rail .row { gap: var(--space-1); }
-.rail .when { font-size: var(--t-micro); color: var(--ink-soft); }
-.rail .row p + p { font-size: var(--t-small); line-height: 1.6; color: var(--ink-mid); max-width: none; }
-@media (max-width: 59.99rem) { .rail { max-width: 34rem; } }
-/* The page opened on a headline that stated the problem and a lede that
-   stated the response. One of the two had to lead, and the research
-   statement is the one that is his: it leads now, a shade larger than the
-   body and in the darker ink, and nothing stands above it. */
-.open-lead {
-  /* Its weight was already normal; what read as emphasis was the larger size
-     and the darker ink. It now sets in the body face exactly, and leads only
-     by sitting first. */
-  line-height: 1.6; max-width: 62ch; text-wrap: pretty;
-  color: var(--ink-mid);
-  margin-bottom: var(--space-4);
-}
-
-/* Seven marks rather than seven words: the row was the only place on the
-   page where five link texts of different lengths sat in a line, and it
-   read as a toolbar. Each carries its name for a screen reader and in the
-   tooltip; nothing here depends on recognising a logo. The brand marks are
-   the official ones; the document and the envelope are drawn here. */
-.open-links {
-  margin-top: var(--space-3);
-  /* The gap closes on a narrow screen so the label and all seven marks
-     stay on one line rather than orphaning the last of them. */
-  display: flex; gap: clamp(var(--space-3), 2.2vw, var(--space-5));
-  flex-wrap: wrap; align-items: center;
-}
-.open-links a { display: inline-flex; color: var(--ink-soft); }
-.open-links svg { width: 20px; height: 20px; fill: currentColor; display: block; }
-@media (hover: hover) { .open-links a:hover { color: var(--accent); } }
-.open-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-.vh {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-
-/* ---------- sections ---------- */
-
-/* The heading sits above its section, not in a label column beside it.
-   The column was the page's most editorial gesture and the first thing
-   that read as laid out rather than written.
-   Taking it away left the text starting at the left gutter while the rules
-   still ran the full 60rem, so each section read as a short column adrift
-   in a wide page. The rule moved onto the column itself: rule, heading and
-   prose now share one left edge AND one right edge, and the page's extra
-   width is spent only where something uses it, on the rail beside the
-   opening. */
-.sec { padding-block: 0 var(--space-4); }
-.sec-in {
-  display: grid; gap: var(--space-3);
-  max-width: var(--measure);
-  border-top: 1px solid var(--rule);
-  padding-top: var(--space-4);
-}
-/* The section label is a label, not a title: the reference sets its
-   h2 at body size in the same grey as its secondary text, and the page
-   reads as one surface instead of five chapters. */
-.sec-mark h2 { font-size: var(--t-body); font-weight: 500; color: var(--ink-soft); line-height: 1.5; text-wrap: balance; }
-/* The authorship key belongs with the label it explains, not loose in the
-   middle of the list between Published and Under review, where it read as
-   a footnote to the three entries above it rather than to all of them. */
-.sec-mark .sub { margin-top: var(--space-1); }
-.sec-body { display: grid; gap: var(--space-4); min-width: 0; }
-.prose { max-width: 62ch; text-wrap: pretty; }
-.prose + .prose { margin-top: var(--space-3); }
-
-.areas { display: grid; gap: var(--space-5); }
-.area { display: grid; gap: var(--space-1); }
-/* Stacked, the image comes first and the caption follows it, the ordinary
-   reading order; side by side the caption rejoins the text column above. */
-.area > figure { order: 2; }
-.area > .figcap { order: 3; }
-@media (min-width: 68rem) { .area > figure, .area > .figcap { order: 0; } }
-.area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: 1.5; text-wrap: balance; }
-.area p { max-width: 60ch; text-wrap: pretty; }
-
-.area figure { margin: var(--space-2) 0 0; display: grid; gap: var(--space-3); }
-
-/* The caption sits in the TEXT column, under the paragraph it belongs to,
-   not under the image. The paragraphs here run about 135px and the figures
-   about 340; left as one grid row that mismatch opened 130-235px of empty
-   paper under every paragraph, which on a page this quiet reads as a thing
-   that failed to load rather than as margin. Moving the caption across
-   closes it from the text side instead of shrinking the figures, and what
-   air is left falls in the rail, where air is already the pattern. The
-   caption keeps its tie to the image through aria-describedby, since the
-   two are no longer parent and child. */
-.figcap {
-  font-size: var(--t-micro); line-height: 1.65; color: var(--ink-soft);
-  max-width: 60ch; margin-top: var(--space-2);
-  padding-left: var(--space-3); border-left: 1px solid var(--rule);
-}
-
-/* Each figure stands beside the paragraph it illustrates, in the same
-   right-hand column as the marks and the Recent rail. The text column is
-   untouched at 34rem; the figure column is borrowed from the page's own
-   padding with a negative end margin, so nothing can overflow the
-   viewport. Under 68rem there is no room for it and the figure goes back
-   under its paragraph, where it is wider and easier to read. */
-@media (min-width: 68rem) {
-  .area {
-    display: grid;
-    grid-template-columns: var(--measure) var(--aside);
-    column-gap: var(--space-6);
-    margin-inline-end: calc((var(--aside) + var(--space-6)) * -1);
-    align-items: start;
-  }
-  .area > :not(figure) { grid-column: 1; }
-  .area > figure { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
-}
-/* min(), not a bare max-width: an <img> takes its intrinsic width
-   clamped by max-width and does NOT shrink to its container, so at 32rem
-   every figure was 512px wide inside a 350px column on a phone and the
-   right of it was being clipped by the page's overflow rule. The same
-   bug put a 512px figure in the 384px aside column. */
-.area figure img { max-width: min(32rem, 100%); outline: 1px solid var(--image-edge); outline-offset: -1px; }
-.area figcaption { font-size: var(--t-micro); line-height: 1.65; color: var(--ink-soft); max-width: 64ch; }
-
-/* A figure is small where it sits, so it can be read closely on demand.
-   Pointer: hovering grows it in place, anchored at its top right so it
-   expands leftward over the text column and never past the right edge of
-   the page (left overflow in a left-to-right page does not scroll).
-   Touch: there is no hover, so a tap opens the same figure full screen,
-   which is the equivalent move on a phone. */
-.area figure img { cursor: zoom-in; }
-@media (hover: hover) and (min-width: 68rem) and (prefers-reduced-motion: no-preference) {
-  .area > figure { position: relative; z-index: 0; }
-  .area > figure:hover, .area > figure:focus-within { z-index: 6; }
-  .area figure img { transition: transform 200ms ease, box-shadow 200ms ease; transform-origin: 100% 0; }
-  .area > figure:hover img, .area > figure:focus-within img {
-    transform: scale(1.75);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
-    background: var(--paper);
-  }
-}
-
-/* The tap-to-open view. One overlay, reused by every figure. */
-#zoom[hidden] { display: none; }
-#zoom {
-  position: fixed; inset: 0; z-index: 90;
-  display: flex; align-items: center; justify-content: center;
-  padding: var(--space-4);
-  background: rgba(18, 18, 17, 0.88);
-  cursor: zoom-out;
-  overflow: auto;
-}
-/* Wider than the screen on purpose: the point of the tap is to read the
-   panel labels, so the figure opens enlarged and the view pans. */
-#zoom img { width: 230vw; max-width: none; height: auto; background: var(--paper); }
-
-.work { display: grid; gap: var(--space-3); }
-.item { display: grid; gap: var(--space-1); }
-@media (min-width: 48rem) {
-  .item { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
-}
-.item .yr { font-size: var(--t-micro); color: var(--ink-soft); }
-/* Under review and In preparation entries carry no year, and an empty
-   gutter beside a full one reads as a value that failed to render. */
-.item .yr:empty::before { content: "\2014"; }
-.item p { line-height: 1.55; text-wrap: pretty; max-width: 74ch; }
-.item .out { font-size: var(--t-small); color: var(--ink-soft); display: block; }
-.sub, .count { font-size: var(--t-micro); color: var(--ink-soft); }
-
-/* Three classes of work, three at a time. The list ran 25 deep and was
-   the longest thing on the page by a wide margin; the rest is one press
-   away, and with scripting off <details> still opens, which a toggle
-   built out of a button would not. */
-.group {
-  font-family: var(--font-data);
-  font-size: var(--t-micro); font-weight: 500; color: var(--ink-soft);
-  letter-spacing: 0.02em;
-  margin: 0;
-}
-.group + .work { margin-top: var(--space-3); }
-.more + .group, .work + .group { margin-top: var(--space-5); }
-/* No gap of its own above the link: summary already carries space-3, and
-   the two together pushed it far enough from the last entry to read as
-   belonging to the heading below instead. */
-.work + .more { margin-top: 0; }
-.more > summary {
-  display: inline-block; list-style: none; cursor: pointer;
-  margin-top: var(--space-3);
-  font-size: var(--t-small); font-weight: 500; color: var(--accent);
-}
-.more > summary::-webkit-details-marker { display: none; }
-.more > summary::before { content: "+ "; }
-.more[open] > summary::before { content: "\2212 "; }
-.more[open] .more-on, .more:not([open]) .more-off { display: none; }
-.more > .work { margin-top: var(--space-4); }
-@media (hover: hover) { .more > summary:hover { color: var(--accent-lit); } }
-.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-.row { display: grid; gap: var(--space-1); }
-@media (min-width: 48rem) {
-  /* 10rem, not 8: "Principal Investigator" and "Postdoctoral Trainee"
-     broke over a third line in the narrower column. */
-  .row { grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-4); }
-}
-.row .when { font-size: var(--t-micro); color: var(--ink-soft); line-height: 1.65; }
-.row h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: 1.5; text-wrap: balance; }
-.row p { font-size: var(--t-body); color: var(--ink-mid); max-width: 58ch; }
-
-.ed { display: grid; gap: var(--space-2); }
-.ed li { display: grid; gap: 0; }
-@media (min-width: 48rem) {
-  /* "2026 to present" in a monospaced face is 15 fixed advances wide and
-     broke over two lines in the 8rem column it fitted in proportionally. */
-  .ed li { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
-}
-.ed span { font-size: var(--t-micro); color: var(--ink-soft); }
-.ed b { font-size: var(--t-body); font-weight: 400; color: var(--ink-mid); line-height: 1.6; }
-
-/* The marks carry their own colours, which only hold on paper: scarlet,
-   purple and navy all disappear into Heritage Blue. So the row sits above the
-   education list rather than closing the section, which keeps it clear of the
-   closing band entirely. */
-/* the last rows of the list sit on the band's approach, so the section ends
-   with a little more clearance than the others */
-/* The blank between the last line of Background and Contact IS the
-   horizon: it is the only stretch of the page with no text in it, so it
-   is the only stretch the descent can happen in. Shortening the page by
-   folding the publication lists pulled the education rows down into the
-   coloured part of the ramp and they went to 2.95:1 — the gradient has
-   to be given its own room, not share it. */
-#background { padding-bottom: var(--space-7); }
-/* Four institutions, four house colours, on a page that otherwise holds two
-   inks. They sit in the rail now, under Recent, as a 2x2 block: the rail is
-   where the page already puts its apparatus, and a square of four reads as a
-   set of affiliations rather than as a row of badges running off into the
-   margin. It also retires the machinery the old row needed -- a negative end
-   margin to borrow the space it overran, and a breakpoint to undo that
-   between 545 and 775px, where there was no margin left to borrow. A block
-   inside its own column cannot overrun anything.
-
-   Set small and in grey so they read as a credit, not as decoration.
-   Hovering returns each mark to its real colours, which is also the honest
-   way to show somebody else's trademark. */
-.marks {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-4);
-  align-items: center; justify-items: start;
-  margin-top: var(--space-6); padding-top: var(--space-5);
-  border-top: 1px solid var(--rule);
-}
-.marks a { display: block; max-width: 100%; }
-/* max-height with auto width, never a fixed height: the rail is 12rem at
-   60rem and 18rem above 68, so a cell runs from about 88 to 136px, and a
-   fixed height would push the wider marks past it. */
-.marks img {
-  width: auto; height: auto; max-width: 100%; max-height: 45px;
-  filter: grayscale(1) contrast(0.9) opacity(0.55);
-  transition: filter 160ms ease;
-}
-.marks .tall { max-height: 59px; }
-@media (hover: hover) { .marks a:hover img { filter: none; } }
-.marks a:focus-visible img { filter: none; }
-@media (prefers-reduced-motion: reduce) { .marks img { transition: none; } }
-
-/* ---------- the close ---------- */
-
-/* The page used to end on a field of Heritage Blue with Contact set in light
-   type inside it. The engraving carries the colour now, so Contact comes back
-   onto paper and the blue arrives as a picture rather than as a ground: one
-   plate at the foot of the page, bleeding off three edges, the way a sleeve
-   prints the picture under the credits. */
-/* No ground of its own: the body's dot screen runs straight through, so
-   there is no seam where the footer begins. */
-/* overflow-x only: a plain `hidden` here clipped the top of the dome once
-   the plate was pulled above the footer's own top edge. The page's
-   horizontal clip lives on html, body. */
-.foot { padding-top: var(--space-8); overflow-x: clip; overflow-y: visible; }
-/* An address is a machine string, like the ORCID and the dates, and this
-   page already sets machine strings in the instrument face. Every address
-   on the page, not only the footer's. */
-/* ...except where the link is a word rather than the address itself, as in
-   the masthead nav, where it has to match the words beside it. */
-a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375em; }
-
-/* The plate bleeds, so it sits outside .page. The sky is cut away inside the
-   file, so its top edge is the roofline and nothing here has to fade.
-
-   It is pulled up into the footer rather than parked under it. Down to
-   almost half its height the only ink is the spire and the dome, and those
-   sit between x 0.46 and 0.55 -- dead centre, which is the gutter between
-   the identity block and the link columns. So the spire rises BETWEEN the
-   two columns and nothing collides. The pull is a percentage because CSS
-   resolves that against the container's width and the plate's height is a
-   fixed multiple of it: one number holds on a phone and on a desktop. */
-/* Measured ceiling on this: the ink stays inside x 0.45..0.56 down to 52%
-   of the plate's height and only spreads to the full width at 56%. The pull
-   must therefore keep the last line of text above 52% x 0.335 = 0.174 of the
-   viewport width. -15% leaves that margin. Below 52rem the two footer
-   columns stack and run full width, so the centre is no longer a gutter and
-   the pull has to come back. */
-/* The lift is a share of the width, because the plate's own height is a
-   fixed multiple of the width: a flat pixel pull that reads as an inch on a
-   desktop is most of the whole picture on a phone. Capped at 240px so it
-   does not keep growing on a very wide screen. */
-.plate { margin-top: max(-240px, -18.75%); position: relative; z-index: 0; line-height: 0; }
-/* The deep pull is a share of WIDTH, so on a short, wide viewport -- a phone
-   held sideways -- it swallows the whole footer: at 844x390 it lifted the
-   plate 256px into a block only about 230px tall. It is therefore gated on
-   height as well as width, and a short window keeps the gentler pull. */
-
-/* The plate now rises an inch into the contact block, so the last profile
-   link can land on the dark of the building. A paper halo keeps the words
-   readable without putting a panel over the drawing. */
-
-.plate img {
-  display: block; width: 100%; height: auto;
-  image-rendering: pixelated;   /* hard cells, never a resampled blur */
-}
-/* On a phone the picture is only about 140px tall at full width, which reads
-   as a strip under a field of cream rather than as the closing image. It is
-   therefore drawn wider than the screen and centred: the dome keeps its
-   place, the far ends of the skyline run off the edges, and the height comes
-   up with the width. */
-@media (max-width: 34rem) {
-  .plate img { width: 170%; max-width: none; margin-left: -35%; }
-}
-</style>
-</head>
+</script></head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top page">
-  <span class="me">Manuel Jose Marte</span>
+  <h1 class="me">Manuel Jose Marte</h1>
   <nav aria-label="Sections">
     <a href="#research">Research</a>
     <a href="#work">Publications</a>
     <a href="#support">Funding</a>
     <a href="#background">Background</a>
     <a href="mailto:mmarte1@jh.edu">Contact</a>
-    <a href="https://manueljmarte.com/cv.pdf">CV</a>
+    <a href="/cv.pdf">CV</a>
   </nav>
 </header>
 
@@ -645,15 +111,15 @@ a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375
         <h2>Recent</h2>
         <div class="rail-in">
           <div class="row"><p class="when">Dec 2026</p>
+            <p>Early Stage Investigator Travel Award, <em>International Stroke Conference 2027</em> HEADS-UP symposium.</p></div>
+          <div class="row"><p class="when">Dec 2026</p>
             <p>New preprint: <a href="https://www.medrxiv.org/content/10.64898/2026.12.24.26371445v1">Prior infarcts and recovery from aphasia</a> after a new left-hemisphere stroke.</p></div>
           <div class="row"><p class="when">Nov 2026</p>
-            <p><a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Altered emotional reactivity in aphasia</a> accepted in <em>Nature Communications</em>.</p></div>
+            <p><a href="https://www.researchsquare.com/article/rs-8477032/v1">Altered emotional reactivity in aphasia</a> accepted in <em>Nature Communications</em>.</p></div>
           <div class="row"><p class="when">Nov 2026</p>
             <p>Trainee Professional Development Award and a poster at <em>Neuroscience 2026</em>.</p></div>
           <div class="row"><p class="when">Oct 2026</p>
             <p>Featured in <em>The Scientist</em>&rsquo;s <a href="https://www.the-scientist.com/postdoc-portrait-manuel-marte-uses-computational-models-to-predict-stroke-recovery-75097">Postdoc Portrait</a> series.</p></div>
-          <div class="row"><p class="when">Sep 2026</p>
-            <p>Awarded the Barbara Martin Aphasia Research Grant.</p></div>
         </div>
         <div class="marks">
       <a href="https://www.hopkinsmedicine.org/som"><img class="tall" src="assets/jhm.png" alt="Johns Hopkins University School of Medicine" width="300" height="130" loading="lazy"></a>
@@ -725,12 +191,12 @@ a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375
         <p class="group">Published</p>
         <ul class="work">
           <li class="item"><span class="yr">accepted</span>
-            <p>Liebenthal, E., Girard, J. M., <b>Marte, M. J.</b>, Wei, X., &amp; Tie, Y. <a href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">A naturalistic database for understanding individual differences in affective responses to movie clips.</a>
-              <span class="out"><em>Scientific Data</em>. <a href="https://assets-eu.researchsquare.com/files/rs-10155655/v1/55b3124f-71bf-43a3-bf82-b2e5a7eb60d9.pdf?c=1786429639">Preprint</a></span></p>
+            <p>Liebenthal, E., Girard, J. M., <b>Marte, M. J.</b>, Wei, X., &amp; Tie, Y. <a href="https://www.researchsquare.com/article/rs-10155655/v1">A naturalistic database for understanding individual differences in affective responses to movie clips.</a>
+              <span class="out"><em>Scientific Data</em>. <a href="https://www.researchsquare.com/article/rs-10155655/v1">Preprint</a></span></p>
           </li>
           <li class="item"><span class="yr">accepted</span>
-            <p><b>Marte, M. J.</b>, Gillis, B., Wei, X., Galvin, C., Rigolo, L., Tie, Y., Kiran, S., &amp; Liebenthal, E. <a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Altered emotional reactivity in aphasia during naturalistic movie-viewing.</a>
-              <span class="out"><em>Nature Communications</em>. <a href="https://assets-eu.researchsquare.com/files/rs-8477032/v1_covered_5808bd6c-794c-4efc-9b1d-ef05e7826fa2.pdf?c=1768812340">Preprint</a></span></p>
+            <p><b>Marte, M. J.</b>, Gillis, B., Wei, X., Galvin, C., Rigolo, L., Tie, Y., Kiran, S., &amp; Liebenthal, E. <a href="https://www.researchsquare.com/article/rs-8477032/v1">Altered emotional reactivity in aphasia during naturalistic movie-viewing.</a>
+              <span class="out"><em>Nature Communications</em>. <a href="https://www.researchsquare.com/article/rs-8477032/v1">Preprint</a></span></p>
           </li>
           <li class="item"><span class="yr">2026</span>
             <p><b>Marte, M. J.</b>, Chaves, M.<sup>*</sup>, Kelly, L., Diaz-Carr, I., Neal, V., Stockbridge, M. D., &amp; Hillis, A. E. <a href="https://doi.org/10.1080/02687038.2026.2757091">Subtle aphasia above the WAB-R cutoff one year after left-hemisphere stroke.</a>
@@ -854,21 +320,21 @@ a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375
       <div class="sec-body">
         <div class="work">
           <div class="row">
-            <p class="when">2026 to 2028<br>Principal Investigator</p>
+            <p class="when"><span class="date">2026 to 2028</span><br>Principal Investigator</p>
             <div>
               <h3>Precision prediction and targeted neuromodulation for post-stroke aphasia recovery</h3>
               <p>NIH/NIDCD Clinical Research Loan Repayment Program.</p>
             </div>
           </div>
           <div class="row">
-            <p class="when">2026 to 2027<br>Principal Investigator</p>
+            <p class="when"><span class="date">2026 to 2027</span><br>Principal Investigator</p>
             <div>
               <h3>Bedside discourse assessment across hemispheric stroke profiles: an acute feasibility study</h3>
               <p><a href="https://aphasia.org/research-grant-program/barbara-martin-aphasia-research-grant/">Barbara Martin Aphasia Research Grant</a>, National Aphasia Association and Academy of Aphasia.</p>
             </div>
           </div>
           <div class="row">
-            <p class="when">2026 to present<br>Postdoctoral Trainee</p>
+            <p class="when"><span class="date">2026 to present</span><br>Postdoctoral Trainee</p>
             <div>
               <h3>Research training in rehabilitation for brain injury and neurological disability</h3>
               <p>NIH/NICHD T32 Ruth L. Kirschstein National Research Service Award.</p>
@@ -974,7 +440,9 @@ a[href^="mailto:"]:not(nav a) { font-family: var(--font-data); font-size: 0.9375
     clips.forEach(function (src) { var i = new Image(); i.src = src; });
   };
   // four megabytes of clip should not compete with the page it sits on
-  if (window.requestIdleCallback) { requestIdleCallback(warm, { timeout: 6000 }); }
+  // and a phone may never play them, so there they wait for the first tap
+  if (!canHover) { /* fetched on tap */ }
+  else if (window.requestIdleCallback) { requestIdleCallback(warm, { timeout: 6000 }); }
   else { window.addEventListener("load", function () { setTimeout(warm, 1200); }); }
 
   // clearing then resetting restarts the clip at frame one, from cache,

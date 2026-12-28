@@ -5,7 +5,7 @@ description: "Manuel Jose Marte – Postdoctoral Research Fellow, Johns Hopkins 
 url: https://manueljmarte.com
 
 # Social share / link-preview image
-og_image: "https://manueljmarte.com/images/og-card.png"
+og_image: "https://manueljmarte.com/images/og-card-2.png"
 profile_picture: "https://manueljmarte.com/profile.jpg"
 
 # Browser tab icon
@@ -33,3 +33,5 @@ nav:
    link: "publications"
  - name: "Curriculum Vitae"
    link: "cv.pdf"
+
+exclude: [README.md, DESIGN.md, LICENSE, tools, Gemfile, Gemfile.lock]
