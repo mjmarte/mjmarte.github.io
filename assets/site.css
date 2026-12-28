@@ -376,9 +376,8 @@ img { display: block; max-width: 100%; height: auto; }
 .fig .mark circle { stroke: var(--c); stroke-width: 1.75px; }
 .fig .mark .solid { fill: var(--c); }
 .fig .mark .ring { fill: var(--paper); }
-.fig .link { fill: none; stroke: var(--c, var(--rule)); stroke-width: 2px; }
-.fig .link.ruby, .fig .link.ink { stroke-width: 4px; }
-.fig .ranks circle { fill: var(--c, var(--ink-soft)); }
+.fig .bars { fill: var(--c); }
+.fig text.on { fill: var(--paper); stroke: var(--c); font-weight: 500; }
 .fig .lead { stroke: var(--c, var(--accent)); }
 .fig .lead.ref { stroke: var(--ink-soft); }
 .fig .web path { fill: none; stroke: var(--c); stroke-width: 1.5px; }

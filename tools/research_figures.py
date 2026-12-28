@@ -175,27 +175,19 @@ def words():
             + column(right, english, 6, "ring gold", 'class="key gold" x="100%" text-anchor="end"', -12) + "</g>")
 
 
-def ranks():
-    # The five strongest predictors of improvement in the treated language and in the other one, in rank order.
-    d = data["ranks"]
-    left, right, top, step = 33.5, 66.5, 78, 35  # the dots in percent of the width, the rows in pixels
-    out = '<text y="10">What predicts improvement, strongest first</text>'
-    for x, side, words in ((left - 4, "end", ("Treated", "language")), (right + 4, "start", ("Other", "language"))):
-        out += "".join(f'<text x="{x}%" y="{36 + 17 * i}" text-anchor="{side}">{w}</text>' for i, w in enumerate(words))
-    marks = lines = ""
-    for i, name in enumerate(d["treated"]):
-        j = d["other"].index(name)
-        cls = {"Cognition": "ruby", "Education": "ink"}.get(name, "")
-        a, b = (num((top + step * k) / 240 * 1000) for k in (i, j))
-        line = f'<path class="link {cls}" d="M{left * 10} {a}C500 {a} 500 {b} {right * 10} {b}"/>'
-        lines = lines + line if cls else line + lines  # the two that trade places go on top
-        for x, k, tx, side in ((left, i, left - 4, "end"), (right, j, right + 4, "start")):
-            y = top + step * k
-            marks += f'<circle class="{cls}" cx="{x}%" cy="{y}" r="{7 if cls else 5}"/>'
-            *first, rest = name.rsplit(" ", 1) if " " in name else (name, "")
-            text = f'class="{"key " + cls if cls else "ref"}" x="{tx}%" text-anchor="{side}"'
-            marks += f'<text {text} y="{y + (-2 if rest else 5)}">{first[0]}</text>' + (f'<text {text} y="{y - 2}" dy="1.1em">{rest}</text>' if rest else "")
-    return out + '<g class="ranks">' + stretch(lines, 100) + marks + "</g>"
+def languages():
+    first = data["languages"]["first"]  # one column per person, from mostly the first language to mostly the second
+    w = 1000 / len(first)
+    bars = {"purple": "", "gold": ""}
+    for i, v in enumerate(first):
+        x, wide, top = num(i * w), num(w * 0.8), 1000 - v * 10
+        bars["purple"] += f"M{x} 1000V{top}h{wide}V1000z"
+        bars["gold"] += f"M{x} {top}V0h{wide}V{top}z"
+    inner = "".join(f'<path class="bars {c}" d="{d}"/>' for c, d in bars.items())
+    return ('<text y="10">Share of life in each language</text><text x="100%" y="10" text-anchor="end">100%</text>'
+            + f'<svg y="9%" width="100%" height="{PLOT - 9}%" viewBox="0 0 1000 1000" preserveAspectRatio="none">{inner}</svg>'
+            + '<text class="on purple" x="5%" y="77%">First language</text><text class="on gold" x="95%" y="25%" text-anchor="end">Second language</text>'
+            + '<text y="100%" dy="-4">Each column is one person</text><text x="100%" y="100%" dy="-4" text-anchor="end">0%</text>')
 
 
 def city():
@@ -228,7 +220,7 @@ def score():
 
 def main():
     html = page.read_text(encoding="utf-8")
-    for draw in (recovery, forecast, film, retell, words, ranks, city, score):
+    for draw in (recovery, forecast, film, retell, words, languages, city, score):
         name = draw.__name__
         html, hits = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m.group(1) + draw() + m.group(2), html, flags=re.S)
         assert hits == 1, name
