@@ -59,7 +59,7 @@
 
 <div id="top-mark" aria-hidden="true"></div>
 <header class="top page">
-  <h1 class="me">Manuel Jose Marte</h1>
+  <h1 class="me"><a href="#top">Manuel Jose Marte</a></h1>
   <nav aria-label="Sections">
     <a href="#research">Research</a>
     <a href="#work">Publications</a>
@@ -493,6 +493,36 @@
     });
   }, { rootMargin: "-33% 0px -66.9% 0px" });
   document.querySelectorAll("main .sec[id]").forEach(function (s) { spy.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // The longer lists fold and unfold. Without this they still open and close, at once.
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("details.more").forEach(function (box) {
+    var run = null;
+    box.querySelector("summary").addEventListener("click", function (e) {
+      if (still.matches || !box.animate) { return; }
+      e.preventDefault();
+      var from = box.offsetHeight, list = box.querySelector(".work");
+      var opening = !box.open || box.classList.contains("closing");
+      if (run) { run.onfinish = null; run.cancel(); }
+      box.open = opening;
+      var to = box.offsetHeight;
+      box.open = true;
+      box.classList.add("moving");
+      box.classList.toggle("closing", !opening);
+      var how = { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
+      list.animate({ opacity: opening ? [0, 1] : [1, 0] }, how);
+      run = box.animate({ height: [from + "px", to + "px"] }, how);
+      run.onfinish = function () {
+        box.open = opening;
+        box.classList.remove("moving", "closing");
+        run = null;
+      };
+    });
+  });
 })();
 </script>
 </body>

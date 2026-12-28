@@ -51,7 +51,7 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 24. Every transition takes 200ms and switches off for visitors who ask for reduced motion (checked).
 
 25. From 60rem up, the menu stays at the top of the window and turns to frosted glass once the page scrolls under it. It is the only glass on the site. The section on screen is underlined in it.
-26. Jumps within the page glide, and the longer publication lists unfold. Nothing else on the page moves by itself.
+26. Jumps within the page glide, and the longer publication lists unfold and fold in 320ms, because they travel further than a hover does. The name in the menu leads back to the top. Nothing else on the page moves by itself.
 
 ## Content
 

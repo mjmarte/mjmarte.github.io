@@ -210,7 +210,15 @@ img { display: block; max-width: 100%; height: auto; }
 @media (prefers-reduced-transparency: reduce) { .top::before { background: var(--paper); } }
 @media (prefers-reduced-motion: reduce) { .top::before { transition: none; } }
 /* the section on screen is marked in the menu */
-.top nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.4em; }
+.top nav a {
+  text-decoration: underline 1px transparent; text-underline-offset: 0.4em;
+  transition: color var(--move), text-decoration-color var(--move);
+}
+.top nav a[aria-current] { color: var(--ink); text-decoration-color: currentColor; }
+@media (hover: hover) { .top nav a:hover { text-decoration-color: currentColor; text-underline-offset: 0.4em; } }
+@media (prefers-reduced-motion: reduce) { .top nav a { transition: none; } }
+/* the name leads back to the top of the page */
+.top .me a { color: var(--ink); font-size: var(--t-lede); font-weight: 500; }
 
 /* a jump from the menu glides there */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -457,17 +465,12 @@ img { display: block; max-width: 100%; height: auto; }
 .more[open] > summary::before { content: "\2212 "; }
 .more[open] .more-on, .more:not([open]) .more-off { display: none; }
 .more > .work { margin-top: var(--space-4); }
-/* the rest of a list unfolds; a browser without this opens it at once */
-@media (prefers-reduced-motion: no-preference) {
-  @supports selector(::details-content) {
-    .more { interpolate-size: allow-keywords; }
-    .more::details-content {
-      block-size: 0; overflow: clip; opacity: 0;
-      transition: block-size var(--move), opacity var(--move), content-visibility var(--move) allow-discrete;
-    }
-    .more[open]::details-content { block-size: auto; opacity: 1; }
-  }
-}
+/* the script at the end of the page folds and unfolds it; this keeps the
+   list from spilling out on the way, and turns the label at the first moment */
+.more.moving { overflow: clip; }
+.more.closing > summary::before { content: "+ "; }
+.more.closing .more-on { display: none; }
+.more.closing .more-off { display: inline; }
 @media (hover: hover) { .more > summary:hover { color: var(--accent-lit); } }
 
 .row { display: grid; gap: var(--space-1); }
