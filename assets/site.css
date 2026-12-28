@@ -15,7 +15,6 @@
   --ink-mid:   oklch(36%   0.016 260);
   --ink-soft:  oklch(46%   0.014 260);
   --rule:      oklch(88%   0.003 92);
-  --image-edge: oklch(24%  0.018 260 / 0.12);
 
   /* Johns Hopkins, measured from the brand hexes rather than guessed:
      Heritage Blue #002D72 is oklch(32% 0.128 260) and Spirit Blue
@@ -52,13 +51,11 @@
   --text-w: 62ch;     /* the one cap on a line of prose */
   --dates: 10rem;     /* the one date column, Funding and Background */
   --move: 200ms ease-out;
-  --scrim: oklch(24% 0.018 260 / 0.88);
-  --lift: 0 18px 48px oklch(24% 0.018 260 / 0.22);
 
   /* The page is wider than the thing you read. The reading column stays
      at the reference's own 34.375rem, and the extra width is a single
-     right-hand column that the Recent rail, the institutional marks and
-     the research figures all share, on one left edge. */
+     right-hand column that the Recent rail and the institutional marks
+     share. Research is the one section that runs across both. */
   --page: calc(var(--measure) + var(--space-6) + var(--aside) + 2 * var(--gutter));
   /* The opening used 34 + 2 + 24 = 60rem inside a 68rem page, so eight rems
      of the container were never spent. The reading column takes six of them
@@ -103,7 +100,6 @@ body {
   background-image: radial-gradient(var(--screen) 0.5px, transparent 0.55px);
   background-size: 3px 3px;
   font-synthesis-weight: none;
-  font-variant-numeric: tabular-nums;
 }
 
 h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
@@ -298,88 +294,43 @@ img { display: block; max-width: 100%; height: auto; }
 .sec-mark .sub { margin-top: var(--space-1); }
 .sec-body { display: grid; gap: var(--space-4); min-width: 0; }
 
-.areas { display: grid; gap: var(--space-5); }
-.area { display: grid; gap: var(--space-1); }
-/* Stacked, the image comes first and the caption follows it, the ordinary
-   reading order; side by side the caption rejoins the text column above. */
-.area > figure { order: 2; }
-.area > .figcap { order: 3; }
-@media (min-width: 68rem) { .area > figure, .area > .figcap { order: 0; } }
-.area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: var(--lead-tight); text-wrap: balance; }
-.area p { max-width: var(--text-w); text-wrap: pretty; }
+/* Research is four pictures, one per area. Each has the area's name, one line
+   on what is done there, and where it was published, and each picture links to
+   its source. They share a height and a colour code: blue is what the study is
+   about, grey is what it is compared with. The two charts are drawn by
+   tools/research_figures.py. */
+.areas { display: grid; gap: var(--space-7) var(--space-6); padding-top: var(--space-4); }
+@media (min-width: 48rem) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* this section uses the whole page width, text column and right column together,
+   and so does the rule that closes it */
+#research .sec-in, #work .sec-in { max-width: none; }
+#work .sec-in > * { max-width: var(--measure); }
+.area { display: grid; gap: var(--space-1); align-content: start; }
+.area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: var(--lead-tight); }
+.area p { text-wrap: pretty; }
+.in { font-size: var(--t-small); color: var(--ink-soft); }
+.in a { white-space: nowrap; }
 
-.area figure { margin: var(--space-2) 0 0; display: grid; gap: var(--space-3); }
-
-/* The caption sits in the TEXT column, under the paragraph it belongs to,
-   not under the image. The paragraphs here run about 135px and the figures
-   about 340; left as one grid row that mismatch opened 130-235px of empty
-   paper under every paragraph, which on a page this quiet reads as a thing
-   that failed to load rather than as margin. Moving the caption across
-   closes it from the text side instead of shrinking the figures, and what
-   air is left falls in the rail, where air is already the pattern. The
-   caption keeps its tie to the image through aria-describedby, since the
-   two are no longer parent and child. */
-.figcap {
-  font-size: var(--t-micro); line-height: var(--lead); color: var(--ink-soft);
-  max-width: var(--text-w); margin-top: var(--space-2);
-  padding-left: var(--space-3); border-left: 1px solid var(--rule);
-}
-
-/* Each figure stands beside the paragraph it illustrates, in the same
-   right-hand column as the marks and the Recent rail. The text column is
-   untouched at 34rem; the figure column is borrowed from the page's own
-   padding with a negative end margin, so nothing can overflow the
-   viewport. Under 68rem there is no room for it and the figure goes back
-   under its paragraph, where it is wider and easier to read. */
-@media (min-width: 68rem) {
-  .area {
-    display: grid;
-    grid-template-columns: var(--measure) var(--aside);
-    column-gap: var(--space-6);
-    margin-inline-end: calc((var(--aside) + var(--space-6)) * -1);
-    align-items: start;
-  }
-  .area > :not(figure) { grid-column: 1; }
-  .area > figure { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
-}
-/* min(), not a bare max-width: an <img> takes its intrinsic width
-   clamped by max-width and does NOT shrink to its container, so at 32rem
-   every figure was 512px wide inside a 350px column on a phone and the
-   right of it was being clipped by the page's overflow rule. The same
-   bug put a 512px figure in the 384px aside column. */
-.area figure img { max-width: min(32rem, 100%); outline: 1px solid var(--image-edge); outline-offset: -1px; }
-
-/* A figure is small where it sits, so it can be read closely on demand.
-   Pointer: hovering grows it in place, anchored at its top right so it
-   expands leftward over the text column and never past the right edge of
-   the page (left overflow in a left-to-right page does not scroll).
-   Touch: there is no hover, so a tap opens the same figure full screen,
-   which is the equivalent move on a phone. */
-.area figure img { cursor: zoom-in; }
-@media (hover: hover) and (min-width: 68rem) and (prefers-reduced-motion: no-preference) {
-  .area > figure { position: relative; z-index: 0; }
-  .area > figure:hover, .area > figure:focus-within { z-index: 6; }
-  .area figure img { transition: transform var(--move), box-shadow var(--move); transform-origin: 100% 0; }
-  .area > figure:hover img, .area > figure:focus-within img {
-    transform: scale(1.75);
-    box-shadow: var(--lift);
-    background: var(--paper);
-  }
-}
-
-/* The tap-to-open view. One overlay, reused by every figure. */
-#zoom[hidden] { display: none; }
-#zoom {
-  position: fixed; inset: 0; z-index: 90;
-  display: flex; align-items: center; justify-content: center;
-  padding: var(--space-4);
-  background: var(--scrim);
-  cursor: zoom-out;
-  overflow: auto;
-}
-/* Wider than the screen on purpose: the point of the tap is to read the
-   panel labels, so the figure opens enlarged and the view pans. */
-#zoom img { width: 230vw; max-width: none; height: auto; background: var(--paper); }
+.pic { order: -1; display: block; margin-bottom: var(--space-4); }
+@media (hover: hover) { .pic:hover { opacity: 0.8; } }
+.fig { display: block; width: 100%; height: 15rem; overflow: visible; }
+/* the paper-coloured edge keeps a label readable where a line runs behind it */
+.fig text { font-size: var(--t-micro); font-weight: 400; fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.fig path { vector-effect: non-scaling-stroke; }
+.fig .grid { stroke: var(--rule); }
+.fig .cut { stroke: var(--ink-soft); stroke-opacity: 0.6; stroke-dasharray: 2 4; }
+.fig .line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke: var(--ink-soft); }
+.fig .band { fill: var(--ink-soft); opacity: 0.12; }
+.fig .line.key { stroke: var(--accent); }
+.fig .band.key { fill: var(--accent); }
+.fig text.key { fill: var(--accent); font-weight: 500; }
+.fig text.ref { font-weight: 500; }
+.fig text.bare { stroke: none; }
+.fig .film { font-style: italic; }
+.fig .web .done, .fig .web .may { stroke: var(--accent); }
+.fig .web .may { stroke-dasharray: 5 4; }
+.fig .word { stroke-width: 14px; }
+.fig .lead { stroke: var(--accent); }
 
 .work { display: grid; gap: var(--space-3); }
 .item { display: grid; gap: var(--space-1); }
