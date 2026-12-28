@@ -175,21 +175,27 @@ def words():
             + column(right, english, 6, "ring gold", 'class="key gold" x="100%" text-anchor="end"', -12) + "</g>")
 
 
-def cognates():
-    # Pictures named in the first language, by whether the word is alike in the person's two languages.
-    d = data["cognates"]
-    s = Scale(1, 0, 132, 74)  # percent; the room above 100 holds the title and the names of the groups
-    out = f'<text y="10">Pictures named correctly</text><line class="grid" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>'
-    for k, cls, name, left in (("healthy", "blue", "Healthy adults", 0), ("aphasia", "ruby", "People with aphasia", 52)):
-        out += f'<text class="key {cls}" x="{left + 24}%" y="{s.at(106)}" text-anchor="middle">{name}</text><g class="bars {cls}">'
-        for i, (v, word) in enumerate(zip(d[k], ("Similar", "Different"))):
-            x = left + 4 + 21 * i
-            out += (f'<rect class="{("full", "pale")[i]}" x="{x}%" width="19%" y="{s.at(v)}" height="{num(v / 132 * 74)}%"/>'
-                    + f'<text class="key" x="{x + 9.5}%" y="{s.at(v)}" dy="-6" text-anchor="middle">{int(v + 0.5)}%</text>'
-                    + f'<text x="{x + 9.5}%" y="{s.at(0)}" dy="17" text-anchor="middle">{word}</text>')
-        out += "</g>"
-    return (out + '<text y="100%" dy="-24">Similar in both languages: <tspan class="film">tomato, tomate</tspan></text>'
-            + '<text y="100%" dy="-5">Different: <tspan class="film">apple, manzana</tspan></text>')
+def ranks():
+    # The five strongest predictors of improvement in the treated language and in the other one, in rank order.
+    d = data["ranks"]
+    left, right, top, step = 33.5, 66.5, 78, 35  # the dots in percent of the width, the rows in pixels
+    out = '<text y="10">What predicts improvement, strongest first</text>'
+    for x, side, words in ((left - 4, "end", ("Treated", "language")), (right + 4, "start", ("Other", "language"))):
+        out += "".join(f'<text x="{x}%" y="{36 + 17 * i}" text-anchor="{side}">{w}</text>' for i, w in enumerate(words))
+    marks = lines = ""
+    for i, name in enumerate(d["treated"]):
+        j = d["other"].index(name)
+        cls = {"Cognition": "ruby", "Education": "ink"}.get(name, "")
+        a, b = (num((top + step * k) / 240 * 1000) for k in (i, j))
+        line = f'<path class="link {cls}" d="M{left * 10} {a}C500 {a} 500 {b} {right * 10} {b}"/>'
+        lines = lines + line if cls else line + lines  # the two that trade places go on top
+        for x, k, tx, side in ((left, i, left - 4, "end"), (right, j, right + 4, "start")):
+            y = top + step * k
+            marks += f'<circle class="{cls}" cx="{x}%" cy="{y}" r="{7 if cls else 5}"/>'
+            *first, rest = name.rsplit(" ", 1) if " " in name else (name, "")
+            text = f'class="{"key " + cls if cls else "ref"}" x="{tx}%" text-anchor="{side}"'
+            marks += f'<text {text} y="{y + (-2 if rest else 5)}">{first[0]}</text>' + (f'<text {text} y="{y - 2}" dy="1.1em">{rest}</text>' if rest else "")
+    return out + '<g class="ranks">' + stretch(lines, 100) + marks + "</g>"
 
 
 def city():
@@ -222,7 +228,7 @@ def score():
 
 def main():
     html = page.read_text(encoding="utf-8")
-    for draw in (recovery, forecast, film, retell, words, cognates, city, score):
+    for draw in (recovery, forecast, film, retell, words, ranks, city, score):
         name = draw.__name__
         html, hits = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m.group(1) + draw() + m.group(2), html, flags=re.S)
         assert hits == 1, name
