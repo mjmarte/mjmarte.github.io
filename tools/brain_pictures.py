@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Render the two brains in the Research section. No patient data: a template head and brain, and an atlas.
+"""Render the three brains in the Research section. No patient data: a template head and brain, and atlases.
 
-    python3 tools/brain_pictures.py ArterialAtlas_182.nii
+    python3 tools/brain_pictures.py ArterialAtlas_182.nii folder_of_hcp1065_tracts
 
 Needs nilearn, nibabel, scipy, scikit-image, pyvista and pillow. nilearn fetches the MNI ICBM152 2009a
 template and the Harvard-Oxford atlas. The arterial atlas is Liu et al., Scientific Data 2023,
-https://www.nitrc.org/projects/arterialatlas (CC BY-SA 4.0).
+https://www.nitrc.org/projects/arterialatlas (CC BY-SA 4.0). The pathways are the HCP1065 tractography atlas, Yeh,
+Nature Communications 2022, https://brain.labsolver.org/hcp_trk_atlas.html (IFOF_L.trk and ILF_L.trk).
 """
 import pathlib
 import sys
@@ -22,19 +23,23 @@ from scipy.spatial import cKDTree
 from skimage import measure, segmentation
 
 assets = pathlib.Path(__file__).resolve().parent.parent / "assets"
-NAVY, WHITE = np.array([0, 45, 114.0]), np.array([250, 249, 247.0])
+# Johns Hopkins Medicine blue, ruby, teal and gold
+NAVY, RUBY, TEAL, GOLD = (np.array(c, float) for c in ((0, 45, 114), (150, 40, 46), (0, 134, 145), (235, 170, 0)))
+WHITE = np.array([250, 249, 247.0])
 GLASS, SHADOW, OUTLINE, CORE = (np.array(c) / 255 for c in ((138, 150, 172), (24, 34, 58), (60, 72, 98), (214, 217, 224)))
 MM = 6.4      # pixels per millimetre in the master
 SHOWN = 1.2   # pixels per millimetre on the page; the files hold three times that for sharp screens
-# one electrode over the middle of the right middle cerebral artery's territory and four around it, as cortical
-# points in template space (Okamoto et al., NeuroImage 2004), moved out to the scalp below
-CENTRE, AROUND = (54.1, -18, 57.5), ((40.2, 47.6, 32.1), (36.8, -74.9, 49.2), (0.8, -21.9, 77.4), (71.9, -25.2, -8.2))
+# a small ring of five: one electrode over the side of the right hemisphere and four around it, evenly spaced
+CENTRE, RING = (64, -16, 34), 34  # a point on the cortex in template space, and millimetres between middle and ring
 MNI = ("Drawn from the MNI ICBM152 2009a template. Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre, "
        "Montreal Neurological Institute, McGill University. Used with permission of its licence, which asks that this notice "
        "appear in all copies.")
-ATLAS = (" The blue area lies in the middle cerebral artery territory of the Digital 3D Brain MRI Arterial Territories Atlas, "
+ATLAS = (" The colored area lies in the middle cerebral artery territory of the Digital 3D Brain MRI Arterial Territories Atlas, "
          "(C) 2021 The Johns Hopkins University (Liu et al., Scientific Data 2023). This picture is shared under the same "
          "licence, CC BY-SA 4.0.")
+
+PATHWAYS = (" The pathways are from the HCP1065 tractography atlas (Yeh, Nature Communications 2022), CC BY-SA 4.0. This picture "
+            "is shared under the same licence.")
 
 
 def unit(v):
@@ -103,7 +108,7 @@ def head_surface():
     return open_neck.compute_normals(cell_normals=False, auto_orient_normals=True, split_vertices=False)
 
 
-# ---- what is blue ------------------------------------------------------------------------------------------------
+# ---- what is colored ------------------------------------------------------------------------------------------------
 
 def right_cerebellum(parts, points):
     """The right hemisphere of the cerebellum, split from the middle along its own folds, as a weight per point."""
@@ -160,7 +165,23 @@ def on_scalp(head, point):
     return q, n
 
 
-def cup(q, n, r=10.5, h=6.0):
+def ring(head, centre):
+    q, n = on_scalp(head, centre)
+    tree, normals = cKDTree(head.points), head["Normals"]
+    a = unit(np.cross([0, 0, 1.0], n))
+    b = np.cross(n, a)
+    out = [(q, n)]
+    for t in np.radians((45, 135, 225, 315)):
+        d, p, m = a * np.cos(t) + b * np.sin(t), q, n
+        for _ in range(17):  # walk along the scalp in 2 mm steps, so the spacing follows its curve
+            d = unit(d - m * (d @ m))
+            p = head.points[tree.query(p + d * RING / 17, k=12)[1]].mean(0)
+            m = unit(normals[tree.query(p, k=400)[1]].mean(0))
+        out.append((p, m))
+    return out
+
+
+def cup(q, n, r=8.4, h=6.0):
     """An electrode holder: a short round cup with a soft rim."""
     turn = np.linspace(0, np.pi / 2, 9)
     profile = ([(0, h - 1.4), (r - 2.7, h - 1.4), (r - 2.2, h)] + [(r - 1.5 + 1.5 * np.sin(t), h - 1.5 + 1.5 * np.cos(t)) for t in turn]
@@ -174,7 +195,7 @@ def cup(q, n, r=10.5, h=6.0):
 
 # ---- pictures ----------------------------------------------------------------------------------------------------
 
-def picture(brain, colours, head, camera, focus, electrodes, name, notice, size=1500):
+def picture(brain, colours, head, camera, focus, electrodes, name, notice, size=1500, pathways=(), shown=SHOWN):
     """Three passes from one camera, put together by hand: the brain, the glass head, the electrodes."""
     eye, focus = unit(camera), np.array(focus, float)
     right = unit(np.cross((0, 0, 1.0), eye))
@@ -221,18 +242,31 @@ def picture(brain, colours, head, camera, focus, electrodes, name, notice, size=
     image = shot(p)
     put(image[..., :3], image[..., 3])
 
-    facing, points = head["Normals"] @ eye, head.points
-    fade = ramp(points[:, 2], -70, 58)
-    fade = fade * fade * (3 - 2 * fade) * (1 - ramp(points[:, 1], 78, 16) * np.clip((5 - points[:, 2]) / 25, 0, 1)) * (facing > 0)
-    put(GLASS, unlit(head, (0.07 + 0.66 * (1 - facing.clip(0, 1)) ** 2.4) * fade))
-    shine = unit(eye + unit(-0.25 * eye + up - 0.55 * right))
-    put(np.ones(3), unlit(head, (head["Normals"] @ shine).clip(0, 1) ** 26 * fade * 0.55))
+    if pathways:  # the cortex fades to glass and the pathways show inside it
+        base = colour.copy()
+        colour = 1 - (1 - colour) * 0.55
+        p = stage(depth=True)
+        for lines, tint in pathways:
+            p.add_mesh(lines, color=tuple(tint / 255), smooth_shading=True, ambient=0.45, diffuse=0.6, specular=0.25, specular_power=20)
+        light(p, 0.85, 0.30, 0.25)
+        image = shot(p)
+        put(image[..., :3], image[..., 3])
+        put(base, unlit(brain, np.where(np.abs(colours - WHITE).sum(1) > 60, 0.92, 0.10) * (brain["Normals"] @ eye > 0)))
+
+    if head is not None:
+        facing, points = head["Normals"] @ eye, head.points
+        fade = ramp(points[:, 2], -70, 58)
+        fade = fade * fade * (3 - 2 * fade) * (1 - ramp(points[:, 1], 78, 16) * np.clip((5 - points[:, 2]) / 25, 0, 1)) * (facing > 0)
+        put(GLASS, unlit(head, (0.07 + 0.66 * (1 - facing.clip(0, 1)) ** 2.4) * fade))
+        shine = unit(eye + unit(-0.25 * eye + up - 0.55 * right))
+        put(np.ones(3), unlit(head, (head["Normals"] @ shine).clip(0, 1) ** 26 * fade * 0.55))
 
     if electrodes:
         p = stage()
-        for k, (q, n) in enumerate(electrodes):
-            p.add_mesh(cup(q, n), color=tuple(WHITE / 255), smooth_shading=True, ambient=0.50, diffuse=0.56, specular=0.18, specular_power=30)
-            p.add_mesh(pv.Disc(center=q + n * 4.75, inner=0, outer=7.9, normal=n, c_res=96), color=tuple(NAVY / 255 if k == 0 else CORE), ambient=0.72, diffuse=0.34)
+        for q, n in electrodes:
+            p.add_mesh(cup(q, n), color=(0.93, 0.93, 0.94), smooth_shading=True, ambient=0.44, diffuse=0.60, specular=0.25, specular_power=30)
+            p.add_mesh(pv.Disc(center=q + n * 4.75, inner=0, outer=6.0, normal=n, c_res=96), color=tuple(CORE), ambient=0.60, diffuse=0.40)
+            p.add_mesh(pv.Cylinder(center=q + n * 5.6, direction=n, radius=2.3, height=2.6, resolution=60), color=(0.36, 0.39, 0.46), smooth_shading=False, ambient=0.5, diffuse=0.5)
         light(p, 0.78, 0.30, 0.16)
         image = shot(p)
         a = image[..., 3]
@@ -243,25 +277,45 @@ def picture(brain, colours, head, camera, focus, electrodes, name, notice, size=
     rgb = np.where(alpha[..., None] > 1e-4, colour / np.maximum(alpha, 1e-6)[..., None], 1)
     im = Image.fromarray((np.dstack([rgb, alpha]).clip(0, 1) * 255).round().astype(np.uint8), "RGBA")
     im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
-    im = im.resize([round(side * SHOWN * 3 / MM) for side in im.size], Image.LANCZOS)
+    im = im.resize([round(side * shown * 3 / MM) for side in im.size], Image.LANCZOS)
     exif = Image.Exif()
     exif[0x8298] = notice
     im.save(assets / name, "WEBP", quality=88, alpha_quality=92, method=6, exif=exif)
     print(name, "shown at", *(round(side / 3, 1) for side in im.size))
 
 
-def main(atlas_file):
+def pars_triangularis(points):
+    atlas = datasets.fetch_atlas_harvard_oxford("cort-maxprob-thr0-1mm")
+    img = resample_to_img(atlas.maps, nib.load(template["gm"]), interpolation="nearest", force_resample=True, copy_header=True)
+    k = [i for i, name in enumerate(atlas.labels) if "pars triangularis" in name][0]
+    mask = ndi.binary_dilation(np.rint(np.asarray(img.dataobj)) == k, iterations=3)
+    return ramp(sample(ndi.gaussian_filter(mask.astype(float), 2.5), points) * (points[:, 0] < -30), 0.45, 0.15)
+
+
+def pathway(file, count, seed=3):
+    lines = [np.asarray(s) for s in nib.streamlines.load(file).streamlines]
+    length = np.array([np.linalg.norm(np.diff(s, axis=0), axis=1).sum() for s in lines])
+    lines = [s for s, n in zip(lines, length) if n > np.percentile(length, 35)]
+    pick = np.random.default_rng(seed).choice(len(lines), min(count, len(lines)), replace=False)
+    return pv.merge([pv.lines_from_points(ndi.gaussian_filter1d(lines[i], 2, axis=0)).tube(radius=0.55, n_sides=8) for i in pick])
+
+
+def main(atlas_file, tracts):
     parts = split_brain()
     brain, head = brain_surface(parts), head_surface()
-    electrodes = [on_scalp(head, p) for p in (CENTRE, *AROUND)]
+    electrodes = ring(head, CENTRE)
 
-    def tint(w):
-        return WHITE + (NAVY - WHITE) * w[:, None]
-    picture(brain, tint(right_cerebellum(parts, brain.points)), head, (0.42, -1, -0.12), (0, -14, 14), None,
+    def tint(w, colour):
+        return WHITE + (colour - WHITE) * w[:, None]
+    picture(brain, tint(right_cerebellum(parts, brain.points), NAVY), head, (0.42, -1, -0.12), (0, -14, 14), None,
             "fig-cerebellum.webp", MNI)
-    picture(brain, tint(right_mca(brain, atlas_file, electrodes[0])), head, (1, -0.10, 0.18), (0, -12, 12), electrodes,
+    picture(brain, tint(right_mca(brain, atlas_file, electrodes[0]), RUBY), head, (1, -0.10, 0.18), (0, -12, 12), electrodes,
             "fig-mca-stroke.webp", MNI + ATLAS)
+    tracts = pathlib.Path(tracts)
+    lines = [(pathway(tracts / "ILF_L.trk", 260), GOLD), (pathway(tracts / "IFOF_L.trk", 260), TEAL)]
+    picture(brain, tint(pars_triangularis(brain.points), RUBY), None, (-1, -0.12, 0.14), (0, -14, 12), None,
+            "fig-pathways.webp", MNI + PATHWAYS, pathways=lines, shown=1.42)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

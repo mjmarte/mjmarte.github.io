@@ -24,6 +24,17 @@
   --accent:    oklch(32%   0.128 260);
   --accent-lit:oklch(45%   0.124 252);
 
+  /* Johns Hopkins Medicine's accents, as the School of Medicine's own site
+     uses them. Pictures only: teal #00747A, orange #C14E01, ruby #782327,
+     gold #EBB700. Gold is too pale for words, so words take the darker one. */
+  --teal:      #00747a;
+  --orange:    #c14e01;
+  --ruby:      #96282e;
+  --gold:      #ebb700;
+  --gold-ink:  #806400;
+  --sand:      #f6e6bd;
+  --amber:     #e08a1e;
+
   --screen:    oklch(32% 0.128 260 / 0.06);  /* the dot screen, calibrated to 1.6/255 against the paper */
   --select:    oklch(88% 0.040 243);
 
@@ -327,34 +338,44 @@ img { display: block; max-width: 100%; height: auto; }
 .fig { display: block; width: 100%; height: 15rem; overflow: visible; }
 /* the paper-coloured edge keeps a label readable where a line runs behind it */
 .fig text { font-size: var(--t-micro); font-weight: 400; fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
-.fig text.key { fill: var(--accent); font-weight: 500; }
+/* a colour class sets --c, and every mark below takes it */
+.fig .blue { --c: var(--accent); }
+.fig .teal { --c: var(--teal); }
+.fig .orange { --c: var(--orange); }
+.fig .ruby { --c: var(--ruby); }
+.fig .gold { --c: var(--gold-ink); }
+.fig text.key { fill: var(--c, var(--accent)); font-weight: 500; }
 .fig text.ref { font-weight: 500; }
 .fig text.bare { stroke: none; }
+.fig text.on { fill: var(--paper); stroke: var(--c); stroke-width: 6px; font-weight: 500; }
 .fig .film { font-style: italic; }
 .fig path { vector-effect: non-scaling-stroke; }
 .fig .grid { stroke: var(--rule); }
 .fig .cut { stroke: var(--ink-soft); stroke-opacity: 0.6; stroke-dasharray: 2 4; }
-.fig .line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke: var(--ink-soft); }
-.fig .line.key { stroke: var(--accent); }
-.fig .line.tie { stroke-width: 1.5px; stroke-opacity: 0.5; }
-.fig .band { fill: var(--ink-soft); opacity: 0.12; }
-.fig .band.key { fill: var(--accent); }
-.fig .dots { fill: var(--ink-soft); fill-opacity: 0.55; }
-.fig .dots.key { fill: var(--accent); }
+.fig .line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke: var(--c); }
+.fig .band { fill: var(--c); opacity: 0.13; }
+.fig .bars { fill: var(--c); }
+.fig .dots { fill: var(--c); fill-opacity: 0.45; }
 .fig .solid { fill-opacity: 1; }
-.fig .open { fill: var(--paper); fill-opacity: 1; stroke: var(--ink-soft); stroke-opacity: 0.75; stroke-width: 1.5px; }
-.fig .gist { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5px; }
-.fig .lead { stroke: var(--accent); }
+.fig .span { stroke: var(--c); stroke-opacity: 0.25; stroke-width: 6px; stroke-linecap: round; }
+.fig .center { fill: var(--c); stroke: var(--paper); stroke-width: 2.5px; }
+.fig .gist { fill: var(--ink); stroke: var(--paper); stroke-width: 2px; }
+.fig .lead { stroke: var(--c, var(--accent)); }
 .fig .lead.ref { stroke: var(--ink-soft); }
-.fig .ray { fill: none; stroke: var(--ink-soft); stroke-opacity: 0.35; }
-.fig .ray.key { stroke: var(--accent); stroke-opacity: 0.3; }
-.fig .same { fill: var(--accent); }
-.fig .web path { fill: none; stroke: var(--accent); stroke-width: 1.5px; }
+.fig .ray { fill: none; stroke: var(--c); stroke-opacity: 0.22; }
+.fig .web path { fill: none; stroke: var(--c); stroke-width: 1.5px; }
 .fig .web .two { stroke-opacity: 0.45; }
 .fig .web .may { stroke-dasharray: 5 4; }
-.fig .web .full { fill: var(--accent); }
-.fig .web .ring { fill: var(--paper); stroke: var(--accent); stroke-width: 2px; }
+.fig .web .full { fill: var(--c); }
+.fig .web .ring { fill: var(--paper); stroke: var(--c); stroke-width: 2px; }
 .fig .web .mean { fill: var(--ink-soft); }
+.fig .tract { stroke: var(--paper); stroke-width: 0.6px; }
+.fig .t0 { fill: var(--sand); }
+.fig .t1 { fill: var(--gold); }
+.fig .t2 { fill: var(--amber); }
+.fig .t3 { fill: var(--orange); }
+.fig .t4 { fill: var(--ruby); }
+.fig .t5 { fill: var(--rule); }
 
 /* on paper the pictures are plain blocks, because browsers break grids badly across pages */
 @media print {

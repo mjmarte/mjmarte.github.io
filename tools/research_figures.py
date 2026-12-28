@@ -49,7 +49,7 @@ def stretch(inner, height=PLOT):
 
 def curves(parts):
     # intervals of one colour share a group, so where two overlap the tint does not double
-    bands = "".join(f'<g class="band {c}">' + "".join(b for k, b, _ in parts if k == c) + "</g>" for c in ("ref", "key"))
+    bands = "".join(f'<g class="band {c}">' + "".join(b for k, b, _ in parts if k == c) + "</g>" for c in dict.fromkeys(k for k, *_ in parts))
     return stretch(bands + "".join(line for *_, line in parts))
 
 
@@ -60,47 +60,32 @@ def recovery():
     blue = [max(pair) for pair in zip(d["left"]["hi"], d["right"]["hi"])]
     d["first"]["lo"] = [min(top, max(low, b)) for top, low, b in zip(d["first"]["hi"], d["first"]["lo"], blue)]
     parts = [s.series(d["months"], d[k]["fit"], d[k]["lo"], d[k]["hi"], c)
-             for k, c in (("first", "ref"), ("left", "key"), ("right", "key"))]
+             for k, c in (("first", "teal"), ("left", "orange"), ("right", "ruby"))]
+    parts[2] = ("orange", *parts[2][1:])  # the two lower intervals nearly coincide, so they share one tint
     return (f'<line class="cut" x2="100%" y1="{s.at(93.8)}" y2="{s.at(93.8)}"/>' + curves(parts)
             + f'<line class="grid" x2="100%" y1="{PLOT}%" y2="{PLOT}%"/>'
             + '<text y="10">Language score (WAB-R)</text>'
             + f'<text y="{s.at(80)}" dy="5">80</text><text y="{s.at(60)}" dy="-6">60</text>'
             + f'<text x="100%" y="{s.at(93.8)}" dy="-7" text-anchor="end">Aphasia below 93.8</text>'
-            + f'<text class="ref" x="46%" y="{s.at(88.4)}" text-anchor="end">First stroke</text>'
-            + f'<text class="key bare" x="100%" y="{s.at(77.8)}" dy="-7" text-anchor="end">Previous left-brain stroke</text>'
-            + f'<text class="key bare" x="100%" y="{s.at(76.5)}" dy="31" text-anchor="end">Previous right-brain stroke</text>'
+            + f'<text class="key teal" x="46%" y="{s.at(88.4)}" text-anchor="end">First stroke</text>'
+            + f'<text class="key orange bare" x="100%" y="{s.at(77.8)}" dy="-7" text-anchor="end">Previous left-brain stroke</text>'
+            + f'<text class="key ruby bare" x="100%" y="{s.at(76.5)}" dy="31" text-anchor="end">Previous right-brain stroke</text>'
             + '<text y="100%" dy="-4">Stroke</text><text x="50%" y="100%" dy="-4" text-anchor="middle">6 months</text>'
             + '<text x="100%" y="100%" dy="-4" text-anchor="end">1 year</text>')
-
-
-def scores():
-    s = Scale(100, -3, 117)  # the room above 100 holds the title
-
-    def x(v):
-        return num(1 + 0.98 * v) + "%"
-    dots = "".join(f'<circle cx="{x(seen)}" cy="{s.at(guess)}" r="4"/>' for seen, guess in data["scores"]["points"])
-    return (f'<line class="grid" x2="100%" y1="{PLOT}%" y2="{PLOT}%"/>'
-            + f'<line class="cut" x1="{x(0)}" y1="{s.at(0)}" x2="{x(100)}" y2="{s.at(100)}"/>'
-            + f'<g class="dots key">{dots}</g>'
-            + '<text y="10">Score predicted from first-week data</text>'
-            + f'<text y="{s.at(100)}" dy="5">100</text><text y="{s.at(50)}" dy="5">50</text>'
-            + f'<text x="{x(56)}" y="{s.at(66)}" text-anchor="end">Perfect prediction</text>'
-            + '<text y="100%" dy="-4">0</text><text x="50%" y="100%" dy="-4" text-anchor="middle">Actual score at 1 year</text>'
-            + '<text x="100%" y="100%" dy="-4" text-anchor="end">100</text>')
 
 
 def film():
     d = data["film"]
     n = len(d["aphasia"]["mean"])
     s = Scale(n - 1, -2.35, 2.1)
-    parts = [s.series(range(n), d[k]["mean"], d[k]["lo"], d[k]["hi"], c) for k, c in (("healthy", "ref"), ("aphasia", "key"))]
+    parts = [s.series(range(n), d[k]["mean"], d[k]["lo"], d[k]["hi"], c) for k, c in (("healthy", "orange"), ("aphasia", "blue"))]
     return (f'<line class="grid" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>' + curves(parts)
             + f'<line class="grid" x2="100%" y1="{PLOT}%" y2="{PLOT}%"/>'
             + f'<text y="{s.at(2)}" dy="5">+2, felt positive</text><text y="{s.at(-2)}" dy="5">\u22122, felt negative</text>'
             + f'<text class="film" x="100%" y="{s.at(2)}" dy="5" text-anchor="end">{d["clip"]}</text>'
             + f'<text x="100%" y="{s.at(2)}" dy="1.65em" text-anchor="end">one of eight clips</text>'
             + f'<text class="key" x="100%" y="{s.at(0.62)}" text-anchor="end">People with aphasia</text>'
-            + f'<text class="ref" x="61%" y="{s.at(-1.45)}" dy="5" text-anchor="end">Healthy adults</text>'
+            + f'<text class="key orange" x="61%" y="{s.at(-1.45)}" dy="5" text-anchor="end">Healthy adults</text>'
             + '<text y="100%" dy="-4">0:00</text>'
             + f'<text x="100%" y="100%" dy="-4" text-anchor="end">{d["seconds"] // 60}:{d["seconds"] % 60:02d}</text>')
 
@@ -113,20 +98,24 @@ def retell():
     def spots(k):
         for x, y in d[k]:
             dx, dy = (x - gx) * zoom, (y - gy) * zoom
-            yield num(dx * math.cos(turn) - dy * math.sin(turn)), num(dx * math.sin(turn) + dy * math.cos(turn))
-    rays = dots = ""
-    for k, cls in (("aphasia", "key"), ("healthy", "ref")):
+            yield dx * math.cos(turn) - dy * math.sin(turn), dx * math.sin(turn) + dy * math.cos(turn)
+    rays = dots = centers = ""
+    for k, cls in (("aphasia", "blue"), ("healthy", "orange")):
         at = list(spots(k))
-        rays += f'<path class="ray {cls}" d="' + "".join(f"M0 0L{x} {y}" for x, y in at) + '"/>'
-        # filled and open, so the groups can be told apart without the colour
-        look, r = ("key", 3.5) if k == "aphasia" else ("open", 2.75)
-        dots = f'<g class="dots {look}">' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y in at) + "</g>" + dots
+        mx, my = (sum(c) / len(at) for c in zip(*at))
+        rays += f'<path class="ray {cls}" d="' + "".join(f"M{num(mx)} {num(my)}L{num(x)} {num(y)}" for x, y in at) + '"/>'
+        dots += f'<g class="dots {cls}">' + "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="2.5"/>' for x, y in at) + "</g>"
+        shape = (f'<circle cx="{num(mx)}" cy="{num(my)}" r="9"/>' if k == "aphasia"
+                 else f'<rect x="{num(mx - 8)}" y="{num(my - 8)}" width="16" height="16" rx="2"/>')
+        centers += f'<g class="center {cls}">{shape}</g>'
+        tx, ty = (80, 101) if k == "aphasia" else (-10, 100)  # where each pointer leaves its label
+        centers += f'<line class="lead {cls}" x1="{num(mx + (3 if k == "aphasia" else -2))}" y1="{num(my + 12)}" x2="{tx}" y2="{ty}"/>'
     return ('<text y="10">The same clip, in their own words</text>'
             + '<svg x="50%" overflow="visible"><g transform="translate(-138 0)">'
-            + f'<g transform="translate(66 132)">{rays}{dots}<path class="gist" d="M0-7l7 7-7 7-7-7z"/></g>'
-            + '<text y="137">The gist</text>'
-            + '<line class="lead ref" x1="84" y1="210" x2="100" y2="199.5"/><text class="ref" y="224">Healthy adults</text>'
-            + '<text class="key" x="276" y="44" text-anchor="end">People with aphasia</text>'
+            + f'<g transform="translate(66 122)">{rays}{dots}{centers}<path class="gist" d="M0-9l9 9-9 9-9-9z"/></g>'
+            + '<text class="ref" y="127">The gist</text>'
+            + '<text class="key orange" y="237">Healthy average</text>'
+            + '<text class="key blue" x="128" y="237">Aphasia average</text>'
             + '</g></svg>')
 
 
@@ -140,8 +129,8 @@ def words():
         return f"M{x} {y * 10}C{a} {y * 10} {b} {m * 10} {mid} {m * 10}"
     links = ""
     for (es, _), (en, _), pair in reversed(tuple(zip(spanish, english, ("one", "two")))):
-        links += f'<path class="{pair}" d="{"".join(link(left, es, m) for m, _ in shared)}"/>'
-        links += f'<path class="{pair} may" d="{"".join(link(right, en, m) for m, _ in shared)}"/>'
+        links += f'<path class="orange {pair}" d="{"".join(link(left, es, m) for m, _ in shared)}"/>'
+        links += f'<path class="blue {pair} may" d="{"".join(link(right, en, m) for m, _ in shared)}"/>'
 
     def column(x, words, r, cls, label, dy):
         return "".join(f'<circle class="{cls}" cx="{num(x / 10)}%" cy="{y}%" r="{r}"/><text {label} y="{y}%" dy="{dy}">{w}</text>' for y, w in words)
@@ -150,31 +139,55 @@ def words():
             + '<text x="100%" y="10" text-anchor="end">Can improve</text><text x="100%" y="10" dy="1.3em" text-anchor="end">in English</text>'
             + '<g class="web">' + stretch(links, 100)
             + column(mid, shared, 4, "mean", 'x="50%" text-anchor="middle"', -9)
-            + column(left, spanish, 6, "full", 'class="key"', -12)
-            + column(right, english, 6, "ring", 'class="key" x="100%" text-anchor="end"', -12) + "</g>")
+            + column(left, spanish, 6, "full orange", 'class="key orange"', -12)
+            + column(right, english, 6, "ring blue", 'class="key blue" x="100%" text-anchor="end"', -12) + "</g>")
 
 
-def cognates():
-    s = Scale(1, 0, 118)  # percent; the room above 100 holds the column heads
-    same = '<tspan class="same">tomat</tspan>'  # the letters the two words share
-    out = ('<text y="10">Other words</text><text class="film" y="10" dy="1.4em">apio, celery</text>'
-           + '<text x="100%" y="10" text-anchor="end">Cognates</text>'
-           + f'<text class="film" x="100%" y="10" dy="1.4em" text-anchor="end">{same}e, {same}o</text>'
-           + f'<line class="grid" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>'
-           + '<text x="50%" y="100%" dy="-4" text-anchor="middle">Words named correctly</text>')
-    for k, cls, name, lift in (("healthy", "ref", "Healthy bilinguals", 22), ("aphasia", "key", "Bilinguals with aphasia", 16)):
-        lo, hi = (sum(data["cognates"][k][w]) / 2 for w in ("other", "cognate"))  # everyone was tested in both languages
-        out += (f'<line class="line {cls} tie" x1="17%" y1="{s.at(lo)}" x2="83%" y2="{s.at(hi)}"/>'
-                + f'<g class="dots {cls} solid"><circle cx="17%" cy="{s.at(lo)}" r="5"/><circle cx="83%" cy="{s.at(hi)}" r="5"/></g>'
-                + f'<text class="{cls}" x="17%" y="{s.at(lo)}" dx="-12" dy="5" text-anchor="end">{lo:.0f}%</text>'
-                + f'<text class="{cls}" x="83%" y="{s.at(hi)}" dx="12" dy="5">{hi:.0f}%</text>'
-                + f'<text class="{cls}" x="50%" y="{s.at((lo + hi) / 2)}" dy="-{lift}" text-anchor="middle">{name}</text>')
+def languages():
+    first = data["languages"]["first"]  # one column per person, from mostly the first language to mostly the second
+    w = 1000 / len(first)
+    bars = {"orange": "", "blue": ""}
+    for i, v in enumerate(first):
+        x, wide, top = num(i * w), num(w * 0.8), 1000 - v * 10
+        bars["orange"] += f"M{x} 1000V{top}h{wide}V1000z"
+        bars["blue"] += f"M{x} {top}V0h{wide}V{top}z"
+    inner = "".join(f'<path class="bars {c}" d="{d}"/>' for c, d in bars.items())
+    return ('<text y="10">Share of life in each language</text><text x="100%" y="10" text-anchor="end">100%</text>'
+            + f'<svg y="9%" width="100%" height="{PLOT - 9}%" viewBox="0 0 1000 1000" preserveAspectRatio="none">{inner}</svg>'
+            + '<text class="on orange" x="5%" y="77%">First language</text><text class="on blue" x="95%" y="25%" text-anchor="end">Second language</text>'
+            + '<text y="100%" dy="-4">Each column is one person</text><text x="100%" y="100%" dy="-4" text-anchor="end">0%</text>')
+
+
+def city():
+    d = data["city"]
+    left = 160 - (d["width"] + 104) / 2
+    shapes = "".join(f'<path class="tract t{i}" d="{p}"/>' for i, p in enumerate(d["paths"]) if p)
+    key = "".join(f'<rect class="t{i}" x="{num(left + d["width"] + 14)}" y="{150 - 18 * i}" width="14" height="18"/>' for i in range(5))
+    tx = num(left + d["width"] + 34)
+    return ('<svg x="50%" overflow="visible"><g transform="translate(-160 0)">'
+            + f'<g transform="translate({num(left)} 2)">{shapes}</g>{key}'
+            + f'<text x="{num(left + d["width"] + 14)}" y="42">Adults with a</text><text x="{num(left + d["width"] + 14)}" y="42" dy="1.2em">past stroke</text>'
+            + f'<text x="{tx}" y="90">{d["high"]:.0f}%</text><text x="{tx}" y="165">{d["low"]:.0f}%</text>'
+            + '</g></svg>')
+
+
+def hardship():
+    s = Scale(1, 0, 74)  # percent; the room above 60 holds the title
+    out = ('<text y="10">Trouble communicating after stroke,</text><text y="10" dy="1.3em">by number of hardships</text>'
+           + f'<line class="grid" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>')
+    for i, (mid, lo, hi) in enumerate(data["hardship"]["percent"]):
+        x = f"{num(5 + 18 * i)}%"
+        side = 'dx="-11" text-anchor="end"' if i == 5 else 'dx="11"'
+        out += (f'<line class="span ruby" x1="{x}" x2="{x}" y1="{s.at(lo)}" y2="{s.at(hi)}"/>'
+                + f'<g class="dots ruby solid"><circle cx="{x}" cy="{s.at(mid)}" r="6"/></g>'
+                + f'<text class="key ruby" x="{x}" y="{s.at(mid)}" {side} dy="5">{mid:.0f}%</text>'
+                + f'<text x="{x}" y="100%" dy="-4" text-anchor="middle">{i}</text>')
     return out
 
 
 def main():
     html = page.read_text(encoding="utf-8")
-    for draw in (recovery, scores, film, retell, words, cognates):
+    for draw in (recovery, film, retell, words, languages, city, hardship):
         name = draw.__name__
         html, hits = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m.group(1) + draw() + m.group(2), html, flags=re.S)
         assert hits == 1, name
