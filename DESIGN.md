@@ -50,10 +50,13 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 23. Every focus outline is 2px of blue, 3px away (checked).
 24. Every transition takes 200ms and switches off for visitors who ask for reduced motion (checked).
 
+25. From 60rem up, the menu stays at the top of the window and turns to frosted glass once the page scrolls under it. It is the only glass on the site. The section on screen is underlined in it.
+26. Jumps within the page glide, and the longer publication lists unfold. Nothing else on the page moves by itself.
+
 ## Content
 
-25. Months in Recent are three letters and a year: `Dec 2026`. Newest first, five entries at most.
-26. Date ranges are written `2026 to 2028` or `2026 to present`.
-27. A title is worded as the journal printed it and links to its DOI once published. Before that it links to the preprint's landing page, never to a raw PDF on another site.
-28. Links to another page or file on the site start with `/`; links to a section of the same page start with `#`. Only the metadata spells out the full address.
-29. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`.
+27. Months in Recent are three letters and a year: `Dec 2026`. Newest first, five entries at most.
+28. Date ranges are written `2026 to 2028` or `2026 to present`.
+29. A title is worded as the journal printed it and links to its DOI once published. Before that it links to the preprint's landing page, never to a raw PDF on another site.
+30. Links to another page or file on the site start with `/`; links to a section of the same page start with `#`. Only the metadata spells out the full address.
+31. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`.

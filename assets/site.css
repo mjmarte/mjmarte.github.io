@@ -40,6 +40,7 @@
 
   --screen:    oklch(32% 0.128 260 / 0.06);  /* the dot screen, calibrated to 1.6/255 against the paper */
   --select:    oklch(88% 0.040 243);
+  --glass:     oklch(99.3% 0.003 92 / 0.72);  /* paper, let through: the menu once the page moves under it */
 
   --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
   --space-4: 1rem;     --space-5: 1.375rem; --space-6: 2rem;
@@ -183,6 +184,36 @@ img { display: block; max-width: 100%; height: auto; }
   .top { padding-block: var(--space-3) var(--space-5); row-gap: var(--space-2); }
   .top nav { row-gap: var(--space-1); column-gap: var(--space-4); }
 }
+
+/* From the width where it fits on one line, the menu stays in reach and the
+   page passes under it as frosted glass. At the top of the page the glass is
+   clear, so the page still opens on plain paper. Below that the menu takes two
+   lines, too much of a phone to hold on to, so there it scrolls away. */
+@media screen and (min-width: 60rem) {
+  .top {
+    position: sticky; inset-block-start: 0; z-index: 5;
+    padding-block: var(--space-4);
+    margin-block: var(--space-2) var(--space-4);
+  }
+  .top::before {
+    content: ""; position: absolute; z-index: -1;
+    inset-block: 0; inset-inline: calc(50% - 50vw);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border-bottom: 1px solid var(--rule);
+    opacity: 0; transition: opacity var(--move);
+  }
+  .top.over::before { opacity: 1; }
+  :target, [id] { scroll-margin-top: var(--space-9); }
+}
+@media (prefers-reduced-transparency: reduce) { .top::before { background: var(--paper); } }
+@media (prefers-reduced-motion: reduce) { .top::before { transition: none; } }
+/* the section on screen is marked in the menu */
+.top nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.4em; }
+
+/* a jump from the menu glides there */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* ---------- the field ---------- */
 
@@ -426,6 +457,17 @@ img { display: block; max-width: 100%; height: auto; }
 .more[open] > summary::before { content: "\2212 "; }
 .more[open] .more-on, .more:not([open]) .more-off { display: none; }
 .more > .work { margin-top: var(--space-4); }
+/* the rest of a list unfolds; a browser without this opens it at once */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) {
+    .more { interpolate-size: allow-keywords; }
+    .more::details-content {
+      block-size: 0; overflow: clip; opacity: 0;
+      transition: block-size var(--move), opacity var(--move), content-visibility var(--move) allow-discrete;
+    }
+    .more[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
 @media (hover: hover) { .more > summary:hover { color: var(--accent-lit); } }
 
 .row { display: grid; gap: var(--space-1); }

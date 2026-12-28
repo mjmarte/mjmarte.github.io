@@ -57,6 +57,7 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
+<div id="top-mark" aria-hidden="true"></div>
 <header class="top page">
   <h1 class="me">Manuel Jose Marte</h1>
   <nav aria-label="Sections">
@@ -473,5 +474,26 @@
 })();
 </script>
 
+<script>
+(function () {
+  "use strict";
+  var top = document.querySelector(".top"), mark = document.getElementById("top-mark");
+  if (!top || !mark || !window.IntersectionObserver) { return; }
+  // the menu turns to glass once the page has moved under it
+  new IntersectionObserver(function (e) {
+    top.classList.toggle("over", !e[e.length - 1].isIntersecting);
+  }).observe(mark);
+  // and names the section that crosses a line a third of the way down the window
+  var on = {};
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { on[e.target.id] = e.isIntersecting; });
+    top.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+      if (on[a.getAttribute("href").slice(1)]) { a.setAttribute("aria-current", "true"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+  }, { rootMargin: "-33% 0px -66.9% 0px" });
+  document.querySelectorAll("main .sec[id]").forEach(function (s) { spy.observe(s); });
+})();
+</script>
 </body>
 </html>
