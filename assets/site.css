@@ -294,43 +294,76 @@ img { display: block; max-width: 100%; height: auto; }
 .sec-mark .sub { margin-top: var(--space-1); }
 .sec-body { display: grid; gap: var(--space-4); min-width: 0; }
 
-/* Research is four pictures, one per area. Each has the area's name, one line
-   on what is done there, and where it was published, and each picture links to
-   its source. They share a height and a colour code: blue is what the study is
-   about, grey is what it is compared with. The two charts are drawn by
-   tools/research_figures.py. */
-.areas { display: grid; gap: var(--space-7) var(--space-6); padding-top: var(--space-4); }
-@media (min-width: 48rem) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Research is four areas with two pictures each. Every picture shares one
+   height and one colour code: blue is what the study is about, grey is what it
+   is compared with. Each links to its source, which is also named under it.
+   The charts are drawn by tools/research_figures.py. */
+.areas { display: grid; gap: var(--space-8); padding-top: var(--space-4); }
 /* this section uses the whole page width, text column and right column together,
    and so does the rule that closes it */
 #research .sec-in, #work .sec-in { max-width: none; }
 #work .sec-in > * { max-width: var(--measure); }
-.area { display: grid; gap: var(--space-1); align-content: start; }
-.area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: var(--lead-tight); }
-.area p { text-wrap: pretty; }
-.in { font-size: var(--t-small); color: var(--ink-soft); }
-.in a { white-space: nowrap; }
+.area { display: grid; gap: var(--space-6); }
+.area h3 { font-size: var(--t-body); font-weight: 500; color: var(--ink); line-height: var(--lead-tight); text-wrap: balance; }
+/* one under the other, a picture stays closer to its own source than to the next picture */
+.panel + .panel { margin-top: var(--space-4); }
+@media (min-width: 48rem) {
+  .area { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+  .area h3 { grid-column: 1 / -1; }
+  .panel + .panel { margin-top: 0; }
+}
+/* the pictures start on the same line as the text in Funding and Background */
+@media (min-width: 60rem) {
+  .areas { gap: var(--space-7); }
+  .area { grid-template-columns: calc(var(--dates) - var(--space-4)) repeat(2, minmax(0, 1fr)); }
+  .area h3 { grid-column: 1; margin-top: calc(-1 * var(--space-2)); }
+}
+.panel { display: grid; gap: var(--space-4); align-content: start; }
+.in { font-size: var(--t-small); color: var(--ink-soft); text-wrap: pretty; }
+.areas + .sub { margin-top: var(--space-5); }
 
-.pic { order: -1; display: block; margin-bottom: var(--space-4); }
+.pic { display: block; }
 @media (hover: hover) { .pic:hover { opacity: 0.8; } }
 .fig { display: block; width: 100%; height: 15rem; overflow: visible; }
 /* the paper-coloured edge keeps a label readable where a line runs behind it */
 .fig text { font-size: var(--t-micro); font-weight: 400; fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
-.fig path { vector-effect: non-scaling-stroke; }
-.fig .grid { stroke: var(--rule); }
-.fig .cut { stroke: var(--ink-soft); stroke-opacity: 0.6; stroke-dasharray: 2 4; }
-.fig .line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke: var(--ink-soft); }
-.fig .band { fill: var(--ink-soft); opacity: 0.12; }
-.fig .line.key { stroke: var(--accent); }
-.fig .band.key { fill: var(--accent); }
 .fig text.key { fill: var(--accent); font-weight: 500; }
 .fig text.ref { font-weight: 500; }
 .fig text.bare { stroke: none; }
 .fig .film { font-style: italic; }
-.fig .web .done, .fig .web .may { stroke: var(--accent); }
-.fig .web .may { stroke-dasharray: 5 4; }
-.fig .word { stroke-width: 14px; }
+.fig path { vector-effect: non-scaling-stroke; }
+.fig .grid { stroke: var(--rule); }
+.fig .cut { stroke: var(--ink-soft); stroke-opacity: 0.6; stroke-dasharray: 2 4; }
+.fig .line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke: var(--ink-soft); }
+.fig .line.key { stroke: var(--accent); }
+.fig .line.tie { stroke-width: 1.5px; stroke-opacity: 0.5; }
+.fig .band { fill: var(--ink-soft); opacity: 0.12; }
+.fig .band.key { fill: var(--accent); }
+.fig .dots { fill: var(--ink-soft); fill-opacity: 0.55; }
+.fig .dots.key { fill: var(--accent); }
+.fig .solid { fill-opacity: 1; }
+.fig .open { fill: var(--paper); fill-opacity: 1; stroke: var(--ink-soft); stroke-opacity: 0.75; stroke-width: 1.5px; }
+.fig .gist { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5px; }
 .fig .lead { stroke: var(--accent); }
+.fig .lead.ref { stroke: var(--ink-soft); }
+.fig .ray { fill: none; stroke: var(--ink-soft); stroke-opacity: 0.35; }
+.fig .ray.key { stroke: var(--accent); stroke-opacity: 0.3; }
+.fig .same { fill: var(--accent); }
+.fig .web path { fill: none; stroke: var(--accent); stroke-width: 1.5px; }
+.fig .web .two { stroke-opacity: 0.45; }
+.fig .web .may { stroke-dasharray: 5 4; }
+.fig .web .full { fill: var(--accent); }
+.fig .web .ring { fill: var(--paper); stroke: var(--accent); stroke-width: 2px; }
+.fig .web .mean { fill: var(--ink-soft); }
+
+/* on paper the pictures are plain blocks, because browsers break grids badly across pages */
+@media print {
+  #research .sec-body, .areas, .area, .panel { display: block; }
+  .area { margin-bottom: var(--space-6); }
+  .area h3 { break-after: avoid; }
+  .panel { break-inside: avoid; padding-top: var(--space-5); }
+  .panel .in { margin-top: var(--space-4); }
+}
 
 .work { display: grid; gap: var(--space-3); }
 .item { display: grid; gap: var(--space-1); }
