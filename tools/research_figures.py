@@ -129,9 +129,9 @@ def retell():
     def spots(k):
         return [(zoom * ((x - gx) * math.cos(turn) - (y - gy) * math.sin(turn)), zoom * ((x - gx) * math.sin(turn) + (y - gy) * math.cos(turn))) for x, y in d[k]]
 
-    def arrow(x0, y0, bx, by, x, y):  # a curve that bends through (bx, by) and stops at (x, y)
-        angle = num(math.degrees(math.atan2(y - by, x - bx)))
-        return f'<path d="M{num(x0)} {num(y0)}Q{num(bx)} {num(by)} {num(x)} {num(y)}"/><path class="head" transform="translate({num(x)} {num(y)}) rotate({angle})" d="M3 0l-9-5v10z"/>'
+    def arrow(x, y, short):  # straight from the gist to a group's average, stopping short of its marker
+        long, angle = math.hypot(x, y) - short, num(math.degrees(math.atan2(y, x)))
+        return f'<g transform="rotate({angle})"><path d="M0 0H{num(long - 6)}"/><path class="head" d="M{num(long)} 0l-9-5v10z"/></g>'
     healthy, aphasia = spots("healthy"), spots("aphasia")
     hx, hy, hring = oval(healthy)
     ax, ay, aring = oval(aphasia)
@@ -141,8 +141,7 @@ def retell():
             + f'<g class="ink">{core}</g><g class="ruby">{aring}</g><g class="blue">{hring}</g>'
             + '<g class="dots ruby">' + "".join(f'<path d="M{num(x)} {num(y - 3.2)}l3.2 5.5h-6.4z"/>' for x, y in aphasia) + "</g>"
             + '<g class="dots blue">' + "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="2.4"/>' for x, y in healthy) + "</g>"
-            + f'<g class="reach ruby">{arrow(3, -8, ax * 0.5, ay - 52, ax - 4, ay - 13)}</g>'
-            + f'<g class="reach blue">{arrow(8, 0.5, hx / 2, hy / 2, hx - 11, hy - 0.6)}</g>'
+            + f'<g class="reach ruby">{arrow(ax, ay, 12)}</g><g class="reach blue">{arrow(hx, hy, 11)}</g>'
             + f'<g class="center blue"><circle cx="{num(hx)}" cy="{num(hy)}" r="7"/></g>'
             + f'<g class="center ruby"><path d="M{num(ax)} {num(ay - 9)}l9 15.5h-18z"/></g><path class="center ink" d="M0-8l8 8-8 8-8-8z"/>'
             + '<text class="ref" x="-26" y="76" text-anchor="middle">The gist</text>'
@@ -176,21 +175,22 @@ def words():
             + column(right, english, 6, "ring gold", 'class="key gold" x="100%" text-anchor="end"', -12) + "</g>")
 
 
-def response():
-    # Each person's score in the untreated language, how far it moved the prediction, and their cognition as the fill.
-    d = data["response"]["people"]
-    low, high = min(c for *_, c in d), max(c for *_, c in d)
-    s = Scale(1, -0.62, 1.02, 82)
-    dots = "".join(f'<circle class="level" cx="{num(3 + 94 * x)}%" cy="{s.at(y)}" r="4.5" fill-opacity="{num((c - low) / (high - low))}"/>'
-                   for x, y, c in d)
-    return ('<text y="10">Who improves in the other language too?</text>'
-            + f'<line class="grid" x2="100%" y1="{s.at(-0.62)}" y2="{s.at(-0.62)}"/><line class="cut" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>'
-            + f'<text class="ref" y="{s.at(0)}" dy="-9">More likely</text><text class="ref" y="{s.at(-0.62)}" dy="-7">Less likely</text>'
-            + '<g class="ruby">' + dots
-            + '<circle class="level" cx="5" cy="35" r="4.5"/><circle class="level" cx="5" cy="55" r="4.5" fill-opacity="0"/></g>'
-            + '<text x="16" y="40">Better cognition</text><text x="16" y="60">Poorer cognition</text>'
-            + f'<text y="{s.at(-0.62)}" dy="19">Severe</text><text x="100%" y="{s.at(-0.62)}" dy="19" text-anchor="end">Mild</text>'
-            + '<text x="50%" y="100%" dy="-4" text-anchor="middle">Aphasia in the other language</text>')
+def twins():
+    # Naming over ten weeks of therapy in five groups of patients, beside what their digital twins predicted.
+    d = data["twins"]
+    s = Scale(9, 0, 128, 90)  # percent; the room above 100 holds the title and the two names
+    out = '<text y="10">Words named during therapy</text>'
+    for v in (0, 50, 100):
+        out += f'<text x="37" y="{s.at(v)}" dy="5" text-anchor="end">{v}%</text>'
+    for k, cls, name, left, note in (("patients", "ruby", "Patients", 14, 26), ("twins", "ink", "Their digital twins", 59, 40)):
+        right = left + 41
+        out += "".join(f'<line class="grid" x1="{left}%" x2="{right}%" y1="{s.at(v)}" y2="{s.at(v)}"/>' for v in (0, 50, 100))
+        lines = "".join(f'<path class="line {cls}" d="{path([s.x(i) for i in range(10)], [s.y(v) for v in row])}"/>' for row in d[k])
+        out += (f'<svg x="{left}%" width="41%" height="90%" viewBox="0 0 1000 1000" preserveAspectRatio="none" overflow="visible">{lines}</svg>'
+                + f'<text class="key {cls}" x="{left}%" y="{s.at(100)}" dy="-9">{name}</text>'
+                + f'<text x="{right}%" y="{s.at(note)}" text-anchor="end">Severe in</text><text x="{right}%" y="{s.at(note)}" dy="1.2em" text-anchor="end">both languages</text>'
+                + f'<text x="{left}%" y="100%" dy="-4">Week 1</text><text x="{right}%" y="100%" dy="-4" text-anchor="end">Week 10</text>')
+    return out
 
 
 def city():
@@ -223,7 +223,7 @@ def score():
 
 def main():
     html = page.read_text(encoding="utf-8")
-    for draw in (recovery, forecast, film, retell, words, response, city, score):
+    for draw in (recovery, forecast, film, retell, words, twins, city, score):
         name = draw.__name__
         html, hits = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m.group(1) + draw() + m.group(2), html, flags=re.S)
         assert hits == 1, name
