@@ -376,6 +376,8 @@ img { display: block; max-width: 100%; height: auto; }
 .fig .mark circle { stroke: var(--c); stroke-width: 1.75px; }
 .fig .mark .solid { fill: var(--c); }
 .fig .mark .ring { fill: var(--paper); }
+.fig .bars rect { fill: var(--c); stroke: var(--c); }
+.fig .bars .pale { fill-opacity: 0.2; }
 .fig .lead { stroke: var(--c, var(--accent)); }
 .fig .lead.ref { stroke: var(--ink-soft); }
 .fig .web path { fill: none; stroke: var(--c); stroke-width: 1.5px; }

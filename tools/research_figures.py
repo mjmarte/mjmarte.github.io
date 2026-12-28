@@ -175,22 +175,21 @@ def words():
             + column(right, english, 6, "ring gold", 'class="key gold" x="100%" text-anchor="end"', -12) + "</g>")
 
 
-def twins():
-    # Naming over ten weeks of therapy in five groups of patients, beside what their digital twins predicted.
-    d = data["twins"]
-    s = Scale(9, 0, 128, 90)  # percent; the room above 100 holds the title and the two names
-    out = '<text y="10">Words named during therapy</text>'
-    for v in (0, 50, 100):
-        out += f'<text x="37" y="{s.at(v)}" dy="5" text-anchor="end">{v}%</text>'
-    for k, cls, name, left, note in (("patients", "ruby", "Patients", 14, 26), ("twins", "ink", "Their digital twins", 59, 40)):
-        right = left + 41
-        out += "".join(f'<line class="grid" x1="{left}%" x2="{right}%" y1="{s.at(v)}" y2="{s.at(v)}"/>' for v in (0, 50, 100))
-        lines = "".join(f'<path class="line {cls}" d="{path([s.x(i) for i in range(10)], [s.y(v) for v in row])}"/>' for row in d[k])
-        out += (f'<svg x="{left}%" width="41%" height="90%" viewBox="0 0 1000 1000" preserveAspectRatio="none" overflow="visible">{lines}</svg>'
-                + f'<text class="key {cls}" x="{left}%" y="{s.at(100)}" dy="-9">{name}</text>'
-                + f'<text x="{right}%" y="{s.at(note)}" text-anchor="end">Severe in</text><text x="{right}%" y="{s.at(note)}" dy="1.2em" text-anchor="end">both languages</text>'
-                + f'<text x="{left}%" y="100%" dy="-4">Week 1</text><text x="{right}%" y="100%" dy="-4" text-anchor="end">Week 10</text>')
-    return out
+def cognates():
+    # Pictures named in the first language, by whether the word is alike in the person's two languages.
+    d = data["cognates"]
+    s = Scale(1, 0, 132, 74)  # percent; the room above 100 holds the title and the names of the groups
+    out = f'<text y="10">Pictures named correctly</text><line class="grid" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>'
+    for k, cls, name, left in (("healthy", "blue", "Healthy adults", 0), ("aphasia", "ruby", "People with aphasia", 52)):
+        out += f'<text class="key {cls}" x="{left + 24}%" y="{s.at(106)}" text-anchor="middle">{name}</text><g class="bars {cls}">'
+        for i, (v, word) in enumerate(zip(d[k], ("Similar", "Different"))):
+            x = left + 4 + 21 * i
+            out += (f'<rect class="{("full", "pale")[i]}" x="{x}%" width="19%" y="{s.at(v)}" height="{num(v / 132 * 74)}%"/>'
+                    + f'<text class="key" x="{x + 9.5}%" y="{s.at(v)}" dy="-6" text-anchor="middle">{int(v + 0.5)}%</text>'
+                    + f'<text x="{x + 9.5}%" y="{s.at(0)}" dy="17" text-anchor="middle">{word}</text>')
+        out += "</g>"
+    return (out + '<text y="100%" dy="-24">Similar in both languages: <tspan class="film">tomato, tomate</tspan></text>'
+            + '<text y="100%" dy="-5">Different: <tspan class="film">apple, manzana</tspan></text>')
 
 
 def city():
@@ -223,7 +222,7 @@ def score():
 
 def main():
     html = page.read_text(encoding="utf-8")
-    for draw in (recovery, forecast, film, retell, words, twins, city, score):
+    for draw in (recovery, forecast, film, retell, words, cognates, city, score):
         name = draw.__name__
         html, hits = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m.group(1) + draw() + m.group(2), html, flags=re.S)
         assert hits == 1, name
