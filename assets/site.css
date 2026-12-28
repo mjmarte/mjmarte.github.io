@@ -27,8 +27,13 @@
   /* Johns Hopkins Medicine's accents, as the School of Medicine's own site
      uses them. Pictures only: teal #00747A, orange #C14E01, ruby #782327,
      purple #552E5F and gold, darkened from #EBB700 so words can take it. */
+  --blue:      #0073cf;
   --teal:      #00747a;
   --orange:    #c14e01;
+  --orange-0:  #f8ead9;
+  --orange-1:  #f0c79f;
+  --orange-2:  #e39a5c;
+  --orange-4:  #742f00;
   --ruby:      #96282e;
   --gold:      #806400;
   --purple:    #552e5f;
@@ -303,7 +308,7 @@ img { display: block; max-width: 100%; height: auto; }
 .sec-mark .sub { margin-top: var(--space-1); }
 .sec-body { display: grid; gap: var(--space-4); min-width: 0; }
 
-/* Research is five areas with one or two pictures each. Every picture shares one
+/* Research is five areas with two pictures each. Every picture shares one
    height and one colour code: blue is what the study is about, grey is what it
    is compared with. Each links to its source, which is also named under it.
    The charts are drawn by tools/research_figures.py. */
@@ -320,7 +325,6 @@ img { display: block; max-width: 100%; height: auto; }
   .area { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
   .area h3 { grid-column: 1 / -1; }
   .panel + .panel { margin-top: 0; }
-  .panel.wide { grid-column: span 2; }
 }
 /* the pictures start on the same line as the text in Funding and Background */
 @media (min-width: 60rem) {
@@ -338,7 +342,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* the paper-coloured edge keeps a label readable where a line runs behind it */
 .fig text { font-size: var(--t-micro); font-weight: 400; fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 /* a colour class sets --c, and every mark below takes it */
-.fig .blue { --c: var(--accent); }
+.fig .blue { --c: var(--blue); }
 .fig .teal { --c: var(--teal); }
 .fig .orange { --c: var(--orange); }
 .fig .ruby { --c: var(--ruby); }
@@ -359,6 +363,15 @@ img { display: block; max-width: 100%; height: auto; }
 .fig .span { stroke: var(--c); stroke-opacity: 0.25; stroke-width: 6px; stroke-linecap: round; }
 .fig .center { fill: var(--c); stroke: var(--paper); stroke-width: 2.5px; }
 .fig .oval { fill: var(--c); fill-opacity: 0.07; stroke: var(--c); stroke-opacity: 0.4; }
+.fig .reach path { stroke: var(--ink); stroke-width: 1.75px; }
+.fig .reach .head { fill: var(--ink); stroke: none; }
+.fig .tract { stroke: var(--paper); stroke-width: 0.6px; }
+.fig .t0 { fill: var(--orange-0); }
+.fig .t1 { fill: var(--orange-1); }
+.fig .t2 { fill: var(--orange-2); }
+.fig .t3 { fill: var(--orange); }
+.fig .t4 { fill: var(--orange-4); }
+.fig .t5 { fill: var(--rule); }
 .fig .dash { stroke-dasharray: 6 4; }
 .fig .mark circle { stroke: var(--c); stroke-width: 1.75px; }
 .fig .mark .solid { fill: var(--c); }

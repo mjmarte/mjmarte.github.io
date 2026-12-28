@@ -60,14 +60,14 @@ def recovery():
     below = [max(pair) for pair in zip(d["left"]["hi"], d["right"]["hi"])]
     d["first"]["lo"] = [min(top, max(low, b)) for top, low, b in zip(d["first"]["hi"], d["first"]["lo"], below)]
     parts = [s.series(d["months"], d[k]["fit"], d[k]["lo"], d[k]["hi"], c)
-             for k, c in (("first", "ruby"), ("left", "orange"), ("right", "orange"))]
+             for k, c in (("first", "ink"), ("left", "orange"), ("right", "orange"))]
     parts[2] = (*parts[2][:2], parts[2][2].replace("line orange", "line orange dash"))
     return (f'<line class="cut" x2="100%" y1="{s.at(93.8)}" y2="{s.at(93.8)}"/>' + curves(parts)
             + f'<line class="grid" x2="100%" y1="{PLOT}%" y2="{PLOT}%"/>'
             + '<text y="10">Language score (WAB-R)</text>'
             + f'<text y="{s.at(80)}" dy="5">80</text><text y="{s.at(60)}" dy="-6">60</text>'
             + f'<text x="100%" y="{s.at(93.8)}" dy="-7" text-anchor="end">Aphasia below 93.8</text>'
-            + f'<text class="key ruby" x="46%" y="{s.at(88.4)}" text-anchor="end">First stroke</text>'
+            + f'<text class="key ink" x="46%" y="{s.at(88.4)}" text-anchor="end">First stroke</text>'
             + f'<text class="key orange bare" x="100%" y="{s.at(77.8)}" dy="-7" text-anchor="end">Previous left-hemisphere stroke</text>'
             + f'<text class="key orange bare" x="100%" y="{s.at(76.5)}" dy="31" text-anchor="end">Previous right-hemisphere stroke</text>'
             + '<text y="100%" dy="-4">Stroke</text><text x="50%" y="100%" dy="-4" text-anchor="middle">6 months</text>'
@@ -83,14 +83,14 @@ def forecast():
 
     def row(name, k, y):
         right, wrong = d[k]
-        return (f'<text class="ref" y="{y}">{name}</text><text class="key ruby" x="284" y="{y}" text-anchor="end">{right / (right + wrong):.0%} foreseen</text>'
+        return (f'<text class="ref" y="{y}">{name}</text><text class="key ruby" x="284" y="{y}" text-anchor="end">{right / (right + wrong):.0%} predicted</text>'
                 + f'<g class="mark ruby">{people(right, wrong, y + 17)}</g>')
     return ('<text y="10">Will the aphasia resolve within a year?</text>'
             + '<svg overflow="visible"><g>'
             + row("It resolved", "resolved", 46) + row("It did not", "persisted", 130)
             + '<g class="mark ruby"><circle class="solid" cx="8" cy="203" r="6"/><circle class="ring" cx="166" cy="203" r="6"/></g>'
             + '<text x="21" y="208">Predicted correctly</text><text x="179" y="208">Missed</text>'
-            + '<text y="234">Best clues: early severity, lesion size</text></g></svg>')
+            + '<text y="234">Best predictors: early severity, lesion size</text></g></svg>')
 
 
 def film():
@@ -121,30 +121,31 @@ def oval(points, middle=None):  # the 68% oval of a two-way normal distribution 
 
 
 def retell():
-    # turned so the gist sits at the left; only distances carry meaning on this kind of map, not directions
-    d, turn, zoom = data["retell"], math.radians(60), 1.2
+    # One map per group, on the same scale and around the same gist, turned so each group sits to the right of it.
+    # Only distances carry meaning on this kind of map, not directions.
+    d, turn = data["retell"], math.radians(60)
     gx, gy = d["gist"]
 
     def spots(k):
-        for x, y in d[k]:
-            dx, dy = (x - gx) * zoom, (y - gy) * zoom
-            yield dx * math.cos(turn) - dy * math.sin(turn), dx * math.sin(turn) + dy * math.cos(turn)
-    ovals = dots = centers = ""
-    for k, cls in (("aphasia", "ruby"), ("healthy", "blue"), ("concepts", "ink")):
-        at = list(spots(k))
-        mx, my, ring = oval(at, (0, 0) if k == "concepts" else None)
-        ovals += f'<g class="{cls}">{ring}</g>'
-        dots += f'<g class="dots {cls}">' + "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="2.5"/>' for x, y in at) + "</g>"
-        shape = {"aphasia": f'<path d="M{num(mx)} {num(my - 11)}l11 19h-22z"/>', "healthy": f'<circle cx="{num(mx)}" cy="{num(my)}" r="9"/>',
-                 "concepts": '<path d="M0-10l10 10-10 10-10-10z"/>'}[k]
-        centers += f'<g class="center {cls}">{shape}</g>'
-    return ('<text y="10">The same clip, in their own words</text>'
-            + '<svg x="50%" overflow="visible"><g transform="translate(-138 0)">'
-            + f'<g transform="translate(76 128)">{ovals}{dots}{centers}</g>'
-            + '<text class="ref" x="-22" y="60">The gist</text>'
-            + '<text class="key blue" x="20" y="237">Healthy adults</text>'
-            + '<text class="key ruby" x="138" y="237">People with aphasia</text>'
-            + '</g></svg>')
+        return [((x - gx) * math.cos(turn) - (y - gy) * math.sin(turn), (x - gx) * math.sin(turn) + (y - gy) * math.cos(turn)) for x, y in d[k]]
+
+    def group(k, cls, name, left):
+        at = spots(k)
+        mx, my, ring = oval(at)
+        *_, core = oval(spots("concepts"), (0, 0))
+        long = math.hypot(mx, my)
+        tip, angle = long - 9, num(math.degrees(math.atan2(my, mx)))
+        shape = f'<circle cx="{num(mx)}" cy="{num(my)}" r="7"/>' if k == "healthy" else f'<path d="M{num(mx)} {num(my - 9)}l9 15.5h-18z"/>'
+        return (f'<g transform="translate({left} 132)"><g class="ink">{core}</g><g class="{cls}">{ring}</g>'
+                + f'<g class="dots {cls}">' + "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="2.25"/>' for x, y in at) + "</g>"
+                + f'<g class="reach" transform="rotate({angle})"><path d="M7 0H{num(tip - 5)}"/><path class="head" d="M{num(tip)} 0l-8-5v10z"/></g>'
+                + f'<g class="center {cls}">{shape}</g><path class="center ink" d="M0-8l8 8-8 8-8-8z"/>'
+                + '<text class="ref" y="74" text-anchor="middle">The gist</text></g>'
+                + f'<text class="key {cls}" x="{left - 26}" y="38">{name}</text>')
+    return ('<text y="10">How close retellings come to the gist</text>'
+            + '<svg x="50%" overflow="visible"><g transform="translate(-155 0)">'
+            + group("healthy", "blue", "Healthy adults", 28) + group("aphasia", "ruby", "People with aphasia", 160)
+            + "</g></svg>")
 
 
 def words():
@@ -175,19 +176,34 @@ def response():
     d = data["response"]
     left, zero, wide = 78, 184, 175  # where the dots start, where no effect sits, and pixels per unit of SHAP value
     out = f'<line class="grid" x1="{zero}" x2="{zero}" y1="26" y2="196"/>'
-    for i, (k, name) in enumerate((("language", "Language"), ("education", "Education"), ("age", "Age"), ("cognition", "Cognition"))):
+    for i, (k, name) in enumerate((("severity", "Aphasia severity"), ("education", "Education"), ("age", "Age"), ("cognition", "Cognition"))):
         y, placed = 46 + 43 * i, []
         for v, level in d[k]:  # each dot moves up or down just enough to clear its neighbours
             x = zero + v * wide
             dy = next(o for step in range(40) for o in (step, -step) if all((x - a) ** 2 + (o - b) ** 2 >= 30 for a, b in placed))
             placed.append((x, dy))
             out += f'<circle class="level" cx="{num(x)}" cy="{num(y + dy)}" r="3" fill-opacity="{num(level) if level >= 0.05 else 0}"/>'
-        out += f'<text class="ref" y="{y + 5}">{name}</text>'
+        first, _, second = name.partition(" ")  # a long name takes two lines
+        out += (f'<text class="ref" y="{y - 3}">{first}</text><text class="ref" y="{y - 3}" dy="1.2em">{second}</text>' if second
+                else f'<text class="ref" y="{y + 5}">{name}</text>')
     return ('<text y="10">Who responds to treatment?</text>'
             + '<svg overflow="visible"><g class="ruby">' + out
             + f'<text x="{left}" y="212">Less likely</text><text x="288" y="212" text-anchor="end">More likely</text>'
-            + '<circle class="level" cx="84" cy="229" r="4" fill-opacity="0"/><text x="93" y="234">Low</text>'
-            + '<circle class="level" cx="247" cy="229" r="4"/><text x="256" y="234">High</text></g></svg>')
+            + '<circle class="level" cx="5" cy="229" r="4" fill-opacity="0"/><text x="14" y="234">Low</text>'
+            + '<circle class="level" cx="57" cy="229" r="4"/><text x="66" y="234">High</text></g></svg>')
+
+
+def city():
+    d = data["city"]
+    left = 160 - (d["width"] + 104) / 2
+    shapes = "".join(f'<path class="tract t{i}" d="{p}"/>' for i, p in enumerate(d["paths"]) if p)
+    key = "".join(f'<rect class="t{i}" x="{num(left + d["width"] + 14)}" y="{150 - 18 * i}" width="14" height="18"/>' for i in range(5))
+    tx = num(left + d["width"] + 34)
+    return ('<svg x="50%" overflow="visible"><g transform="translate(-160 0)">'
+            + f'<g transform="translate({num(left)} 2)">{shapes}</g>{key}'
+            + f'<text x="{num(left + d["width"] + 14)}" y="42">Adults with a</text><text x="{num(left + d["width"] + 14)}" y="42" dy="1.2em">past stroke</text>'
+            + f'<text x="{tx}" y="90">{d["high"]:.0f}%</text><text x="{tx}" y="165">{d["low"]:.0f}%</text>'
+            + '</g></svg>')
 
 
 def score():
@@ -199,7 +215,7 @@ def score():
         x = f"{num(18 + 15 * i)}%"
         side = 'dx="-9" text-anchor="end"' if i == 5 else 'dx="9"'
         out += (f'<line class="span orange" x1="{x}" x2="{x}" y1="{s.at(lo)}" y2="{s.at(hi)}"/>'
-                + f'<g class="dots orange solid"><circle cx="{x}" cy="{s.at(mid)}" r="6"/></g>'
+                + f'<g class="dots orange solid"><circle cx="{x}" cy="{s.at(mid)}" r="5"/></g>'
                 + f'<text class="key orange" x="{x}" y="{s.at(mid)}" {side} dy="5">{mid:.0f}%</text>'
                 + f'<text x="{x}" y="{s.at(0)}" dy="19" text-anchor="middle">{i}</text>')
     return out + '<text x="55.5%" y="100%" dy="-4" text-anchor="middle">Cumulative SDOH score</text>'
@@ -207,7 +223,7 @@ def score():
 
 def main():
     html = page.read_text(encoding="utf-8")
-    for draw in (recovery, forecast, film, retell, words, response, score):
+    for draw in (recovery, forecast, film, retell, words, response, city, score):
         name = draw.__name__
         html, hits = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m.group(1) + draw() + m.group(2), html, flags=re.S)
         assert hits == 1, name

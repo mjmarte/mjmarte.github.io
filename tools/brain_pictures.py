@@ -22,8 +22,8 @@ from scipy.spatial import cKDTree
 from skimage import measure, segmentation
 
 assets = pathlib.Path(__file__).resolve().parent.parent / "assets"
-# Johns Hopkins Medicine teal and orange: teal is stimulation and orange is stroke
-TEAL, ORANGE = (np.array(c, float) for c in ((0, 134, 145), (205, 88, 14)))
+# Johns Hopkins Medicine teal, for where the stimulation goes
+TEAL = np.array([0, 134, 145.0])
 WHITE = np.array([250, 249, 247.0])
 GLASS, SHADOW, OUTLINE = (np.array(c) / 255 for c in ((138, 150, 172), (24, 34, 58), (60, 72, 98)))
 MM = 6.4      # pixels per millimetre in the master
@@ -249,7 +249,7 @@ def picture(brain, colours, head, camera, focus, electrodes, name, notice, size=
         p = stage()
         for q, n in electrodes:
             p.add_mesh(cup(q, n), color=(0.93, 0.93, 0.94), smooth_shading=True, ambient=0.44, diffuse=0.60, specular=0.25, specular_power=30)
-            p.add_mesh(pv.Disc(center=q + n * 4.75, inner=0, outer=6.0, normal=n, c_res=96), color=tuple(TEAL / 255), ambient=0.60, diffuse=0.40)
+            p.add_mesh(pv.Disc(center=q + n * 4.75, inner=0, outer=6.0, normal=n, c_res=96), color=(0.84, 0.85, 0.88), ambient=0.60, diffuse=0.40)
             p.add_mesh(pv.Cylinder(center=q + n * 5.6, direction=n, radius=2.3, height=2.6, resolution=60), color=(0.36, 0.39, 0.46), smooth_shading=False, ambient=0.5, diffuse=0.5)
         light(p, 0.78, 0.30, 0.16)
         image = shot(p)
@@ -277,7 +277,7 @@ def main(atlas_file):
         return WHITE + (colour - WHITE) * w[:, None]
     picture(brain, tint(right_cerebellum(parts, brain.points), TEAL), head, (0.42, -1, -0.12), (0, -14, 14), None,
             "fig-cerebellum.webp", MNI)
-    picture(brain, tint(right_mca(brain, atlas_file, electrodes[0]), ORANGE), head, (1, -0.10, 0.18), (0, -12, 12), electrodes,
+    picture(brain, tint(right_mca(brain, atlas_file, electrodes[0]), TEAL), head, (1, -0.10, 0.18), (0, -12, 12), electrodes,
             "fig-mca-stroke.webp", MNI + ATLAS)
 
 
