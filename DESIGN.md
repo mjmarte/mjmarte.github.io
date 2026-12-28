@@ -29,18 +29,18 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 
 ## Research pictures
 
-11. Research is five areas with two pictures each. An area has a name and nothing else, and under each picture goes only the source it links to. No subtitles, no captions, no sample sizes.
+11. Research is five areas with one or two pictures each. An area has a name and nothing else, and under each picture goes only the source it links to. No subtitles, no captions, no sample sizes. Trials are spelled out with the short name in parentheses.
 12. Every picture is 15rem tall, links to its source, and keeps its labels at 14px whatever the width of the screen.
-13. People with aphasia are blue and healthy adults are orange in every picture. Strokes and their consequences are ruby. A first language is orange and a second one blue. Every line and group has its name beside it in its own color, and group averages also differ in shape. In the network of words, a dashed line marks an improvement that can happen but is not certain.
+13. One color, one meaning, in every picture: ruby is people with aphasia, blue is healthy adults, orange is stroke, teal is stimulation, purple is the practiced language and gold is the other one. The first two match the papers. Every line and group has its name beside it in its own color, and groups also differ in shape. In the network of words, a dashed line marks an improvement that can happen but is not certain.
 14. A chart prints at least one number near the top of its scale and one near the bottom. The map of retellings has no scale, because only the distances on it mean anything.
 15. The charts are drawn by `tools/research_figures.py` from `tools/research_figures.json`, which names the source of every number. Run the script after changing the numbers.
-16. The three brains are the MNI152 template, drawn by `tools/brain_pictures.py`. The stroke under the electrodes is an example, not a patient. Electrodes are solid, all alike, and sit in a tight ring. A colored area on a brain is one flat color, because a fade looks like measured current. The copyright notices are stored inside the picture files and have to stay there.
+16. The two brains are the MNI152 template, drawn by `tools/brain_pictures.py`. The stroke under the electrodes is an example, not a patient. Electrodes are solid, all alike, and sit in a tight ring. A colored area on a brain is one flat color, because a fade looks like measured current. The copyright notices are stored inside the picture files and have to stay there.
 17. Trials are described only from their public registrations. Example words are chosen for the picture and are never items from a test. No conference result appears before its embargo lifts.
-18. The small print under the pictures says what the shading, dots and gray areas are, how the curves were made, what was counted and who owns the sources. Nothing else goes there.
+18. The small print under the pictures says what the shading, ovals and dots are, how the curves were made, what was counted and who owns the sources. Nothing else goes there.
 
 ## Color
 
-19. All colors are tokens defined at the top of the file (checked). Text uses the three inks, and links use Heritage Blue. The Johns Hopkins Medicine accents (teal, orange, ruby, gold) appear only inside the Research pictures.
+19. All colors are tokens defined at the top of the file (checked). Text uses the three inks, and links use Heritage Blue. The Johns Hopkins Medicine accents (teal, orange, ruby, purple, gold) appear only inside the Research pictures.
 20. Logos stay gray until hovered.
 
 ## Links and motion
