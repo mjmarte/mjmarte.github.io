@@ -121,30 +121,34 @@ def oval(points, middle=None):  # the 68% oval of a two-way normal distribution 
 
 
 def retell():
-    # One map per group, on the same scale and around the same gist, turned so each group sits to the right of it.
+    # Both groups on one map around the same gist, turned so they sit to the right of it.
     # Only distances carry meaning on this kind of map, not directions.
-    d, turn = data["retell"], math.radians(60)
+    d, turn, zoom = data["retell"], math.radians(60), 1.15
     gx, gy = d["gist"]
 
     def spots(k):
-        return [((x - gx) * math.cos(turn) - (y - gy) * math.sin(turn), (x - gx) * math.sin(turn) + (y - gy) * math.cos(turn)) for x, y in d[k]]
+        return [(zoom * ((x - gx) * math.cos(turn) - (y - gy) * math.sin(turn)), zoom * ((x - gx) * math.sin(turn) + (y - gy) * math.cos(turn))) for x, y in d[k]]
 
-    def group(k, cls, name, left):
-        at = spots(k)
-        mx, my, ring = oval(at)
-        *_, core = oval(spots("concepts"), (0, 0))
-        long = math.hypot(mx, my)
-        tip, angle = long - 9, num(math.degrees(math.atan2(my, mx)))
-        shape = f'<circle cx="{num(mx)}" cy="{num(my)}" r="7"/>' if k == "healthy" else f'<path d="M{num(mx)} {num(my - 9)}l9 15.5h-18z"/>'
-        return (f'<g transform="translate({left} 132)"><g class="ink">{core}</g><g class="{cls}">{ring}</g>'
-                + f'<g class="dots {cls}">' + "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="2.25"/>' for x, y in at) + "</g>"
-                + f'<g class="reach" transform="rotate({angle})"><path d="M7 0H{num(tip - 5)}"/><path class="head" d="M{num(tip)} 0l-8-5v10z"/></g>'
-                + f'<g class="center {cls}">{shape}</g><path class="center ink" d="M0-8l8 8-8 8-8-8z"/>'
-                + '<text class="ref" y="74" text-anchor="middle">The gist</text></g>'
-                + f'<text class="key {cls}" x="{left - 26}" y="38">{name}</text>')
+    def arrow(x0, y0, bx, by, x, y):  # a curve that bends through (bx, by) and stops at (x, y)
+        angle = num(math.degrees(math.atan2(y - by, x - bx)))
+        return f'<path d="M{num(x0)} {num(y0)}Q{num(bx)} {num(by)} {num(x)} {num(y)}"/><path class="head" transform="translate({num(x)} {num(y)}) rotate({angle})" d="M3 0l-9-5v10z"/>'
+    healthy, aphasia = spots("healthy"), spots("aphasia")
+    hx, hy, hring = oval(healthy)
+    ax, ay, aring = oval(aphasia)
+    *_, core = oval(spots("concepts"), (0, 0))
     return ('<text y="10">How close retellings come to the gist</text>'
-            + '<svg x="50%" overflow="visible"><g transform="translate(-155 0)">'
-            + group("healthy", "blue", "Healthy adults", 28) + group("aphasia", "ruby", "People with aphasia", 160)
+            + '<svg x="50%" overflow="visible"><g transform="translate(-50 141)">'
+            + f'<g class="ink">{core}</g><g class="ruby">{aring}</g><g class="blue">{hring}</g>'
+            + '<g class="dots ruby">' + "".join(f'<path d="M{num(x)} {num(y - 3.2)}l3.2 5.5h-6.4z"/>' for x, y in aphasia) + "</g>"
+            + '<g class="dots blue">' + "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="2.4"/>' for x, y in healthy) + "</g>"
+            + f'<g class="reach ruby">{arrow(3, -8, ax * 0.5, ay - 52, ax - 4, ay - 13)}</g>'
+            + f'<g class="reach blue">{arrow(8, 0.5, hx / 2, hy / 2, hx - 11, hy - 0.6)}</g>'
+            + f'<g class="center blue"><circle cx="{num(hx)}" cy="{num(hy)}" r="7"/></g>'
+            + f'<g class="center ruby"><path d="M{num(ax)} {num(ay - 9)}l9 15.5h-18z"/></g><path class="center ink" d="M0-8l8 8-8 8-8-8z"/>'
+            + '<text class="ref" x="-26" y="76" text-anchor="middle">The gist</text>'
+            + f'<line class="lead blue" x1="-14" x2="{num(hx - 8)}" y1="-72" y2="{num(hy - 47)}"/>'
+            + '<text class="key blue" x="-82" y="-78">Healthy adults</text>'
+            + f'<text class="key ruby" x="{num(ax + 10)}" y="-108" text-anchor="middle">People with aphasia</text>'
             + "</g></svg>")
 
 
@@ -173,24 +177,20 @@ def words():
 
 
 def response():
-    d = data["response"]
-    left, zero, wide = 78, 184, 175  # where the dots start, where no effect sits, and pixels per unit of SHAP value
-    out = f'<line class="grid" x1="{zero}" x2="{zero}" y1="26" y2="196"/>'
-    for i, (k, name) in enumerate((("severity", "Aphasia severity"), ("education", "Education"), ("age", "Age"), ("cognition", "Cognition"))):
-        y, placed = 46 + 43 * i, []
-        for v, level in d[k]:  # each dot moves up or down just enough to clear its neighbours
-            x = zero + v * wide
-            dy = next(o for step in range(40) for o in (step, -step) if all((x - a) ** 2 + (o - b) ** 2 >= 30 for a, b in placed))
-            placed.append((x, dy))
-            out += f'<circle class="level" cx="{num(x)}" cy="{num(y + dy)}" r="3" fill-opacity="{num(level) if level >= 0.05 else 0}"/>'
-        first, _, second = name.partition(" ")  # a long name takes two lines
-        out += (f'<text class="ref" y="{y - 3}">{first}</text><text class="ref" y="{y - 3}" dy="1.2em">{second}</text>' if second
-                else f'<text class="ref" y="{y + 5}">{name}</text>')
-    return ('<text y="10">Who responds to treatment?</text>'
-            + '<svg overflow="visible"><g class="ruby">' + out
-            + f'<text x="{left}" y="212">Less likely</text><text x="288" y="212" text-anchor="end">More likely</text>'
-            + '<circle class="level" cx="5" cy="229" r="4" fill-opacity="0"/><text x="14" y="234">Low</text>'
-            + '<circle class="level" cx="57" cy="229" r="4"/><text x="66" y="234">High</text></g></svg>')
+    # Each person's score in the untreated language, how far it moved the prediction, and their cognition as the fill.
+    d = data["response"]["people"]
+    low, high = min(c for *_, c in d), max(c for *_, c in d)
+    s = Scale(1, -0.62, 1.02, 82)
+    dots = "".join(f'<circle class="level" cx="{num(3 + 94 * x)}%" cy="{s.at(y)}" r="4.5" fill-opacity="{num((c - low) / (high - low))}"/>'
+                   for x, y, c in d)
+    return ('<text y="10">Who improves in the other language too?</text>'
+            + f'<line class="grid" x2="100%" y1="{s.at(-0.62)}" y2="{s.at(-0.62)}"/><line class="cut" x2="100%" y1="{s.at(0)}" y2="{s.at(0)}"/>'
+            + f'<text class="ref" y="{s.at(0)}" dy="-9">More likely</text><text class="ref" y="{s.at(-0.62)}" dy="-7">Less likely</text>'
+            + '<g class="ruby">' + dots
+            + '<circle class="level" cx="5" cy="35" r="4.5"/><circle class="level" cx="5" cy="55" r="4.5" fill-opacity="0"/></g>'
+            + '<text x="16" y="40">Better cognition</text><text x="16" y="60">Poorer cognition</text>'
+            + f'<text y="{s.at(-0.62)}" dy="19">Severe</text><text x="100%" y="{s.at(-0.62)}" dy="19" text-anchor="end">Mild</text>'
+            + '<text x="50%" y="100%" dy="-4" text-anchor="middle">Aphasia in the other language</text>')
 
 
 def city():

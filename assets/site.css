@@ -363,8 +363,8 @@ img { display: block; max-width: 100%; height: auto; }
 .fig .span { stroke: var(--c); stroke-opacity: 0.25; stroke-width: 6px; stroke-linecap: round; }
 .fig .center { fill: var(--c); stroke: var(--paper); stroke-width: 2.5px; }
 .fig .oval { fill: var(--c); fill-opacity: 0.07; stroke: var(--c); stroke-opacity: 0.4; }
-.fig .reach path { stroke: var(--ink); stroke-width: 1.75px; }
-.fig .reach .head { fill: var(--ink); stroke: none; }
+.fig .reach path { fill: none; stroke: var(--c); stroke-width: 2px; }
+.fig .reach .head { fill: var(--c); stroke: none; }
 .fig .tract { stroke: var(--paper); stroke-width: 0.6px; }
 .fig .t0 { fill: var(--orange-0); }
 .fig .t1 { fill: var(--orange-1); }
