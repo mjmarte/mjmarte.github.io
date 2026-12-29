@@ -205,7 +205,8 @@ img { display: block; max-width: 100%; height: auto; }
     opacity: 0; transition: opacity var(--move);
   }
   .top.over::before { opacity: 1; }
-  :target, [id] { scroll-margin-top: var(--space-9); }
+  /* both a jump and a keyboard step stop clear of the menu */
+  html { scroll-padding-top: var(--space-8); }
 }
 @media (prefers-reduced-transparency: reduce) { .top::before { background: var(--paper); } }
 @media (prefers-reduced-motion: reduce) { .top::before { transition: none; } }
@@ -303,13 +304,12 @@ img { display: block; max-width: 100%; height: auto; }
    tooltip; nothing here depends on recognising a logo. The brand marks are
    the official ones; the document and the envelope are drawn here. */
 .open-links {
-  margin-top: var(--space-3);
-  /* The gap closes on a narrow screen so the label and all seven marks
-     stay on one line rather than orphaning the last of them. */
-  display: flex; gap: clamp(var(--space-3), 2.2vw, var(--space-5));
-  flex-wrap: wrap; align-items: center;
+  /* The marks are 20px and their targets 44px, enough for a thumb. The
+     negative margins let the extra reach out without moving the marks. */
+  margin: 0 calc(-1 * var(--space-3)) calc(-1 * var(--space-3));
+  display: flex; flex-wrap: wrap; align-items: center;
 }
-.open-links a { display: inline-flex; color: var(--ink-soft); }
+.open-links a { display: inline-flex; padding: var(--space-3); color: var(--ink-soft); }
 .open-links svg { width: 20px; height: 20px; fill: currentColor; display: block; }
 @media (hover: hover) { .open-links a:hover { color: var(--accent-lit); } }
 
@@ -429,6 +429,9 @@ img { display: block; max-width: 100%; height: auto; }
   .area h3 { break-after: avoid; }
   .panel { break-inside: avoid; padding-top: var(--space-5); }
   .panel .in { margin-top: var(--space-4); }
+  /* and the longer lists print in full */
+  details.more > summary { display: none; }
+  .more::details-content { content-visibility: visible; }
 }
 
 .work { display: grid; gap: var(--space-3); }
