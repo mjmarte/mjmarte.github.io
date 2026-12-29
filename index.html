@@ -413,47 +413,46 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
   var canHover = window.matchMedia("(hover: hover)").matches;
 
-  // Each hover plays the next clip in strict alternation, A, B, A, B.
-  // No timers, so a clip is never cut off part way through.
-  var clips = ["assets/eyes-moving.gif", "assets/brain.gif"];
-  var next = 0;
-  var layer = document.createElement("img");
-  layer.className = "p-move";
-  layer.alt = "";
-  // a transparent pixel, so the layer requests nothing until it is first wanted
-  layer.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-  layer.setAttribute("aria-hidden", "true");
-  layer.width = 400; layer.height = 400;
-  card.appendChild(layer);
-
-  var warmed = false;
-  var warm = function () {
-    if (warmed) { return; }
-    warmed = true;
-    clips.forEach(function (src) { var i = new Image(); i.src = src; });
-  };
-  // four megabytes of clip should not compete with the page it sits on
-  // and a phone may never play them, so there they wait for the first tap
-  if (!canHover) { /* fetched on tap */ }
-  else if (window.requestIdleCallback) { requestIdleCallback(warm, { timeout: 6000 }); }
-  else { window.addEventListener("load", function () { setTimeout(warm, 1200); }); }
-
-  // clearing then resetting restarts the clip at frame one, from cache,
-  // while the layer is still transparent, so the swap never flickers
-  var play = function (src) {
-    layer.removeAttribute("src");
-    layer.src = src;
+  // Each hover plays the next clip in strict alternation, A, B, A, B, from its
+  // first frame. A clip fades in once it is really playing, so if a browser
+  // refuses to play it the photograph simply stays.
+  var clips = ["assets/eyes-moving.mp4", "assets/brain.mp4"].map(function (src) {
+    var v = document.createElement("video");
+    v.className = "p-move";
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.setAttribute("aria-hidden", "true");
+    v.tabIndex = -1;
+    v.preload = "none";
+    v.width = 400; v.height = 400;
+    v.src = src;
+    card.appendChild(v);
+    return v;
+  });
+  var shown = null;
+  var show = function (v) {
+    if (shown && shown !== v) { shown.classList.remove("on"); shown.pause(); }
+    shown = v;
+    if (!v) { return; }
+    if (v.readyState) { v.currentTime = 0; }
+    var started = v.play();
+    if (!started) { v.classList.add("on"); return; }
+    started.then(function () {
+      if (shown === v) { v.classList.add("on"); } else { v.pause(); }
+    }, function () {});
   };
 
   if (canHover) {
+    // fetched once the page has settled, so the first hover does not wait
+    var warm = function () { clips.forEach(function (v) { v.preload = "auto"; }); };
+    if (window.requestIdleCallback) { requestIdleCallback(warm, { timeout: 6000 }); }
+    else { window.addEventListener("load", function () { setTimeout(warm, 1200); }); }
+    var next = 0;
     card.addEventListener("mouseenter", function () {
-      warm();
-      play(clips[next]);
+      show(clips[next]);
       next = (next + 1) % clips.length;
     });
-    card.addEventListener("mouseleave", function () {
-      layer.style.opacity = "";
-    });
+    card.addEventListener("mouseleave", function () { show(null); });
     return;
   }
 
@@ -462,14 +461,8 @@
   var step = 0;
   card.style.cursor = "pointer";
   card.addEventListener("click", function () {
-    warm();
     step = (step + 1) % (clips.length + 1);
-    if (step === 0) {
-      card.classList.remove("p-on");
-      return;
-    }
-    play(clips[step - 1]);
-    card.classList.add("p-on");
+    show(step ? clips[step - 1] : null);
   });
 })();
 </script>
