@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Fail if assets/site.css or a page breaks a (checked) rule in DESIGN.md."""
+import hashlib
 import pathlib
 import re
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 css = (root / "assets/site.css").read_text(encoding="utf-8")
+version = hashlib.sha256(css.encode()).hexdigest()[:8]
 css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group()), css, flags=re.S)
 tokens_end = css.index("}", css.index(":root"))
 errors = []
@@ -47,8 +49,12 @@ for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b(?=\s*[;,)])|\b(?:rgba?|hsla?|oklch)\(
         flag(m.start(), "raw colour: add a token")
 
 for page in ("index.html", "404.html"):
-    if re.search(r"<style|\sstyle=", (root / page).read_text(encoding="utf-8")):
+    html = (root / page).read_text(encoding="utf-8")
+    if re.search(r"<style|\sstyle=", html):
         errors.append(f"{page}: styles belong in assets/site.css")
+    # the version makes a returning browser fetch new styles along with a new page
+    if f'href="/assets/site.css?v={version}"' not in html:
+        errors.append(f"{page}: link the styles as /assets/site.css?v={version}")
 
 print("\n".join(errors) or "Design check passed.")
 sys.exit(bool(errors))

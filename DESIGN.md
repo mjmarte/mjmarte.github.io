@@ -64,4 +64,4 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 29. Date ranges are written `2026 to 2028` or `2026 to present`.
 30. A title is worded as the journal printed it and links to its DOI once published. Before that it links to the preprint's landing page, never to a raw PDF on another site.
 31. Links to another page or file on the site start with `/`; links to a section of the same page start with `#`. Only the metadata spells out the full address.
-32. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`.
+32. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`. Every page links it with the version the checker prints (checked), so a browser never shows a new page with old styles.
