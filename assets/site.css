@@ -219,7 +219,6 @@ img { display: block; max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) { .top nav a { transition: none; } }
 /* the name leads back to the top of the page */
 .top .me a { color: var(--ink); font-size: var(--t-lede); font-weight: 500; }
-.top .cred { font-size: var(--t-small); font-weight: 400; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; margin-inline-start: var(--space-1); }
 
 /* a jump from the menu glides there */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -271,7 +270,6 @@ img { display: block; max-width: 100%; height: auto; }
   .top.home { padding-top: calc(var(--portrait) + var(--space-6) + var(--space-4)); padding-bottom: 0; row-gap: var(--space-3); }
   .top.home .me, .top.home nav { width: 100%; }
   .top.home .me a { font-size: var(--t-name); }
-  .top.home .cred { display: block; margin: 0; }
   .top.home nav { padding-bottom: var(--space-4); border-bottom: 1px solid var(--ink); }
   .home + main .open { position: static; padding-top: var(--space-4); }
   .ident { display: block; }
