@@ -61,9 +61,12 @@
   --t-body:  1.0625rem;
   /* one step above the body, for the masthead and the opening statement */
   --t-lede:  1.25rem;
+  /* the name where it stands alone under the portrait, on narrow screens */
+  --t-name:  1.875rem;
   --lead: 1.6;        /* everything you read */
   --lead-tight: 1.5;  /* headings and labels */
   --text-w: 62ch;     /* the one cap on a line of prose */
+  --portrait: 9.5rem;
   --dates: 10rem;     /* the one date column, Funding and Background */
   --move: 200ms ease-out;
 
@@ -163,10 +166,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .top .me {
   line-height: var(--lead-tight);
-  font-family: var(--font-data);
-  /* at body size, as the reference sets its own name: a monospaced face
-     is wide, and at 19px the masthead and the nav no longer fitted on
-     one line inside a 50rem page */
   font-size: var(--t-lede); font-weight: 500; color: var(--ink);
   letter-spacing: -0.02em;
 }
@@ -220,6 +219,7 @@ img { display: block; max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) { .top nav a { transition: none; } }
 /* the name leads back to the top of the page */
 .top .me a { color: var(--ink); font-size: var(--t-lede); font-weight: 500; }
+.top .cred { font-size: var(--t-small); font-weight: 400; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; margin-inline-start: var(--space-1); }
 
 /* a jump from the menu glides there */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -240,7 +240,7 @@ img { display: block; max-width: 100%; height: auto; }
   /* 9.5rem is the ceiling the source sets: 152px at twice the pixel density
      is 304px, inside profile.jpg's 400px, and the hover clips are only
      300px across their short side. Larger than this and they soften. */
-  position: relative; width: 9.5rem; aspect-ratio: 1;
+  position: relative; width: var(--portrait); aspect-ratio: 1;
   margin-bottom: var(--space-5);
   border-radius: 50%; overflow: hidden;
 }
@@ -259,9 +259,23 @@ img { display: block; max-width: 100%; height: auto; }
 /* The role line and the marks are one cell, so the pair centres against the
    portrait rather than each lining up with it separately. */
 .ident-text { display: grid; }
-.open-role {
-  font-size: var(--t-small); line-height: var(--lead);
-  color: var(--ink); max-width: var(--text-w);
+/* where he works, one line each, ruled like the rest of the page */
+.posts { font-size: var(--t-small); line-height: var(--lead-tight); color: var(--ink-mid); }
+.posts li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+.posts li:first-child { padding-top: 0; }
+.posts b { display: block; font-weight: 500; }
+/* Where the menu sits under the name, the page opens with the portrait, then the
+   name, the menu and the posts. The portrait is lifted above the name from its
+   place in the text, so the page needs only one of each. */
+@media screen and (max-width: 59.99rem) {
+  .top.home { padding-top: calc(var(--portrait) + var(--space-6) + var(--space-4)); padding-bottom: 0; row-gap: var(--space-3); }
+  .top.home .me, .top.home nav { width: 100%; }
+  .top.home .me a { font-size: var(--t-name); }
+  .top.home .cred { display: block; margin: 0; }
+  .top.home nav { padding-bottom: var(--space-4); border-bottom: 1px solid var(--ink); }
+  .home + main .open { position: static; padding-top: var(--space-4); }
+  .ident { display: block; }
+  .ident .portrait { position: absolute; z-index: 2; inset-block-start: var(--space-6); inset-inline-start: max(var(--gutter), calc(50% - var(--page) / 2 + var(--gutter))); }
 }
 .open-bio { margin-top: var(--space-4); max-width: var(--text-w); text-wrap: pretty; color: var(--ink-mid); }
 /* The rail used to start 9rem down, to clear the saturated part of the

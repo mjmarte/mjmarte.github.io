@@ -5,14 +5,15 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 
 ## Type
 
-1. Inter sets everything you read, and IBM Plex Mono sets the name, dates and small labels.
-2. Four sizes, all from tokens (checked):
+1. Inter sets everything you read, the name included, and IBM Plex Mono sets dates and small labels.
+2. Five sizes, all from tokens (checked):
 
    | Token | Size | Used for |
    |---|---|---|
+   | `--t-name` | 30px | The name under the portrait, on narrow screens |
    | `--t-lede` | 20px | The name in the masthead |
    | `--t-body` | 17px | Text, section headings, navigation |
-   | `--t-small` | 15px | Role line, journal names, Recent entries |
+   | `--t-small` | 15px | Posts, journal names, Recent entries |
    | `--t-micro` | 14px | Dates, labels, words inside pictures, small print |
 
 3. Three weights (checked): 400 for text, 500 for headings and labels, 600 for links and your name in a citation.
@@ -27,36 +28,40 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 9. Funding and Background use the same 10rem date column, so their text starts on one line. On wide screens the Research pictures start on that line too, with the area names to their left. Publications use 5rem, because they show only a year.
 10. The layout changes only at 36, 48, 60 and 68rem (checked).
 
+## Opening
+
+11. The name appears once. Below 60rem the page opens with the portrait, then the name, the menu under it, a line in ink, and the posts. From 60rem up, the name and menu share the top line and the posts sit beside the portrait.
+
 ## Research pictures
 
-11. Research is five areas with two pictures each. An area has a name and nothing else, and under each picture goes only the source it links to, with its open data if there is any. No subtitles, no captions, no sample sizes. Trials are spelled out with the short name in parentheses.
-12. Every picture is 15rem tall, links to its source, and keeps its labels at 14px whatever the width of the screen.
-13. One color, one meaning, in every picture: ruby is people with aphasia, blue is healthy adults, orange is stroke in the past, teal is where stimulation goes, purple and gold are a bilingual person’s two languages, with purple for the practiced or first one. The first two match the papers. Black and gray are for references, such as a first stroke or the gist, and for electrodes. Every line and group has its name beside it, and groups also differ in shape. In the network of words, a dashed line marks an improvement that can happen but is not certain.
-14. A chart prints at least one number near the top of its scale and one near the bottom. The map of retellings has no scale, because only the distances on it mean anything.
-15. The charts are drawn by `tools/research_figures.py` from `tools/research_figures.json`, which names the source of every number. Run the script after changing the numbers.
-16. The two brains are the MNI152 template, drawn by `tools/brain_pictures.py`. The stroke under the electrodes is an example, not a patient. Electrodes are solid, all alike, and sit in a tight ring. A colored area on a brain is one flat color, because a fade looks like measured current. The copyright notices are stored inside the picture files and have to stay there.
-17. Trials are described only from their public registrations. Example words are chosen for the picture and are never items from a test. No conference result appears before its embargo lifts.
-18. The small print under the pictures says what the shading, ovals and dots are, how the curves were made, what was counted and who owns the sources. Nothing else goes there.
+12. Research is five areas with two pictures each. An area has a name and nothing else, and under each picture goes only the source it links to, with its open data if there is any. No subtitles, no captions, no sample sizes. Trials are spelled out with the short name in parentheses.
+13. Every picture is 15rem tall, links to its source, and keeps its labels at 14px whatever the width of the screen.
+14. One color, one meaning, in every picture: ruby is people with aphasia, blue is healthy adults, orange is stroke in the past, teal is where stimulation goes, purple and gold are a bilingual person’s two languages, with purple for the practiced or first one. The first two match the papers. Black and gray are for references, such as a first stroke or the gist, and for electrodes. Every line and group has its name beside it, and groups also differ in shape. In the network of words, a dashed line marks an improvement that can happen but is not certain.
+15. A chart prints at least one number near the top of its scale and one near the bottom. The map of retellings has no scale, because only the distances on it mean anything.
+16. The charts are drawn by `tools/research_figures.py` from `tools/research_figures.json`, which names the source of every number. Run the script after changing the numbers.
+17. The two brains are the MNI152 template, drawn by `tools/brain_pictures.py`. The stroke under the electrodes is an example, not a patient. Electrodes are solid, all alike, and sit in a tight ring. A colored area on a brain is one flat color, because a fade looks like measured current. The copyright notices are stored inside the picture files and have to stay there.
+18. Trials are described only from their public registrations. Example words are chosen for the picture and are never items from a test. No conference result appears before its embargo lifts.
+19. The small print under the pictures says what the shading, ovals and dots are, how the curves were made, what was counted and who owns the sources. Nothing else goes there.
 
 ## Color
 
-19. All colors are tokens defined at the top of the file (checked). Text uses the three inks, and links use Heritage Blue. The Johns Hopkins Medicine accents (teal, orange, ruby, purple, gold) appear only inside the Research pictures.
-20. Logos stay gray until hovered.
+20. All colors are tokens defined at the top of the file (checked). Text uses the three inks, and links use Heritage Blue. The Johns Hopkins Medicine accents (teal, orange, ruby, purple, gold) appear only inside the Research pictures.
+21. Logos stay gray until hovered.
 
 ## Links and motion
 
-21. Links are blue and semibold, except in the masthead, where they are regular weight.
-22. Every text link gets lighter and underlined on hover. Icons and pictures only get lighter.
-23. Every focus outline is 2px of blue, 3px away (checked).
-24. Every transition takes 200ms and switches off for visitors who ask for reduced motion (checked).
+22. Links are blue and semibold, except in the masthead, where they are regular weight.
+23. Every text link gets lighter and underlined on hover. Icons and pictures only get lighter.
+24. Every focus outline is 2px of blue, 3px away (checked).
+25. Every transition takes 200ms and switches off for visitors who ask for reduced motion (checked).
 
-25. From 60rem up, the menu stays at the top of the window and turns to frosted glass once the page scrolls under it. It is the only glass on the site. The section on screen is underlined in it.
-26. Jumps within the page glide, and the longer publication lists unfold and fold in 320ms, because they travel further than a hover does. The name in the menu leads back to the top. Nothing else on the page moves by itself.
+26. From 60rem up, the menu stays at the top of the window and turns to frosted glass once the page scrolls under it. It is the only glass on the site. The section on screen is underlined in it.
+27. Jumps within the page glide, and the longer publication lists unfold and fold in 320ms, because they travel further than a hover does. The name in the menu leads back to the top. Nothing else on the page moves by itself.
 
 ## Content
 
-27. Months in Recent are three letters and a year: `Dec 2026`. Newest first, five entries at most.
-28. Date ranges are written `2026 to 2028` or `2026 to present`.
-29. A title is worded as the journal printed it and links to its DOI once published. Before that it links to the preprint's landing page, never to a raw PDF on another site.
-30. Links to another page or file on the site start with `/`; links to a section of the same page start with `#`. Only the metadata spells out the full address.
-31. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`.
+28. Months in Recent are three letters and a year: `Dec 2026`. Newest first, five entries at most.
+29. Date ranges are written `2026 to 2028` or `2026 to present`.
+30. A title is worded as the journal printed it and links to its DOI once published. Before that it links to the preprint's landing page, never to a raw PDF on another site.
+31. Links to another page or file on the site start with `/`; links to a section of the same page start with `#`. Only the metadata spells out the full address.
+32. Any new page needs a title, a description and a canonical link, and uses `assets/site.css`.

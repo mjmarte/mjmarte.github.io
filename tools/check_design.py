@@ -22,7 +22,7 @@ def values(prop):
 
 
 for pos, v in values("font-size"):
-    if not re.fullmatch(r"var\(--t-(micro|small|body|lede)\)", v):
+    if not re.fullmatch(r"var\(--t-(micro|small|body|lede|name)\)", v):
         flag(pos, f"font-size {v}: use a --t token")
 for pos, v in values("font-weight"):
     if v not in {"400", "500", "600"}:
