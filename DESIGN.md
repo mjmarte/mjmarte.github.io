@@ -24,13 +24,13 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 ## Layout
 
 7. All spacing comes from the nine `--space` tokens (checked).
-8. Text sits in one 40rem column. Recent and the logos share the 18rem column to its right. The menu ends on that column's right edge. Research is the one section that runs across both, and so do the lines above and below it.
+8. Text sits in one 40rem column. Recent has the 18rem column to its right. The logos close the opening in one row across both, under a full-width line (two rows of two on a phone). The menu ends on that column's right edge. Research is the one section that runs across both, and so do the lines above and below it.
 9. Funding and Background use the same 10rem date column, so their text starts on one line. On wide screens the Research pictures start on that line too, with the area names to their left. Publications use 5rem, because they show only a year.
 10. The layout changes only at 36, 48, 60 and 68rem (checked).
 
 ## Opening
 
-11. The name appears once. Below 60rem the page opens with the portrait, then the name, the menu under it, a line in ink, and the posts. From 60rem up, the name and menu share the top line and the posts sit beside the portrait. The two institutions stand side by side with a thin line between them, and the posts go under both.
+11. The name appears once. Below 60rem the page opens with the portrait, then the name, the menu under it, a line in ink, and the posts. From 60rem up, the name and menu share the top line and the posts sit beside the portrait. Each post is in medium weight with its institution under it.
 
 ## Research pictures
 
@@ -50,7 +50,7 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 
 ## Links and motion
 
-22. Links are blue and semibold, except in the masthead, where they are regular weight.
+22. Links are blue and semibold, except in the masthead, where they are regular weight. A conference in Recent links to its own page.
 23. Every text link gets lighter and underlined on hover. Icons and pictures only get lighter.
 24. Every focus outline is 2px of blue, 3px away (checked).
 25. Every transition takes 200ms and switches off for visitors who ask for reduced motion (checked).

@@ -258,12 +258,10 @@ img { display: block; max-width: 100%; height: auto; }
 /* The role line and the marks are one cell, so the pair centres against the
    portrait rather than each lining up with it separately. */
 .ident-text { display: grid; }
-/* the two institutions stand side by side with a line between them, and the
-   posts go under both */
+/* each post is in the darker weight with its institution under it */
 .posts { font-size: var(--t-small); line-height: var(--lead-tight); color: var(--ink-mid); padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); }
-.places { display: flex; margin-bottom: var(--space-2); }
-.places b { font-weight: 500; }
-.places b + b { margin-inline-start: var(--space-4); padding-inline-start: var(--space-4); border-inline-start: 1px solid var(--ink-soft); }
+.posts b { font-weight: 500; }
+.posts p + p { margin-top: var(--space-2); }
 /* Where the menu sits under the name, the page opens with the portrait, then the
    name, the menu and the posts. The portrait is lifted above the name from its
    place in the text, so the page needs only one of each. */
@@ -517,14 +515,9 @@ img { display: block; max-width: 100%; height: auto; }
    coloured part of the ramp and they went to 2.95:1 — the gradient has
    to be given its own room, not share it. */
 #background { padding-bottom: var(--space-7); }
-/* Four institutions, four house colours, on a page that otherwise holds two
-   inks. They sit in the rail now, under Recent, as a 2x2 block: the rail is
-   where the page already puts its apparatus, and a square of four reads as a
-   set of affiliations rather than as a row of badges running off into the
-   margin. It also retires the machinery the old row needed -- a negative end
-   margin to borrow the space it overran, and a breakpoint to undo that
-   between 545 and 775px, where there was no margin left to borrow. A block
-   inside its own column cannot overrun anything.
+/* The four institutions close the opening in one row, under a line that runs
+   across both columns. The first and last sit on the page's two edges. A
+   phone has no room for four in a row, so there they make two rows of two.
 
    Set small and in grey so they read as a credit, not as decoration.
    Hovering returns each mark to its real colours, which is also the honest
@@ -536,10 +529,10 @@ img { display: block; max-width: 100%; height: auto; }
   margin-top: var(--space-6); padding-top: var(--space-5);
   border-top: 1px solid var(--rule);
 }
+@media (min-width: 48rem) { .marks { display: flex; justify-content: space-between; } }
 .marks a { display: block; max-width: 100%; }
-/* max-height with auto width, never a fixed height: the rail is 12rem at
-   60rem and 18rem above 68, so a cell runs from about 88 to 136px, and a
-   fixed height would push the wider marks past it. */
+/* max-height with auto width, never a fixed height, so a narrow cell can
+   shrink a wide mark. */
 .marks img {
   width: auto; height: auto; max-width: 100%; max-height: 45px;
   filter: grayscale(1) contrast(0.9) opacity(0.55);
