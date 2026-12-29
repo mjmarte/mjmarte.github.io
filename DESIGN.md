@@ -30,7 +30,7 @@ These rules cover every page on manueljmarte.com. The styles live in `assets/sit
 
 ## Opening
 
-11. The name appears once. Below 60rem the page opens with the portrait, then the name, the menu under it, a line in ink, and the posts. From 60rem up, the name and menu share the top line and the posts sit beside the portrait.
+11. The name appears once. Below 60rem the page opens with the portrait, then the name, the menu under it, a line in ink, and the posts. From 60rem up, the name and menu share the top line and the posts sit beside the portrait. The two institutions stand side by side with a thin line between them, and the posts go under both.
 
 ## Research pictures
 
